@@ -1,0 +1,11 @@
+# Declared target, not a detection result or a buildable BSP.
+model = "SM-G960F"
+codename = "starlte"
+soc = "Exynos 9810"
+arch = "aarch64"
+gpu = "Mali-G72 MP18"
+refresh_target_hz = 60
+kernel_commit = "UNRESOLVED"
+boot_chain = "UNRESOLVED"
+firmware_manifest = "UNRESOLVED"
+flash_allowed = false

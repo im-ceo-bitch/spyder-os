@@ -1,0 +1,22 @@
+{
+  "target": "SM-G960F/starlte",
+  "status": "candidate-only",
+  "upstream_dts": "arch/arm64/boot/dts/exynos/exynos9810-starlte.dts",
+  "sources": [
+    {"url": "https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/exynos/exynos9810-starlte.dts", "scope": "exact board DTS; not a pinned BSP"},
+    {"url": "https://github.com/SheroAbi/galaxy-s9plus-mainline-linux", "scope": "community S9+ driver reference; not approved for G960F"},
+    {"url": "https://github.com/Zerone-Laboratories/ztos-core", "scope": "community S9 G960N reference; not approved for G960F"}
+  ],
+  "required_physical_checks": {
+    "boot": "cold boot and repeated reboot, early logs, stock recovery",
+    "storage": "correct UFS identification and read-only integrity checks before write approval",
+    "display": "DRM connector, native modes, page flip completion, blank/unblank",
+    "gpu": "Panfrost hardware rendering, fault-free sustained load, runtime PM",
+    "touch": "coordinate mapping and suspend/resume",
+    "thermal": "sensor provenance, vendor-safe limits and kernel throttling",
+    "power": "fuel gauge, charger, CPU scaling, CPU idle, deep sleep and wake",
+    "wifi": "firmware provenance and reconnect after wake",
+    "usb": "data and charging, recovery connectivity"
+  },
+  "flash_allowed": false
+}

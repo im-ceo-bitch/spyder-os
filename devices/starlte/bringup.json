@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "target": "starlte",
+  "kernel_policy": "mainline-first; exact commit pending review",
+  "kernel_commit": null,
+  "device_tree": null,
+  "boot_container": null,
+  "firmware_manifest": null,
+  "stock_restore_verified": false,
+  "physical_flash_allowed": false,
+  "required_evidence": [
+    "exact model and SoC",
+    "bootloader and verified boot state",
+    "partition map and recovery path",
+    "kernel commit and config",
+    "DTB provenance",
+    "firmware license and hashes",
+    "storage and charging",
+    "DRM/KMS and touch",
+    "GPU and suspend"
+  ],
+  "stage": "01C candidate tooling only",
+  "upstream_dts_candidate": "arch/arm64/boot/dts/exynos/exynos9810-starlte.dts",
+  "driver_matrix": "devices/starlte/driver-matrix.json",
+  "candidate_builder": "boot/starlte/build-kernel.sh"
+}

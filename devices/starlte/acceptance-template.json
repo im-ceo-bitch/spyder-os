@@ -1,0 +1,20 @@
+{
+  "target": "SM-G960F/starlte",
+  "source": null,
+  "build_id": null,
+  "idle_memory_mib": null,
+  "mean_fps": null,
+  "frame_p99_ms": null,
+  "sleep_hours": null,
+  "sleep_battery_drop_pct_points": null,
+  "sleep_unplugged": null,
+  "cpu_scaling": null,
+  "cpu_idle": null,
+  "gpu_pm": null,
+  "suspend_to_ram": null,
+  "wake": null,
+  "display_off": null,
+  "charging": null,
+  "thermal_management": null,
+  "wifi_after_wake": null
+}

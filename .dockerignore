@@ -1,0 +1,7 @@
+.git
+.github
+target
+build
+reports
+**/__pycache__
+*.zip

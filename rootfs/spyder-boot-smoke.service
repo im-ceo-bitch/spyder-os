@@ -1,0 +1,28 @@
+[Unit]
+Description=Spyder ARM64 laboratory boot and native UI smoke check
+After=local-fs.target
+SuccessAction=poweroff
+FailureAction=poweroff
+
+[Service]
+Type=oneshot
+User=spyder
+Group=spyder
+RuntimeDirectory=spyder-smoke
+Environment=XDG_RUNTIME_DIR=/run/spyder-smoke
+Environment=HOME=/run/spyder-smoke
+Environment=QT_QPA_PLATFORM=offscreen
+Environment=QT_QUICK_BACKEND=software
+ExecStart=/usr/bin/python3 /usr/local/lib/spyder/boot-smoke.py
+TimeoutStartSec=45
+StandardOutput=journal+console
+StandardError=journal+console
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+model = "QEMU ARM virt (laboratory only)"
+codename = "virt"
+arch = "aarch64"
+kernel = "Debian trixie linux-image-arm64"
+boot_chain = "QEMU direct Linux boot"
+flash_allowed = false
+physical_acceptance_allowed = false
