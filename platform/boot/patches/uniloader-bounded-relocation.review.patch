@@ -1,0 +1,123 @@
+--- a/arch/aarch64/reloc.S
++++ b/arch/aarch64/reloc.S
+@@ -8,7 +8,8 @@
+ #include "linux-kernel-image-header.h"
+ #endif
+ 
+-.extern _reloc_size
++.extern _reloc_start
++.extern _reloc_file_size
+ .extern _start
+ 
+ ENTRY_ALIAS(_head)
+@@ -20,27 +21,76 @@
+ #endif
+ 
+ ENTRY_ALIAS(_rel_stack_base)
+-	.quad _start
++	.quad _reloc_start
+ 
+ ENTRY_ALIAS(_rel_stack_size)
+-	.quad _reloc_size
++	.quad _reloc_file_size
+ 
+ ENTRY_ALIAS( _reloc_entry)
+-	adr	x4, _start
++	/* Copy initialized bytes from the actual image head, not BSS/stack. */
++	adr	x4, _head
+ 	ldr	x5, _rel_stack_base
+ 	cmp	x4, x5
+ 	beq	_entry
+-	ldr	x6,  _rel_stack_size
+-
++	ldr	x6, _rel_stack_size
++	cbz	x6, _dead
++	adds	x7, x4, x6
++	b.cs	_dead
++	adds	x8, x5, x6
++	b.cs	_dead
++	/* Do not overwrite the running relocation trampoline. */
++	cmp	x4, x8
++	b.hs	_disjoint
++	cmp	x5, x7
++	b.lo	_dead
++_disjoint:
++	mov	x13, x5
++	mov	x14, x8
+ _copy:
++	cmp	x6, #16
++	b.lo	_tail
+ 	ldp	x2, x3, [x4], #16
+ 	stp	x2, x3, [x5], #16
+-	subs	x6, x6, #16
+-	b.ne	_copy
+-	ldr	x5, _rel_stack_base
+-
++	sub	x6, x6, #16
++	b	_copy
++_tail:
++	cbz	x6, _sync
++	ldrb	w2, [x4], #1
++	strb	w2, [x5], #1
++	sub	x6, x6, #1
++	b	_tail
++_sync:
++	/* Synchronize newly written instructions before the branch. */
++	mrs	x8, ctr_el0
++	ubfx	x9, x8, #16, #4
++	mov	x10, #4
++	lsl	x9, x10, x9
++	sub	x11, x9, #1
++	bic	x12, x13, x11
++1:
++	dc	cvau, x12
++	add	x12, x12, x9
++	cmp	x12, x14
++	b.lo	1b
++	dsb	sy
++	and	x9, x8, #15
++	lsl	x9, x10, x9
++	sub	x11, x9, #1
++	bic	x12, x13, x11
++2:
++	ic	ivau, x12
++	add	x12, x12, x9
++	cmp	x12, x14
++	b.lo	2b
++	dsb	sy
++	isb
+ _entry:
++	/* _start is the linked entry, not a PC-relative address in the source. */
++	ldr	x5, _linked_start
+ 	br	x5
++	.align 3
++_linked_start:
++	.quad _start
+ 
+ _dead: /* we should never get here */
+ 	b	_dead
+--- a/arch/aarch64/linker.lds.S
++++ b/arch/aarch64/linker.lds.S
+@@ -66,6 +66,14 @@
+ 		*(.data.*)
+ 	}
+ 
++	.got ALIGN(8) : {
++		*(.got)
++		*(.got.plt)
++	}
++#ifdef CONFIG_POSITION_INDEPENDENT
++	_reloc_file_end = .;
++#endif
++
+ 	.bss ALIGN(8) : {
+ 		__bss_start = .;
+ 		*(.bss)
+@@ -91,6 +99,7 @@
+ #endif
+ #ifdef CONFIG_POSITION_INDEPENDENT
+ 	_reloc_size = _reloc_end - _reloc_start;
++	_reloc_file_size = _reloc_file_end - _reloc_start;
+ #endif
+ #ifdef CONFIG_LINUX_KRNL_HEADER_IMG
+ 	_kernel_size = _stack_end - _start;

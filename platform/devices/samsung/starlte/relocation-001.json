@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "scope": "legacy relocated path, static ELF text only",
+  "load_base": "0x87000000",
+  "start_offset": 128,
+  "load_file_bytes": 54250016,
+  "load_memory_bytes": 54755328,
+  "original_copy_bytes": 54755328,
+  "original_copy_end_offset": 54755456,
+  "bytes_past_file_end": 505440,
+  "bytes_past_memory_end": 128,
+  "candidate_initialized_copy_from_head_bytes": 54250016,
+  "rwx_segment": true,
+  "source_load_address_verified": false,
+  "physical_handoff_verified": false,
+  "flash_allowed": false
+}

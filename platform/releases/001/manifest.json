@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "release": "spyder-platform-001",
+  "target_branch": "dev/platform",
+  "status": "review_only_branch_head_unverified",
+  "base_commit": "b6624cbae88cc4ea473567afa0026880ad585676",
+  "base_commit_scope": "historical source ZIP, not current branch HEAD",
+  "target_branch_head": null,
+  "base_archive": "spyder-os-main 3.zip",
+  "base_archive_sha256": "b7230457c0813d15ea18c8db467fafca092e88de3d5567c4e17c9527e1e198ea",
+  "later_snapshot_sha256": "94ec88bc5b31874f5d6371a8090e0d54b45cc9e2582787cdc556f1d190fabca1",
+  "files": [
+    {
+      "path": "platform/boot/patches/uniloader-bounded-relocation.review.patch",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "be4f9f06ffb6a8ec2e20d86ca3cd79ee4e94c55048f54746a46f4bb7f8a25395",
+      "bytes": 2274
+    },
+    {
+      "path": "platform/boot/relocation_audit.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "8226effa088412633ddf7d515f433fffa609992f6b2c47a5a8b819fc8579e880",
+      "bytes": 3110
+    },
+    {
+      "path": "platform/boot/test_relocation_audit.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "43f42f77a83919cb23e57b90e05c34516ff5d0e1135c458d0f065189205840da",
+      "bytes": 1551
+    },
+    {
+      "path": "platform/devices/samsung/starlte/relocation-001.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "f394c0c890aa50a13e5e7c65ab09ef8b6e376c65867ff1f4a8a652c8d2ff6e71",
+      "bytes": 518
+    },
+    {
+      "path": "platform/firmware/pit_review.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "4450215049714c2971b19c64b63f427866781894f69a8abde9c17a26451ffc0b",
+      "bytes": 2382
+    },
+    {
+      "path": "platform/firmware/test_pit_review.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "0dae91a4f5a9aea036a00481d6ffbaa9a226c339b602685392d1ba9cffba08ef",
+      "bytes": 1379
+    },
+    {
+      "path": "platform/hardware/core-handoff-001.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "c29e08bcf9eaea6e02ea44ca498d0714d68bdf4efe219e3b606a731b149c680b",
+      "bytes": 2400
+    },
+    {
+      "path": "platform/releases/001/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "747871e12a26016064685292f4c8236ae5958fdcc819cab15dd264cd8883f763",
+      "bytes": 4347
+    }
+  ],
+  "deleted_files": [],
+  "manifest_self_hash_excluded": true,
+  "dependencies": {
+    "hardware": "SM-G960F/starlte Exynos 9810 revision 26",
+    "python": "3.9+ standard library",
+    "existing_snapshot_files_sha256": {
+      "boot/starlte/build-loader-review.sh": "25cc371d48e5769ebf01410f5f0e6db0ce8700035d55f6b3c2a1480c9ce5658f",
+      "tools/starlte_boot_container.py": "49508311f90c8c9f6bc97d2735e0dc0b09f5bb9a73ded39597dd0883d950d41f",
+      "devices/starlte/uniloader-source.json": "06576864bc19374cb723946ada292514832affc82d61ef3e972d52223d5c014b",
+      "devices/starlte/bsp-build-002-review.json": "f57227c07d2098c3311b3ba665301eb701f43b3abcf4d21108d4e20bce9ae42f",
+      "devices/starlte/bsp-build-002-boot-evidence.json": "02cc28c7c61f3a9021aacb99a7a6e8de20b9d69b64ddb598659b6e4b6fd2951a"
+    },
+    "uniloader_commit": "bcee6014fc2e44a4c4f1c34bca0a880d4b543ec3",
+    "upstream_review_overlay": [
+      {
+        "path": "arch/aarch64/reloc.S",
+        "before_sha256": "a0962e1d20bc5459639c62d88a751cea8c49c78d105eb60250876c044a95184b",
+        "candidate_after_sha256": "2102a51c7a56960e39f4410509dedb30bb4f3444baa3759710c635487cc6f170",
+        "operation": "review_overlay"
+      },
+      {
+        "path": "arch/aarch64/linker.lds.S",
+        "before_sha256": "a16e1e4451da636524b4f45874d8d6cbb800d485f5c29221c99cb5af70b80210",
+        "candidate_after_sha256": "0fe381e3caa50067fe60577de3c63e97891b33c2ca730ea0ecd11399f1562e55",
+        "operation": "review_overlay"
+      },
+      {
+        "path": "arch/aarch64/asmdefs.h",
+        "before_sha256": "63e35973e6eff3d955d40b0d50261639ea40471e00c4c79ebe21b3d2c9a5293e",
+        "candidate_after_sha256": "63e35973e6eff3d955d40b0d50261639ea40471e00c4c79ebe21b3d2c9a5293e",
+        "operation": "unchanged_dependency"
+      }
+    ],
+    "review_evidence_sha256": {
+      "spyder-starlte-loader-review-only.zip": "ef493d0b21568266268d2386ef936cf957258e22638e166e609a4d99343e1b53",
+      "starlte-bsp-review-only.zip": "492fda0e405f4d478cfc25d9f7bac6c50b40d714ca3381334e1c77eeffe87819",
+      "spyder-bsp-002-boot-check.zip": "b086243b5e11b8b1040f09908d6ba45a15c825fb4c1b9dce01396f75fe43944b",
+      "starlte-boot-layout.json": "7a4d03a7bda74bc93d3f10ab737f74b832d0651ef9bb0413f5a6d5e759babc8c",
+      "spyder-block00-reports.zip": "6c4680eef7b4fdb3d0c2178c4ff790cecc8835ab364cbc8f34165054b909a123"
+    }
+  },
+  "checks": {
+    "python_relocation": "6/6 passed",
+    "python_pit_synthetic": "8/8 passed",
+    "actual_loader_readelf_report": "parsed; original defect reproduced",
+    "upstream_patch_apply_check": "passed on pinned archive files",
+    "aarch64_assembly_compile": "passed clang target aarch64-none-elf",
+    "aarch64_fixture_link": "passed ld.lld with synthetic minimal linker script; not full uniLoader",
+    "full_loader_build": "not run",
+    "physical_pit": "not provided",
+    "physical_boot": "not run",
+    "flash_allowed": false
+  },
+  "merge_allowed": false,
+  "shared_files_changed": false
+}
