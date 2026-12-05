@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "model": "SM-G960F",
+  "device": "starlte",
+  "source": "existing Android ADB, read only",
+  "flash_locked": "1",
+  "partition_sizes_bytes": {
+    "BOOT": null,
+    "RECOVERY": null,
+    "DTB": null,
+    "DTBO": null
+  },
+  "device_tree_layout": null,
+  "flash_allowed": false
+}

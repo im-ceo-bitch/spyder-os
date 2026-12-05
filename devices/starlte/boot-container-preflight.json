@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "scope": "offline review only",
+  "target": "SM-G960F",
+  "board_revision": 26,
+  "reference_sha256": "3bef07a451c7f0986abd0322db77b2a6a4de62def783ec5a98c094cb68a67441",
+  "reference_header_addresses": {
+    "kernel": "0x10008000",
+    "ramdisk": "0x11000000",
+    "second": "0x10f00000",
+    "tags": "0x10000100"
+  },
+  "reference_dtbh": {
+    "chip": 9810,
+    "platform": 20646,
+    "subtype": 561349850,
+    "revision_min": 26,
+    "revision_max": 255,
+    "flags": 32,
+    "table_sha256": "d851c191424789f46ade8ab43ba50aa62c8f65c57d2684db6f9e14c061dcfeab",
+    "fdt_sha256": "561d62312ee89cef794b6bf4f061adc4817802e5f7dbe9d08087e2c1a0f0eb73",
+    "fdt_bytes": 300716
+  },
+  "reference_is_third_party_not_stock": true,
+  "reference_has_memory_node": false,
+  "reference_fixed_reservations": [
+    {
+      "node": "/reserved-memory/abox_rmem@0xEA800000",
+      "start": "0xfb200000",
+      "end_exclusive": "0xfda00000"
+    },
+    {
+      "node": "/reserved-memory/modem_if",
+      "start": "0xf0000000",
+      "end_exclusive": "0xf9200000"
+    },
+    {
+      "node": "/reserved-memory/cp_ram_logging",
+      "start": "0xf9200000",
+      "end_exclusive": "0xfb200000"
+    },
+    {
+      "node": "/reserved-memory/sec_debug_magic",
+      "start": "0x80000000",
+      "end_exclusive": "0x80001000"
+    },
+    {
+      "node": "/reserved-memory/tima_region@0xB8000000",
+      "start": "0xb8000000",
+      "end_exclusive": "0xb8200000"
+    },
+    {
+      "node": "/reserved-memory/seclog_mem",
+      "start": "0xc0000000",
+      "end_exclusive": "0xc0080000"
+    },
+    {
+      "node": "/reserved-memory/secure_camera",
+      "start": "0xe1900000",
+      "end_exclusive": "0xe3700000"
+    },
+    {
+      "node": "/reserved-memory/exynos_ss",
+      "start": "0xfda00000",
+      "end_exclusive": "0xff608000"
+    },
+    {
+      "node": "/reserved-memory/fimc_is_lib",
+      "start": "0xff800000",
+      "end_exclusive": "0x100000000"
+    },
+    {
+      "node": "/reserved-memory/rkp_region@0xAF800000",
+      "start": "0xaf800000",
+      "end_exclusive": "0xb1800000"
+    }
+  ],
+  "candidate_fixed_reservations": [
+    {
+      "node": "/reserved-memory/sec-debug@80000000",
+      "start": "0x80000000",
+      "end_exclusive": "0x80002000"
+    },
+    {
+      "node": "/reserved-memory/sboot-logs@91202000",
+      "start": "0x91202000",
+      "end_exclusive": "0x9179c000"
+    },
+    {
+      "node": "/reserved-memory/rkp@af800000",
+      "start": "0xaf800000",
+      "end_exclusive": "0xb1000000"
+    },
+    {
+      "node": "/reserved-memory/tima@b8000000",
+      "start": "0xb8000000",
+      "end_exclusive": "0xb8200000"
+    },
+    {
+      "node": "/reserved-memory/seclog@c0000000",
+      "start": "0xc0000000",
+      "end_exclusive": "0xc0080000"
+    },
+    {
+      "node": "/reserved-memory/secure-camera@e1900000",
+      "start": "0xe1900000",
+      "end_exclusive": "0xe3700000"
+    },
+    {
+      "node": "/reserved-memory/modem@f0000000",
+      "start": "0xf0000000",
+      "end_exclusive": "0xf9200000"
+    },
+    {
+      "node": "/reserved-memory/cp-logging@f9200000",
+      "start": "0xf9200000",
+      "end_exclusive": "0xfb200000"
+    },
+    {
+      "node": "/reserved-memory/abox@fb200000",
+      "start": "0xfb200000",
+      "end_exclusive": "0xfda00000"
+    },
+    {
+      "node": "/reserved-memory/snapshot-before-pstore@fda00000",
+      "start": "0xfda00000",
+      "end_exclusive": "0xfed10000"
+    },
+    {
+      "node": "/reserved-memory/snapshot-after-pstore@fed18000",
+      "start": "0xfed18000",
+      "end_exclusive": "0xff800000"
+    },
+    {
+      "node": "/reserved-memory/camera-firmware@ff800000",
+      "start": "0xff800000",
+      "end_exclusive": "0x100000000"
+    },
+    {
+      "node": "/reserved-memory/framebuffer@cc000000",
+      "start": "0xcc000000",
+      "end_exclusive": "0xcd042800"
+    },
+    {
+      "node": "/reserved-memory/linux,cma",
+      "start": "0x98000000",
+      "end_exclusive": "0xac000000"
+    },
+    {
+      "node": "/reserved-memory/ramoops@fed10000",
+      "start": "0xfed10000",
+      "end_exclusive": "0xfed18000"
+    }
+  ],
+  "kernel_sha256": "c8cf22ca88bae373ce2202919f65aae633863f5ba2f1bb95a3fe9781dc0a55d0",
+  "dtb_sha256": "4c48172f37c027ea4cd6c8c114d52fe9ec6e4e60074cc295b1500b1cf9abece1",
+  "kernel_file_bytes": 54168064,
+  "kernel_memory_bytes": 54984704,
+  "original_layout": {
+    "schema": 1,
+    "scope": "static candidate DTB only; not stock board memory evidence",
+    "proposed_payload": {
+      "start": "0x90000000",
+      "end_exclusive": "0x93470000",
+      "bytes": 54984704
+    },
+    "inside_single_ram_bank": true,
+    "memory_banks": [
+      {
+        "start": "0x80000000",
+        "end_exclusive": "0xbc800000",
+        "bytes": 1015021568
+      },
+      {
+        "start": "0xc0000000",
+        "end_exclusive": "0xe0000000",
+        "bytes": 536870912
+      },
+      {
+        "start": "0xe1900000",
+        "end_exclusive": "0x100000000",
+        "bytes": 510656512
+      },
+      {
+        "start": "0x880000000",
+        "end_exclusive": "0x900000000",
+        "bytes": 2147483648
+      }
+    ],
+    "ram_bytes_declared": 4210032640,
+    "reserved_intersections": [
+      {
+        "node": "/reserved-memory/sboot-logs@91202000",
+        "start": "0x91202000",
+        "end_exclusive": "0x9179c000",
+        "bytes": 5873664
+      }
+    ],
+    "stock_memory_verified": false,
+    "flash_allowed": false,
+    "note": "Intersections need review against stock memory and the loader; never relocate automatically.",
+    "candidate_fixed_intersections": [
+      "/reserved-memory/sboot-logs@91202000"
+    ],
+    "reference_fixed_intersections": [],
+    "unresolved_dynamic_candidate": [],
+    "unresolved_dynamic_reference": [
+      "/reserved-memory/video_stream",
+      "/reserved-memory/crypto",
+      "/reserved-memory/camera",
+      "/reserved-memory/camera_contig"
+    ],
+    "static_pass": false
+  },
+  "alternative_layout": {
+    "schema": 1,
+    "scope": "static candidate DTB only; not stock board memory evidence",
+    "proposed_payload": {
+      "start": "0x92000000",
+      "end_exclusive": "0x95470000",
+      "bytes": 54984704
+    },
+    "inside_single_ram_bank": true,
+    "memory_banks": [
+      {
+        "start": "0x80000000",
+        "end_exclusive": "0xbc800000",
+        "bytes": 1015021568
+      },
+      {
+        "start": "0xc0000000",
+        "end_exclusive": "0xe0000000",
+        "bytes": 536870912
+      },
+      {
+        "start": "0xe1900000",
+        "end_exclusive": "0x100000000",
+        "bytes": 510656512
+      },
+      {
+        "start": "0x880000000",
+        "end_exclusive": "0x900000000",
+        "bytes": 2147483648
+      }
+    ],
+    "ram_bytes_declared": 4210032640,
+    "reserved_intersections": [],
+    "stock_memory_verified": false,
+    "flash_allowed": false,
+    "note": "Intersections need review against stock memory and the loader; never relocate automatically.",
+    "candidate_fixed_intersections": [],
+    "reference_fixed_intersections": [],
+    "unresolved_dynamic_candidate": [],
+    "unresolved_dynamic_reference": [
+      "/reserved-memory/video_stream",
+      "/reserved-memory/crypto",
+      "/reserved-memory/camera",
+      "/reserved-memory/camera_contig"
+    ],
+    "static_pass": true
+  },
+  "container_lower_bound_bytes": 54476816,
+  "published_partition_size_hints_bytes": {
+    "BOOT": 57671680,
+    "RECOVERY": 68149248
+  },
+  "published_boot_lower_bound_headroom_bytes": 3194864,
+  "partition_sizes_verified": false,
+  "stock_memory_verified": false,
+  "physical_boot_verified": false,
+  "flash_allowed": false
+}

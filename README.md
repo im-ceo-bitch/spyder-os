@@ -87,3 +87,7 @@ Hardware BSP compiled in CI; exact binary and embedded runtime verified offline.
 ### BSP Build 002 virtual boot evidence
 
 Generic QEMU virt boot of BSP 002 confirmed; see `docs/BLOCK_01_BSP_BOOT_EVIDENCE.md` and `devices/starlte/bsp-build-002-boot-evidence.json`. Alternate loader placement passes only candidate-DTB static checks. Physical gate stays closed. Optional read-only ADB report: `python3 tools/collect_boot_layout.py --output starlte-boot-layout.json`.
+
+### BLOCK 01 — loader review increment
+
+See [BLOCK_01_LOADER_REVIEW](docs/BLOCK_01_LOADER_REVIEW.md) for the exact BSP 002 boot-container preflight, pinned uniLoader build workflow and remaining physical gates. This increment is offline/review only; `flash_allowed` remains false.
