@@ -75,3 +75,7 @@ The actual CI artifact has been inspected. See `docs/BLOCK_01_KERNEL_001.md` and
 ## BLOCK 01 — Exynos9810 BSP (build-only)
 
 Selected licensed S9+ driver source is now vendored separately under `third_party/exynos9810/`; the S9 ztOS device layer is a hardware reference only. A pinned Linux v7.1 build candidate with the existing Spyder RAM-only runtime is described in `docs/BLOCK_01_BSP_PORT.md`. Use `docs/ci/spyder-starlte-bsp.yml` separately in `.github/workflows/`. This is NOT a flashable image and hardware testing remains open. The earlier Linux 7.4 virtual boot result is independent and unchanged.
+
+### BSP build 001 correction
+
+Fixed the probable TYPEC/RFKILL tristate dependency conflict exposed by the first hardware BSP CI run. The required built-in Kconfig gate remains strict and now prints requested/resolved values. Existing Starlte BSP workflow can be reused. Full kernel compilation still needs CI verification; no flashable image is produced.
