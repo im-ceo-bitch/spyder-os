@@ -151,8 +151,9 @@
       "path": "experience/foundation-011/tools/stage_apps.py",
       "operation": "add",
       "before_sha256": null,
-      "after_sha256": "8235be2338fbccfcfb1b9bc85b1efa2e608c7fe7850bc2b7d64a957995ae003f",
-      "bytes": 4811
+      "after_sha256": "0f5932695859b1a60bfe4be46542b4754a8c8eafcf74ef86584a1383469d4d8a",
+      "bytes": 4822
     }
-  ]
+  ],
+  "hotfix_015": "QML syntax and explicit JavaScript signal functions; archived evidence predates this hotfix"
 }

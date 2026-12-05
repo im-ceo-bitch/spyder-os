@@ -75,7 +75,7 @@
       "path": "integration/foundation-013/inputs-012.json",
       "operation": "add",
       "before_sha256": null,
-      "after_sha256": "0f10c171068a7b83b6964bc0745515bae50922ef386fe87c6b0597619383ff10",
+      "after_sha256": "4f2e905b754f7e3a33ac6836cceeb4fc956d30d8f289abbcfecde83f676ccc81",
       "bytes": 13815
     },
     {
@@ -100,5 +100,6 @@
       "bytes": 3143
     }
   ],
-  "hotfix_014": "Updated input hashes for Dockerfile hotfix; prior evidence remains historical"
+  "hotfix_014": "Updated input hashes for Dockerfile hotfix; prior evidence remains historical",
+  "hotfix_015": "Source pins updated for QML hotfix; prior evidence historical"
 }

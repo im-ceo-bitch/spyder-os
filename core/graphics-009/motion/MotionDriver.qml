@@ -12,7 +12,7 @@ QtObject {
     onElapsedChanged: if (active && trajectory) progress = Physics.sample(trajectory, elapsed)
     property NumberAnimation clock: NumberAnimation {
         target: driver; property: "elapsed"; easing.type: Easing.Linear
-        onFinished: {
+        onFinished: function() {
             if (!driver.active) return
             driver.progress = driver.trajectory.to
             driver.active = false

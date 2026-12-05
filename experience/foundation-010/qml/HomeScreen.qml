@@ -21,8 +21,8 @@ Item {
             ColumnLayout { anchors.fill:parent; anchors.margins:16; spacing:6
                 Text { text:"System overview"; color:root.tokens.ink; font.pixelSize:19; font.weight:Font.DemiBold }
                 RowLayout { Layout.fillWidth:true
-                    ColumnLayout { Layout.fillWidth:true; Text { text:"Memory"; color:root.tokens.muted }; Text { text:root.snapshot.memory_used_kib==null?"—":Math.round(root.snapshot.memory_used_kib/1024)+" MiB"; color:root.tokens.ink; font.pixelSize:22 } }
-                    ColumnLayout { Layout.fillWidth:true; Text { text:"Thermal"; color:root.tokens.muted }; Text { text:Nav.metric(root.snapshot.max_thermal_c," °C"); color:root.tokens.ink; font.pixelSize:22 } }
+                    ColumnLayout { Layout.fillWidth:true; Text { text:"Memory"; color:root.tokens.muted } Text { text:root.snapshot.memory_used_kib==null?"—":Math.round(root.snapshot.memory_used_kib/1024)+" MiB"; color:root.tokens.ink; font.pixelSize:22 } }
+                    ColumnLayout { Layout.fillWidth:true; Text { text:"Thermal"; color:root.tokens.muted } Text { text:Nav.metric(root.snapshot.max_thermal_c," °C"); color:root.tokens.ink; font.pixelSize:22 } }
                 }
                 Item { Layout.fillHeight:true }
             }

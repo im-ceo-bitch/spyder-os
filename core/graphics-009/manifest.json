@@ -52,8 +52,8 @@
       "path": "core/graphics-009/motion/MotionDriver.qml",
       "operation": "add",
       "before_sha256": null,
-      "after_sha256": "f7e7bce76e6c3579c0775502ec1ce13d075203db1ebea49638af2023cd225f82",
-      "bytes": 1504
+      "after_sha256": "8c4cfeed216db374919ecbdce451ac90d5e391fc996d77947b283943b1e86fae",
+      "bytes": 1515
     },
     {
       "path": "core/graphics-009/motion/physics.js",
@@ -252,5 +252,6 @@
       "bytes": 2515
     }
   ],
-  "manifest_excludes_self": true
+  "manifest_excludes_self": true,
+  "hotfix_015": "QML syntax and explicit JavaScript signal functions; archived evidence predates this hotfix"
 }

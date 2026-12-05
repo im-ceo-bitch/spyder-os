@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "release": "foundation-hotfix-015",
+  "base_git_commit": "051638b051a662a28395a9121a01d0f36ca3c944",
+  "target_branch": "main",
+  "deleted_files": [],
+  "flash_allowed": false,
+  "checks": {
+    "staged_qml_qt5_15_syntax": {
+      "experience/components/ActionPill.qml": true,
+      "experience/components/AppTile.qml": true,
+      "experience/components/GlassOverlay.qml": true,
+      "experience/components/OverlayRow.qml": true,
+      "experience/core-motion/MotionDriver.qml": true,
+      "experience/design-system/OverlayProfile.qml": true,
+      "experience/design-system/Tokens.qml": true,
+      "experience/shell/FoundationMain.qml": true,
+      "experience/shell/FoundationPanel.qml": true,
+      "experience/shell/FoundationSettings.qml": true,
+      "experience/shell/FoundationSystem.qml": true,
+      "experience/shell/HomeScreen.qml": true,
+      "experience/shell/LockSurface.qml": true
+    },
+    "qt6_runtime": "not executed locally; CI smoke required",
+    "verify_sources": 89,
+    "regression_suites": 5
+  },
+  "files": [
+    {
+      "path": "core/graphics-009/manifest.json",
+      "operation": "modify",
+      "before_sha256": "e388bf25a0e6566ab4d6f44b8382f953a09bd9e2e91f168054143c0aecb42f03",
+      "after_sha256": "8b6e380df95a94dbc1ed6ae454d95eb2586fd669e0946a0618812309b289b14f",
+      "bytes": 9024
+    },
+    {
+      "path": "core/graphics-009/motion/MotionDriver.qml",
+      "operation": "modify",
+      "before_sha256": "f7e7bce76e6c3579c0775502ec1ce13d075203db1ebea49638af2023cd225f82",
+      "after_sha256": "8c4cfeed216db374919ecbdce451ac90d5e391fc996d77947b283943b1e86fae",
+      "bytes": 1515
+    },
+    {
+      "path": "experience/foundation-010/manifest.json",
+      "operation": "modify",
+      "before_sha256": "9c485b83f5c1b48ebccd1e5b753e69821c6de4a63fd0af4e35b5fe0a2d6de0af",
+      "after_sha256": "057745ae57f3f18fcbe77d2063b28b86f1d56a2fa68512b9e0dfeb339ac2c9fb",
+      "bytes": 4900
+    },
+    {
+      "path": "experience/foundation-010/qml/FoundationMain.qml",
+      "operation": "modify",
+      "before_sha256": "e2d90e67f2196df620ab620818f066807bf1d4c4931cc74337465243a3ad738d",
+      "after_sha256": "2bc55c51fc1c4353b348f19387280483c399718e059522bcfe76db7e4a8e6d97",
+      "bytes": 10994
+    },
+    {
+      "path": "experience/foundation-010/qml/HomeScreen.qml",
+      "operation": "modify",
+      "before_sha256": "6d8f5723fedb3bd8c29f40df10dccdba297245bc99985f1dc1ec9d4fc0d8930e",
+      "after_sha256": "d96d6427e0c3e50a69e0b1694e2c9d8ba7458e9d107e927b4de8473cbc4a4a41",
+      "bytes": 2444
+    },
+    {
+      "path": "experience/foundation-011/manifest.json",
+      "operation": "modify",
+      "before_sha256": "8ba11fdd4ef59f0275e5e2c6a3d74667055328f097b8ada17ea4831b7b637094",
+      "after_sha256": "d4c53c4af91ef128b1abc9f8d0d993e121e59e3b50e069f6bd01bcab9e691bcb",
+      "bytes": 5613
+    },
+    {
+      "path": "experience/foundation-011/tools/stage_apps.py",
+      "operation": "modify",
+      "before_sha256": "8235be2338fbccfcfb1b9bc85b1efa2e608c7fe7850bc2b7d64a957995ae003f",
+      "after_sha256": "0f5932695859b1a60bfe4be46542b4754a8c8eafcf74ef86584a1383469d4d8a",
+      "bytes": 4822
+    },
+    {
+      "path": "integration/foundation-013/inputs-012.json",
+      "operation": "modify",
+      "before_sha256": "0f10c171068a7b83b6964bc0745515bae50922ef386fe87c6b0597619383ff10",
+      "after_sha256": "4f2e905b754f7e3a33ac6836cceeb4fc956d30d8f289abbcfecde83f676ccc81",
+      "bytes": 13815
+    },
+    {
+      "path": "integration/foundation-013/manifest.json",
+      "operation": "modify",
+      "before_sha256": "05c04c8b46b95f37c0d57fd022ce2ab23e305ec59ea61e1f9c7bb85ad1cd908d",
+      "after_sha256": "799a9f6c22c0641f0c47a7053bdaaf7f89cba8fb5eea8636726e4d8cae66ccac",
+      "bytes": 3829
+    }
+  ]
+}

@@ -67,8 +67,8 @@
       "path": "experience/foundation-010/qml/FoundationMain.qml",
       "operation": "add",
       "before_sha256": null,
-      "after_sha256": "e2d90e67f2196df620ab620818f066807bf1d4c4931cc74337465243a3ad738d",
-      "bytes": 10972
+      "after_sha256": "2bc55c51fc1c4353b348f19387280483c399718e059522bcfe76db7e4a8e6d97",
+      "bytes": 10994
     },
     {
       "path": "experience/foundation-010/qml/FoundationPanel.qml",
@@ -95,8 +95,8 @@
       "path": "experience/foundation-010/qml/HomeScreen.qml",
       "operation": "add",
       "before_sha256": null,
-      "after_sha256": "6d8f5723fedb3bd8c29f40df10dccdba297245bc99985f1dc1ec9d4fc0d8930e",
-      "bytes": 2446
+      "after_sha256": "d96d6427e0c3e50a69e0b1694e2c9d8ba7458e9d107e927b4de8473cbc4a4a41",
+      "bytes": 2444
     },
     {
       "path": "experience/foundation-010/qml/Navigation.js",
@@ -133,5 +133,6 @@
       "after_sha256": "3e9f3ff541fa9604014e8422dbff4e7dfbaafb289b0e7492c39d8a2e8679d059",
       "bytes": 4913
     }
-  ]
+  ],
+  "hotfix_015": "QML syntax and explicit JavaScript signal functions; archived evidence predates this hotfix"
 }

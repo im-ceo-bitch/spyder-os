@@ -36,7 +36,7 @@ def stage(repo,dest):
     property bool appsSmokePassed:false
     property int smokeStep:0
     Timer { interval:350; repeat:true; running:Qt.application.arguments.indexOf("--self-test")>=0 && !win.splashVisible && win.smokeStep<6
-        onTriggered: {
+        onTriggered: function() {
             if(win.smokeStep===0) win.openApp("settings")
             else if(win.smokeStep===1) { if(!win.appLoaderItem||!win.appLoaderItem.navigate)return; win.appLoaderItem.navigate("Display") }
             else if(win.smokeStep===2) { if(!win.appLoaderItem||win.appLoaderItem.section!=="Display"||!win.appLoaderItem.back())return; win.openApp("system") }

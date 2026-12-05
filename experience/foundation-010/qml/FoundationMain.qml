@@ -106,14 +106,14 @@ ApplicationWindow {
                 property real origin:1
                 property real lastDelta:0
                 property bool nestedGesture:false
-                onActiveChanged: {
+                onActiveChanged: function() {
                     if(active) { lastDelta=0; appGesture=win.appRoute!==""; nestedGesture=appGesture && win.appLoaderItem && win.appLoaderItem.section!==undefined && win.appLoaderItem.section!==""; if(nestedGesture) return; if(appGesture){win.appClosing=false; origin=appMotion.progress; appMotion.stop()} else win.panel("side",true) }
                     else if(nestedGesture) { if(lastDelta>50 || centroid.velocity.x>500) win.back(); nestedGesture=false }
                     else if(appGesture && win.appRoute!=="") { const close=appMotion.destination(appMotion.progress,-centroid.velocity.x,win.width,true)===false; win.appClosing=close; appMotion.settle(appMotion.progress,close?0:1,-centroid.velocity.x,win.width,280,theme.reduceMotion) }
                     else if(overlay.dragging) overlay.endDrag(centroid.velocity.x)
                 }
                 onActiveTranslationChanged: if(active) { lastDelta=activeTranslation.x; if(!nestedGesture) { if(appGesture) appMotion.snap(appMotion.drag(origin,-lastDelta,win.width)); else overlay.drag(lastDelta) } }
-                onCanceled: { if(nestedGesture) {nestedGesture=false;return} if(appGesture && win.appRoute!==""){win.appClosing=false;appMotion.settle(appMotion.progress,1,0,win.width,260,theme.reduceMotion)} else overlay.cancelDrag() }
+                onCanceled: function() { if(nestedGesture) {nestedGesture=false;return} if(appGesture && win.appRoute!==""){win.appClosing=false;appMotion.settle(appMotion.progress,1,0,win.width,260,theme.reduceMotion)} else overlay.cancelDrag() }
             }
         }
         Rectangle {
