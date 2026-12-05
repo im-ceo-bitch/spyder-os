@@ -25,7 +25,7 @@ def completed(data):
 
 def args(exe, image, initrd):
     return [exe, '-machine','virt','-cpu','cortex-a57','-accel','tcg','-m','512','-smp','2',
-            '-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyAMA0 rdinit=/init panic=1',
+            '-kernel',str(image),*(['-initrd',str(initrd)] if initrd is not None else []),'-append','console=ttyAMA0 rdinit=/init panic=1',
             '-nic','none','-display','none','-monitor','none','-serial','stdio','-no-reboot']
 
 def run(image, early, log, timeout):
@@ -42,11 +42,15 @@ def run(image, early, log, timeout):
     blob=initrd.read_bytes()
     if manifest.get('kind')!='arm64-ram-only-early-diagnostic' or manifest.get('flash_allowed') is not False or manifest.get('files',{}).get(initrd.name)!={'bytes':len(blob),'sha256':hashlib.sha256(blob).hexdigest()}:
         raise ValueError('Early archive manifest mismatch')
+    return run_vm(image, initrd, log, timeout)
+
+def run_vm(image, initrd, log, timeout):
+    if not 1 <= timeout <= 1800: raise ValueError('Timeout must be 1..1800 seconds')
     exe=shutil.which('qemu-system-aarch64')
     if not exe: raise ValueError('qemu-system-aarch64 unavailable')
     data=bytearray(); deadline=time.monotonic()+timeout
     with log.open('xb') as stream, selectors.DefaultSelector() as sel:
-        with subprocess.Popen(args(exe,image.resolve(),initrd.resolve()),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT) as proc:
+        with subprocess.Popen(args(exe,image.resolve(),initrd.resolve() if initrd is not None else None),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT) as proc:
             try:
                 sel.register(proc.stdout,selectors.EVENT_READ)
                 while time.monotonic()<deadline:

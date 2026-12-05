@@ -53,3 +53,7 @@ The runner validates archive hash and ARM64 magic, starts a diskless VM without 
 - Existing C++17 frame trace test passed.
 - Shell syntax and missing argument path checked.
 - Rust, Qt, QEMU, actual kernel build, Samsung boot container, physical device drivers: NOT RUN. Rust, QEMU and ARM64 GCC not installed in this environment; kernel sources unavailable.
+
+## Update: real Kernel Build 001 received
+
+The first CI smoke build succeeded and has been reviewed independently. The built-in archive has now been located and byte-compared after gzip decompression. See `BLOCK_01_KERNEL_001.md` for authoritative updated evidence and the new no-rebuild generic QEMU test. The earlier statements about absence of a compiled kernel and independent embedded-archive verification are historical. Hardware acceptance stays OPEN.

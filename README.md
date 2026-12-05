@@ -67,3 +67,7 @@ See `docs/BLOCK_01_STATUS.md` for the updated candidate research, integrated ker
 ## BLOCK 01 — physical target evidence and smoke build
 
 See `docs/BLOCK_01_HARDWARE_EVIDENCE.md` for the exact captured hardware profile and the new upstream diagnostic build workflow. Full device-specific BSP and physical boot remain unverified.
+
+## BLOCK 01 — Kernel Build 001 verified offline
+
+The actual CI artifact has been inspected. See `docs/BLOCK_01_KERNEL_001.md` and `devices/starlte/kernel-build-001-review.json`. Use `tools/review_kernel.py` to verify manifest hashes, exact DTB identity and embedded initramfs bytes. `boot/virt/run-embedded.py` tests the very same Image on generic QEMU virt without a separate initrd. `docs/ci/spyder-kernel-boot-check.yml` retrieves the existing artifact from its original CI run; install it separately in `.github/workflows/`. Physical boot and hardware drivers remain unverified.
