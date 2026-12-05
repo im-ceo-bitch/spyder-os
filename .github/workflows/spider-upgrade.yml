@@ -140,7 +140,7 @@ jobs:
           # The staged tree was formatted, compiled, tested and linted above.
           # Copy that tree, never unformatted original patch files.
           # Existing files outside the patch can also be reformatted by rustfmt.
-          rsync -a \
+          rsync -a --checksum \
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='target/' \
