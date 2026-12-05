@@ -1,0 +1,92 @@
+{
+  "android_memtotal_kib": 3697596,
+  "archive_sha256": "6c4680eef7b4fdb3d0c2178c4ff790cecc8835ab364cbc8f34165054b909a123",
+  "battery_at_capture": {
+    "estimated_asoc_pct": 50,
+    "replacement_required_before_flash": true
+  },
+  "cpu": {
+    "a55": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "a55_midr": "0x410fd051",
+    "m3": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "m3_midr": "0x531f0020"
+  },
+  "display": {
+    "android_override_height": 2220,
+    "android_override_width": 1080,
+    "native_height": 2960,
+    "native_width": 1440,
+    "refresh_hz": 60
+  },
+  "evidence_sha256": {
+    "raw/boot_security.txt": "8409fecaa2df62eb4689f27380dfc10ecd83997467547fef479cd14fcf879869",
+    "raw/cpu_topology.txt": "eca61d21906f70aeac999c47e8b68d68edb780d3adf242a88dfde3da1796bb35",
+    "raw/cpufreq.txt": "38aa1310e132a7c8104868ce680fab015edac5fc81b3feaffc92bdb2f914e32a",
+    "raw/dumpsys_battery.txt": "f7461054208f1a04808f49fccac6ab0424d2694a653088ebd11660be63f8a0dd",
+    "raw/getprop.txt": "7a300d23bb6ab6b4653d28dafa88e98795e79abacfd899d7a88dbe66e6c69b0f",
+    "raw/kernel_config.txt": "6bd3c5d86da678d84f6dd4abe8641648a7b7b4ec58e9cb7d3bcb8e2c74f20a91",
+    "raw/meminfo_proc.txt": "e9cade10ac53e627f406469a244eda919bd19e8c2f86219af3c0f713d7139122",
+    "raw/storage.txt": "3a766f62f735d2fc78ebc49418aac311d839dd597f01fbe614b06253dfafc8ba",
+    "raw/wm.txt": "8c0200d8588a563c8c48d520f8a750e6c99b10eb6fadbe617a4a72b57006c0c4"
+  },
+  "flash_allowed": false,
+  "partition_aliases_at_capture": {
+    "BOOT": "sda10",
+    "BOTA0": "sda1",
+    "BOTA1": "sda2",
+    "BOTA2": "sda7",
+    "CACHE": "sda21",
+    "CPEFS": "sdd1",
+    "CP_DEBUG": "sda24",
+    "DQMDBG": "sda17",
+    "DTB": "sda8",
+    "DTBO": "sda9",
+    "EFS": "sda3",
+    "HIDDEN": "sda22",
+    "KEYSTORAGE": "sda6",
+    "MISC": "sda15",
+    "NAD_REFER": "sda13",
+    "ODM": "sda20",
+    "OMR": "sda23",
+    "PARAM": "sda4",
+    "PERSISTENT": "sda14",
+    "RADIO": "sda12",
+    "RECOVERY": "sda11",
+    "STEADY": "sda16",
+    "SYSTEM": "sda18",
+    "UP_PARAM": "sda5",
+    "USERDATA": "sda25",
+    "VENDOR": "sda19"
+  },
+  "partition_scheme": "non-A/B (observed names)",
+  "partition_sizes_verified": false,
+  "physical_spyder_verified": false,
+  "schema": 1,
+  "security_at_capture": {
+    "flash_locked": true,
+    "kg_rmm": null,
+    "knox_warranty_bit": 0,
+    "oem_unlock_enabled": false,
+    "verified_boot": "green"
+  },
+  "source": "BLOCK 00 Android ADB read-only capture, 2026-12-05; not Spyder OS",
+  "target": {
+    "abi": "arm64-v8a",
+    "bootloader": "G960FXXUHFVG4",
+    "device": "starlte",
+    "hardware_revision": 26,
+    "kernel_release": "4.9.118-23733677",
+    "model": "SM-G960F",
+    "platform": "universal9810"
+  }
+}

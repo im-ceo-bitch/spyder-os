@@ -1,6 +1,6 @@
 # Spyder OS
 
-Foundation 0.1 / Block 01B — ARM64 laboratory boot infrastructure, not a flashable operating system.
+Foundation 0.1 / Block 01 — integrated kernel bring-up increment; physical acceptance OPEN, not flashable.
 
 Independent Linux-based OS, not Android/AOSP, with a reusable foundation for Spyder and Spector. First target: Samsung Galaxy S9 SM-G960F (`starlte`, Exynos 9810). Only System and Settings are in scope for 0.1. No wallet, browser, camera, AI, store, or blockchain integration yet.
 
@@ -50,8 +50,20 @@ Build requires Docker buildx with ARM64 execution; boot requires QEMU. Only a ge
 
 ## ZIP installation
 
-The supplied repository's installer expects `spider-update.zip` at repository root and excludes `.github/`. Before uploading, manually rename `.github/workflows/spider-upgrade.yml.txt` to `.github/workflows/spider-upgrade.yml` in GitHub (if not already done). Its inherited display name mentions Spider Chain; it can be renamed separately. Do not upload to the Chain repository. Existing workflow verifies Rust but does not compile Qt or run Python tests; these require separate checks.
+The supplied repository's installer expects `spider-update.zip` at repository root and excludes `.github/`. The supplied repository already contains the active `.github/workflows/spider-upgrade.yml` workflow named Spyder OS - ZIP Installer. Do not upload to the Chain repository. Existing workflow verifies Rust but does not compile Qt or run Python tests; these require separate checks.
 
 ## Blocks 01C / 01D — candidate BSP and performance instruments
 
-This update preserves 01A/B. It adds an offline, pinned-source kernel candidate builder, exact DTB checks, expanded read-only Android inventory, a driver validation matrix, bounded native Qt swap tracing and read-only Linux hardware / sleep / battery probes. See `docs/DEVICE_BRINGUP_01C.md` and `docs/PERFORMANCE_01D.md` for commands and evidence boundaries. No kernel binary, Samsung boot container or physical measurements are included. Flashing remains prohibited; actual hardware report is still required. The diagnostics do not establish physical display FPS or continuous unplugged sleep. The ZIP installer still checks Rust only; Python and C++ tests have separate commands above and in the docs.
+This update preserves 01A/B. It adds an offline, pinned-source kernel candidate builder, exact DTB checks, expanded read-only Android inventory, a driver validation matrix, bounded native Qt swap tracing and read-only Linux hardware / sleep / battery probes. See `docs/DEVICE_BRINGUP_01C.md` and `docs/PERFORMANCE_01D.md` for commands and evidence boundaries. No kernel binary, Samsung boot container or physical measurements are included. Flashing remains prohibited; actual hardware report received, physical Spyder OS checks outstanding. The diagnostics do not establish physical display FPS or continuous unplugged sleep. The ZIP installer still checks Rust only; Python and C++ tests have separate commands above and in the docs.
+
+## Block 01E — early ARM64 runtime
+
+Build a minimal standalone RAM-only diagnostic initramfs with Python, Clang and LLD: `mkdir -p dist && python3 boot/early/build.py dist/early-arm64`. No Docker or target libc required. It does not produce Samsung firmware. See `docs/EARLY_RUNTIME_01E.md` for verification, generic VM test and BLOCK 00 evidence limitations.
+
+## Block 01 integrated build and evidence status
+
+See `docs/BLOCK_01_STATUS.md` for the updated candidate research, integrated kernel + initramfs build, diskless QEMU smoke test, and physical blockers. No actual device kernel or flashable image is included.
+
+## BLOCK 01 — physical target evidence and smoke build
+
+See `docs/BLOCK_01_HARDWARE_EVIDENCE.md` for the exact captured hardware profile and the new upstream diagnostic build workflow. Full device-specific BSP and physical boot remain unverified.

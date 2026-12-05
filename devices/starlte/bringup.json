@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "target": "starlte",
-  "kernel_policy": "mainline-first; exact commit pending review",
+  "kernel_policy": "mainline-first; community Exynos 9810 ports to review; exact commit pending",
   "kernel_commit": null,
   "device_tree": null,
   "boot_container": null,
@@ -19,8 +19,19 @@
     "DRM/KMS and touch",
     "GPU and suspend"
   ],
-  "stage": "01C candidate tooling only",
+  "stage": "01 integrated bring-up tooling; physical acceptance open",
   "upstream_dts_candidate": "arch/arm64/boot/dts/exynos/exynos9810-starlte.dts",
   "driver_matrix": "devices/starlte/driver-matrix.json",
-  "candidate_builder": "boot/starlte/build-kernel.sh"
+  "candidate_builder": "boot/starlte/build-kernel.sh",
+  "integrated_builder": "boot/starlte/build-integrated.sh",
+  "reported_hardware": {
+    "source": "BLOCK 00 full archive, raw observations cross-checked 2026-12-05",
+    "profile": "devices/starlte/hardware-baseline.json",
+    "model": "SM-G960F",
+    "soc": "Exynos 9810",
+    "hardware_revision": 26,
+    "bootloader_locked": true,
+    "oem_unlock_enabled": false,
+    "battery_condition": "firmware ASOC 50%; replacement before flash or stress testing"
+  }
 }

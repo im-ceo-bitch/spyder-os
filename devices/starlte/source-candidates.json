@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "name": "upstream smoke baseline",
+      "url": "https://github.com/torvalds/linux.git",
+      "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+      "provenance": "BLOCK 00 KERNEL_RESEARCH.md reported HEAD; not independently fetched; diagnostic only"
+    },
+    {
+      "name": "uniLoader",
+      "url": "https://github.com/ivoszbg/uniLoader.git",
+      "commit": "667b7696e7fbf6921196a16fac4db17c3447f6dc",
+      "provenance": "BLOCK 00 KERNEL_RESEARCH.md; not independently fetched; boot shim review only"
+    },
+    {
+      "name": "vendor reference",
+      "url": "https://github.com/LineageOS/android_kernel_samsung_exynos9810.git",
+      "commit": "6a9461f9460ca51d1217e5069a5d5556fcc79e63",
+      "provenance": "BLOCK 00 KERNEL_RESEARCH.md; 4.9 reference only"
+    },
+    {
+      "name": "community driver reference S9+",
+      "url": "https://github.com/SheroAbi/galaxy-s9plus-mainline-linux",
+      "commit": null,
+      "provenance": "public project; SM-G965F, must review and pin"
+    },
+    {
+      "name": "community driver reference S9",
+      "url": "https://github.com/Zerone-Laboratories/ztos-core",
+      "commit": null,
+      "provenance": "public project; SM-G960N, must review and pin"
+    }
+  ],
+  "approved_release_kernel": null,
+  "flash_allowed": false
+}

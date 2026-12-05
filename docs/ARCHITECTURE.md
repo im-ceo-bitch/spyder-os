@@ -35,3 +35,11 @@ Generic ARM64 QEMU virt only: Debian trixie kernel/initramfs, ext4 root filesyst
 ## Block 01C/D implementation boundary
 
 A review-only raw ARM64 kernel candidate builder and exact-board DTB checker now exist. This is not a finished BSP or physical boot path. The Qt shell has explicit diagnostic-only swap tracing; Linux power/hardware probes collect read-only evidence and never grant physical release approval. See DEVICE_BRINGUP_01C.md and PERFORMANCE_01D.md. No compositor, persistent IPC, verified Samsung boot container or new hardware driver is shipped. The original performance thresholds remain goals.
+
+## Block 01E early userspace
+
+A separate static AArch64 `/init` provides a RAM-only filesystem probe (proc, sysfs, devtmpfs) with bounded boot markers. It has no disk mounting, hardware control, network or shell. It is a diagnostic before the Rust runtime, not a replacement production init system. See `EARLY_RUNTIME_01E.md`. No kernel or physical boot is verified.
+
+## Block 01 integration
+
+The starlte build path can now embed the standalone early RAM diagnostic in a reviewed kernel and inventory its raw outputs. The generic diskless VM test is separate from device verification. See BLOCK_01_STATUS.md. No new board driver or boot container is claimed.
