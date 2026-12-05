@@ -60,8 +60,8 @@
     "sha256": "ce77c8d97fc81454b0423088c05f71deb58eb424e9b9300c819a0316632e02a2"
   },
   "core/performance-012/Dockerfile": {
-    "bytes": 4745,
-    "sha256": "f020b2fce153838babcbe5b613c41d55e87f6745dcf72ac83292986166dd84c8"
+    "bytes": 5026,
+    "sha256": "ebbbdcf0bf2901c022828b4ca3d225385ca1a4791cc685f7cc04b516bf9d90b5"
   },
   "core/performance-012/README.md": {
     "bytes": 4464,
@@ -88,8 +88,8 @@
     "sha256": "d2e4be8a5ffcc4a03cc5013d88b0107237445b97c6b38adeb6cca6a18a7c03b4"
   },
   "core/performance-012/manifest.json": {
-    "bytes": 3998,
-    "sha256": "38d2f65df884db9fb535c1aadf9f12f3e89da3a1ac0b69053177a371ba7283df"
+    "bytes": 4091,
+    "sha256": "68060729657d3f4c3752d504d439c0e103f6eafc03f310876aeebac51e4cc451"
   },
   "core/performance-012/runtime/collect_report.py": {
     "bytes": 2542,

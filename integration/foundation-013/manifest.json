@@ -75,7 +75,7 @@
       "path": "integration/foundation-013/inputs-012.json",
       "operation": "add",
       "before_sha256": null,
-      "after_sha256": "d8666cd1cfdac2e32aad108086512bb7293b07404fd673e6a8056bd364d1f79d",
+      "after_sha256": "0f10c171068a7b83b6964bc0745515bae50922ef386fe87c6b0597619383ff10",
       "bytes": 13815
     },
     {
@@ -99,5 +99,6 @@
       "after_sha256": "fd8d1308e9b8326f957f555b5a13687ac8468941a58837347efc4d29c4c38b6b",
       "bytes": 3143
     }
-  ]
+  ],
+  "hotfix_014": "Updated input hashes for Dockerfile hotfix; prior evidence remains historical"
 }

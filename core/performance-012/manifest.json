@@ -18,8 +18,8 @@
       "path": "core/performance-012/Dockerfile",
       "operation": "add",
       "before_sha256": null,
-      "after_sha256": "f020b2fce153838babcbe5b613c41d55e87f6745dcf72ac83292986166dd84c8",
-      "bytes": 4745
+      "after_sha256": "ebbbdcf0bf2901c022828b4ca3d225385ca1a4791cc685f7cc04b516bf9d90b5",
+      "bytes": 5026
     },
     {
       "path": "core/performance-012/README.md",
@@ -112,5 +112,6 @@
       "after_sha256": "7edde1efced3b63248e52b41eefadaaca4b1dad1ecdb6d137a5c4f84101c1f01",
       "bytes": 7068
     }
-  ]
+  ],
+  "hotfix_014": "Docker-managed hosts/hostname moved to packer; prior tests are historical"
 }

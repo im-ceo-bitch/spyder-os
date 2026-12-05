@@ -33,8 +33,6 @@ RUN set -eux; groupadd -f video; groupadd -f render; groupadd -f input; useradd 
     passwd -l root; mkdir -p /proc /sys /dev /run /etc/systemd/system/multi-user.target.wants /etc/systemd/journald.conf.d; \
     chmod 0755 /usr/local/lib/spyder/launch-shell.sh; \
     printf 'SPYDER_FOUNDATION_ROOTFS_V1\n' > /etc/spyder-rootfs-id; \
-    printf 'spyder-starlte\n' > /etc/hostname; \
-    printf '127.0.0.1 localhost spyder-starlte\n' > /etc/hosts; \
     printf 'tmpfs /tmp tmpfs nosuid,nodev,mode=1777 0 0\n' > /etc/fstab; \
     printf '[Journal]\nStorage=volatile\nRuntimeMaxUse=16M\nRuntimeMaxFileSize=4M\nForwardToConsole=no\n' > /etc/systemd/journald.conf.d/spyder.conf; \
     ln -sf /lib/systemd/system/multi-user.target /etc/systemd/system/default.target; \
@@ -52,6 +50,11 @@ RUN set -eux; install -d -m0700 -o spyder -g spyder /tmp/spyder-test; \
 FROM debian:trixie-slim AS packer
 RUN apt-get update && apt-get install -y --no-install-recommends e2fsprogs python3 && rm -rf /var/lib/apt/lists/*
 COPY --from=smoke / /rootfs/
+# BuildKit supplies /etc/hosts and /etc/hostname in RUN containers; only write the exported root.
+RUN set -eux; rm -f /rootfs/etc/hosts /rootfs/etc/hostname; \
+    printf 'spyder-starlte\n' > /rootfs/etc/hostname; \
+    printf '127.0.0.1 localhost\n127.0.1.1 spyder-starlte\n::1 localhost ip6-localhost ip6-loopback\n' > /rootfs/etc/hosts; \
+    chmod 0644 /rootfs/etc/hosts /rootfs/etc/hostname
 COPY platform/boot/native-008/rootfs/package.py /tmp/package.py
 RUN python3 /tmp/package.py /rootfs /out
 FROM scratch AS artifacts

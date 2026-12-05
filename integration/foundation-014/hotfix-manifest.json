@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "release": "foundation-hotfix-014",
+  "base_git_commit": "2b70b6e63ae7e10ece58d14f93b3864e673a34fc",
+  "base_archive_sha256": "935e998c54378895c913dbc1a78b5c7956087b817b9fda71bebdfbe94446a8ca",
+  "target_branch": "main",
+  "deleted_files": [],
+  "flash_allowed": false,
+  "rootfs_built": false,
+  "physical_verified": false,
+  "checks": {
+    "release_tests": 12,
+    "verify_sources": 89,
+    "packer_shell_fixture": "pass",
+    "docker_build": "not run; Docker unavailable"
+  },
+  "files": [
+    {
+      "path": "core/performance-012/Dockerfile",
+      "operation": "modify",
+      "before_sha256": "f020b2fce153838babcbe5b613c41d55e87f6745dcf72ac83292986166dd84c8",
+      "after_sha256": "ebbbdcf0bf2901c022828b4ca3d225385ca1a4791cc685f7cc04b516bf9d90b5",
+      "bytes": 5026
+    },
+    {
+      "path": "core/performance-012/manifest.json",
+      "operation": "modify",
+      "before_sha256": "38d2f65df884db9fb535c1aadf9f12f3e89da3a1ac0b69053177a371ba7283df",
+      "after_sha256": "68060729657d3f4c3752d504d439c0e103f6eafc03f310876aeebac51e4cc451",
+      "bytes": 4091
+    },
+    {
+      "path": "integration/foundation-013/inputs-012.json",
+      "operation": "modify",
+      "before_sha256": "d8666cd1cfdac2e32aad108086512bb7293b07404fd673e6a8056bd364d1f79d",
+      "after_sha256": "0f10c171068a7b83b6964bc0745515bae50922ef386fe87c6b0597619383ff10",
+      "bytes": 13815
+    },
+    {
+      "path": "integration/foundation-013/manifest.json",
+      "operation": "modify",
+      "before_sha256": "6b0bc81568c70cb43a8cac69efc0256a7a781173747df7a278520afb2acc3c1b",
+      "after_sha256": "05c04c8b46b95f37c0d57fd022ce2ab23e305ec59ea61e1f9c7bb85ad1cd908d",
+      "bytes": 3748
+    }
+  ]
+}
