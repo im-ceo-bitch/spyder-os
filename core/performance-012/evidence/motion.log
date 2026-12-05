@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: drag tracks finger and clamps; invalid values safe
+ok 1 - drag tracks finger and clamps; invalid values safe
+  ---
+  duration_ms: 0.892377
+  type: 'test'
+  ...
+# Subtest: hysteresis and fling
+ok 2 - hysteresis and fling
+  ---
+  duration_ms: 0.25375
+  type: 'test'
+  ...
+# Subtest: monotonic bounded critically damped curves and exact endpoint
+ok 3 - monotonic bounded critically damped curves and exact endpoint
+  ---
+  duration_ms: 38.208326
+  type: 'test'
+  ...
+# Subtest: interruption uses current position and reduced motion settles faster
+ok 4 - interruption uses current position and reduced motion settles faster
+  ---
+  duration_ms: 0.579805
+  type: 'test'
+  ...
+# Subtest: nonfinite inputs remain bounded
+ok 5 - nonfinite inputs remain bounded
+  ---
+  duration_ms: 0.173253
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 49.522774
+TAP version 13
+# Subtest: only two first party apps
+ok 1 - only two first party apps
+  ---
+  duration_ms: 0.858642
+  type: 'test'
+  ...
+# Subtest: recent is bounded, ordered, deduplicated
+ok 2 - recent is bounded, ordered, deduplicated
+  ---
+  duration_ms: 0.909682
+  type: 'test'
+  ...
+# Subtest: short or reversed movement not navigation
+ok 3 - short or reversed movement not navigation
+  ---
+  duration_ms: 0.34871
+  type: 'test'
+  ...
+# Subtest: up swipe home, pause recent
+ok 4 - up swipe home, pause recent
+  ---
+  duration_ms: 0.187516
+  type: 'test'
+  ...
+# Subtest: missing readings never become invented zero
+ok 5 - missing readings never become invented zero
+  ---
+  duration_ms: 2.43663
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13.923071
+PASS 1
+PASS 2
+PASS 3
+PASS 4
+PASS 5
+PASS 6
+PASS 7
+PASS 8
+PASS 9
+PASS 10
+PASS 11
+PASS 12
+PASS 13
+PASS 14
+14/14 passed

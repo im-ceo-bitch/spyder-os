@@ -1,0 +1,11 @@
+{
+  "python_device_tests": 17,
+  "javascript_model_tests": 14,
+  "integration_stage_tests": 6,
+  "all_passed": true,
+  "qt_configure": "blocked_missing_Qt6Config.cmake",
+  "qml_runtime": "not_run",
+  "arm64_rootfs": "not_built",
+  "physical_validation": "not_run",
+  "flash_allowed": false
+}

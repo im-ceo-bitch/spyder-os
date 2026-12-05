@@ -1,0 +1,24 @@
+patching file arch/aarch64/reloc.S
+patching file arch/aarch64/linker.lds.S
+patching file arch/aarch64/linker.lds.S
+patching file arch/aarch64/reloc.S
+patching file arch/aarch64/start.S
+patching file arch/aarch64/load-kernel.c
+patching file include/main/boot-fdt.h
+patching file main/boot-fdt.c
+patching file main/boot.c
+patching file main/main.c
+patching file configs/spyder_starlte_008_defconfig
+scripts/kconfig/conf.c:647:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  647 | void xfgets(str, size, in)
+      |      ^
+1 warning generated.
+#
+# configuration written to .config
+#
+scripts/kconfig/conf --silentoldconfig Kconfig
+lib/simplefb/simplefb.c:66:26: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   66 | int get_font_scale_factor()
+      |                          ^
+      |                           void
+1 warning generated.

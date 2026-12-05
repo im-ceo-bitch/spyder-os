@@ -1,0 +1,29 @@
+[Unit]
+Description=Spyder Foundation graphical shell (physical target)
+After=local-fs.target systemd-udevd.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=spyder
+Group=spyder
+SupplementaryGroups=video render input
+RuntimeDirectory=spyder-shell
+Environment=HOME=/run/spyder-shell
+Environment=XDG_RUNTIME_DIR=/run/spyder-shell
+ExecStartPre=/usr/bin/python3 /usr/local/lib/spyder/spyder-hardware-report.py
+ExecStart=/usr/local/lib/spyder/launch-shell.sh
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# Do not use PrivateDevices: the shell needs display and input devices.
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

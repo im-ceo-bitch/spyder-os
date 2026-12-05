@@ -1,0 +1,21 @@
+test_impossible_rate (test_core.Frames.test_impossible_rate) ... ok
+test_invalid (test_core.Frames.test_invalid) ... ok
+test_missed (test_core.Frames.test_missed) ... ok
+test_nominal (test_core.Frames.test_nominal) ... ok
+test_stall (test_core.Frames.test_stall) ... ok
+test_conflict (test_core.Integration.test_conflict) ... ok
+test_inside_repo (test_core.Integration.test_inside_repo) ... ok
+test_stage (test_core.Integration.test_stage) ... ok
+test_disconnected (test_core.Profiles.test_disconnected) ... ok
+test_discovery (test_core.Profiles.test_discovery) ... ok
+test_drm_software (test_core.Profiles.test_drm_software) ... ok
+test_eglfs (test_core.Profiles.test_eglfs) ... ok
+test_invalid_profile (test_core.Profiles.test_invalid_profile) ... ok
+test_linuxfb (test_core.Profiles.test_linuxfb) ... ok
+test_missing_fb (test_core.Profiles.test_missing_fb) ... ok
+test_missing_render (test_core.Profiles.test_missing_render) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.028s
+
+OK

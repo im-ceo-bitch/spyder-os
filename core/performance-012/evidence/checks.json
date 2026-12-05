@@ -1,0 +1,14 @@
+{
+  "new_python_cpp_cases": 16,
+  "previous_device_api_regression_cases": 17,
+  "previous_js_cases": 24,
+  "tests_passed": 57,
+  "shell_syntax": "pass",
+  "qt_configure": "blocked_missing_sdk",
+  "docker_build": "not_run_unavailable",
+  "arm64_rootfs_built": false,
+  "physical_device_tested": false,
+  "flash_allowed": false,
+  "measured_fps": null,
+  "measured_energy_improvement": null
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Spyder restricted display control socket
+[Socket]
+ListenStream=/run/spyder-hardware.sock
+SocketUser=root
+SocketGroup=spyder
+SocketMode=0660
+RemoveOnStop=true
+[Install]
+WantedBy=sockets.target

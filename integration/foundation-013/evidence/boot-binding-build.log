@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "target": "SM-G960F/starlte",
+  "flash_allowed": false,
+  "physical_boot_verified": false,
+  "container_sha256": "25b5f13f9b17c1e8487f085fbf23958e870c864abc05c3b7b0962937e405fc80",
+  "container_bytes": 54560784,
+  "physical_boot_partition_bytes": 57671680,
+  "headroom_bytes": 3110896,
+  "elf": {
+    "schema": 1,
+    "entry": "0x85000000",
+    "load_segments": 5,
+    "writable_executable_segments": 0,
+    "noload_bss_stack": true,
+    "all_allocated_file_sections_match": true,
+    "embedded_kernel_sha256": "c8cf22ca88bae373ce2202919f65aae633863f5ba2f1bb95a3fe9781dc0a55d0",
+    "embedded_dtb_sha256": "5911dffc632e9971d2d7cc0120635f55062f3c562e4c4273102c6a5c22ea03d2",
+    "raw_sha256": "a422ab3d73625390d11740a876c75909b0297a0b504334449e7f193a96cd1f83",
+    "raw_bytes": 54253032,
+    "scope": "static ELF permissions only; MMU state and device handoff not verified",
+    "flash_allowed": false
+  },
+  "spans": {
+    "loader": {
+      "start": "0x85000000",
+      "end_exclusive": "0x88439000",
+      "bytes": 54759424,
+      "candidate_reference_static_pass": true
+    },
+    "kernel": {
+      "start": "0x92000000",
+      "end_exclusive": "0x95470000",
+      "bytes": 54984704,
+      "candidate_reference_static_pass": true
+    },
+    "ramdisk": {
+      "start": "0x84000000",
+      "end_exclusive": "0x84000c40",
+      "bytes": 3136,
+      "candidate_reference_static_pass": true
+    }
+  },
+  "root_device": "/dev/sda1",
+  "rootfs_present": false,
+  "external_init_sha256": "4955d32f7037fcca90d8f1482585a4bd6899ab8329c6b71cd4f01cb036a848eb",
+  "kernel_rebuilt": false,
+  "kernel_source_commit": "8cd9520d35a6c38db6567e97dd93b1f11f185dc6",
+  "source_inputs": {
+    "source": "aaaa9be4d4b0c6d2ec767556b02c08c57b2fd608198e8eca6d321c10183a98b8",
+    "reference": "8cc54210ef40983a6828c31e3f1390c1b407979ce5dd656974dca938b5a45932",
+    "bsp": "492fda0e405f4d478cfc25d9f7bac6c50b40d714ca3381334e1c77eeffe87819"
+  },
+  "patches": {
+    "uniloader-bounded-relocation.review.patch": "be4f9f06ffb6a8ec2e20d86ca3cd79ee4e94c55048f54746a46f4bb7f8a25395",
+    "uniloader-noload-004.patch": "50d93e0a45f4a4fa2dd2ef8980336ca4fd963f04ddc9b1ad65c60ba18c5c502e",
+    "handoff.patch": "756a55eba1ab4ee136acf59ab913bb2dfca185dae141d0b1e51bb2d496b149a9"
+  },
+  "remaining": [
+    "Physical handoff and Linux/PID1 unverified",
+    "Dynamic firmware regions and pstore ownership unresolved",
+    "Qt ARM64 rootfs not built or installed",
+    "Actual GPU/UFS/input/USB/power unverified",
+    "Battery unreliable"
+  ]
+}

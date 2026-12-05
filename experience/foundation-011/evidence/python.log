@@ -1,0 +1,22 @@
+test_ambiguous (__main__.DeviceTests.test_ambiguous) ... ok
+test_backlight (__main__.DeviceTests.test_backlight) ... ok
+test_broker (__main__.DeviceTests.test_broker) ... ok
+test_cli_host (__main__.DeviceTests.test_cli_host) ... ok
+test_cli_reject (__main__.DeviceTests.test_cli_reject) ... ok
+test_command_rejected (__main__.DeviceTests.test_command_rejected) ... ok
+test_cpu_delta (__main__.DeviceTests.test_cpu_delta) ... ok
+test_cpu_parse (__main__.DeviceTests.test_cpu_parse) ... ok
+test_cpu_reset (__main__.DeviceTests.test_cpu_reset) ... ok
+test_empty (__main__.DeviceTests.test_empty) ... ok
+test_gpu (__main__.DeviceTests.test_gpu) ... ok
+test_malformed (__main__.DeviceTests.test_malformed) ... ok
+test_metrics (__main__.DeviceTests.test_metrics) ... ok
+test_peer_rejected (__main__.DeviceTests.test_peer_rejected) ... ok
+test_process_sort_and_scope (__main__.DeviceTests.test_process_sort_and_scope) ... ok
+test_range (__main__.DeviceTests.test_range) ... ok
+test_readonly (__main__.DeviceTests.test_readonly) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.153s
+
+OK

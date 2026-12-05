@@ -1,0 +1,11 @@
+test_bridge (__main__.StageTests.test_bridge) ... ok
+test_conflict_rejected (__main__.StageTests.test_conflict_rejected) ... ok
+test_existing_dest_rejected (__main__.StageTests.test_existing_dest_rejected) ... ok
+test_legacy_preserved (__main__.StageTests.test_legacy_preserved) ... ok
+test_rootfs_recipe (__main__.StageTests.test_rootfs_recipe) ... ok
+test_routes (__main__.StageTests.test_routes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.139s
+
+OK

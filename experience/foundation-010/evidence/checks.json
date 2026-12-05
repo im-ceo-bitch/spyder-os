@@ -1,0 +1,17 @@
+{
+  "navigation_node": {
+    "passed": 5,
+    "failed": 0
+  },
+  "python_stage": {
+    "passed": 9,
+    "failed": 0
+  },
+  "shell_syntax": "pass",
+  "qt6_configure": "blocked_missing_Qt6Config.cmake",
+  "qml_runtime": "not_run",
+  "qml_test_suite": "prepared_not_run",
+  "docker_arm64": "not_run",
+  "physical_device": "not_run",
+  "flash_allowed": false
+}

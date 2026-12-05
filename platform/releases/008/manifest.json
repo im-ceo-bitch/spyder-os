@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "release": "spyder-platform-008",
+  "block": "01 Native Boot & Hardware",
+  "base_git_commit": "286442639ccbcf657801fe85a8e9bfb3b77cede4",
+  "target_branch": "dev/platform",
+  "base_scope": "provided main snapshot; remote HEAD unverified",
+  "reviewed_repo_zip_sha256": "136d22d3dbb1841322e77e07865bc478fb76e45af7515205bf6a7dfc3fbbd48b",
+  "deleted_files": [],
+  "files": [
+    {
+      "path": "platform/boot/native-008/build_candidate.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "60378e86185952678987b4ef638ac7d7b37d388daa3eb5eb2afd1b60068e49ea",
+      "bytes": 10735
+    },
+    {
+      "path": "platform/boot/native-008/build_init.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "eae23e537aedef6de2cfc829edb23b3543c6d1b460e217135a65eca2b4af81e1",
+      "bytes": 1712
+    },
+    {
+      "path": "platform/boot/native-008/handoff.patch",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "756a55eba1ab4ee136acf59ab913bb2dfca185dae141d0b1e51bb2d496b149a9",
+      "bytes": 8025
+    },
+    {
+      "path": "platform/boot/native-008/init.c",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "24a80558927b8babfc56313ffc3874f8abd364aa6af73a8b81a64272c3106eb3",
+      "bytes": 9603
+    },
+    {
+      "path": "platform/boot/native-008/root_arg.h",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "581dc15fd8b85d6c5de355652e92eb2293e645d40fd76f8ddca1d71650e205fb",
+      "bytes": 1518
+    },
+    {
+      "path": "platform/boot/native-008/rootfs/Dockerfile",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "9ff3fbc641d7785d917cf5f719a7cac514415dd023a9f070ad7caf41be7aeb17",
+      "bytes": 3309
+    },
+    {
+      "path": "platform/boot/native-008/rootfs/launch-shell.sh",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "5835b91804384463cb2537c0b1f0e3c59888c29310aeb309a424e56b708cdff5",
+      "bytes": 1166
+    },
+    {
+      "path": "platform/boot/native-008/rootfs/package.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "bc0cd36dc08eebafb84d77ea7d9f8c5ab029e23e7d7892dcd4edfd6b8878dbef",
+      "bytes": 2364
+    },
+    {
+      "path": "platform/boot/native-008/rootfs/spyder-hardware-report.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "faa7d40f750b67f56ada2577a6034d19a1c5e0545ea5a1711c38f019bdd2c30b",
+      "bytes": 1189
+    },
+    {
+      "path": "platform/boot/native-008/rootfs/spyder-shell.service",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "90654bb2aee5865722b03d552264d77b005b18d8c922013dce3ae2156582d2e5",
+      "bytes": 784
+    },
+    {
+      "path": "platform/boot/native-008/test_candidate.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "e1868bb080a64066234269df81a5fcd3112cb1320085da8d87b45861ab99f9be",
+      "bytes": 3996
+    },
+    {
+      "path": "platform/boot/native-008/test_root_arg.c",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "faec3c85c8c9810493a23e7b6fb46cc15d5b0c570888fd5dd61505aeeb87f543",
+      "bytes": 1072
+    },
+    {
+      "path": "platform/devices/samsung/starlte/native-008/hardware-contract.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "cd9da31d5f8d9f74e5594e070a7b16a9c2b5e9c060fe41afbc64d173a8bb6f5f",
+      "bytes": 1616
+    },
+    {
+      "path": "platform/releases/008/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "eaa6488021ab3d68318d84ff7d4cac1f838baa344950cafb2c843a01f29cd85d",
+      "bytes": 5489
+    },
+    {
+      "path": "platform/releases/008/existing-tools-tests.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "4ff7e0ee7bc3935a0039f58f47329b4e585a78c5a9d80eee2143e64489feef9a",
+      "bytes": 213
+    },
+    {
+      "path": "platform/releases/008/loader-build.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "2d7cfd111b9388b80087cbcd73c937403cf78fa25219929b8dd6e96652f43ccd",
+      "bytes": 998
+    },
+    {
+      "path": "platform/releases/008/native-tests.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "8e869fdee3742c362e1451c9172997d86eca2f5508b514ee1e3e63296ccd8973",
+      "bytes": 1085
+    },
+    {
+      "path": "platform/releases/008/tests.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "e07d541b00bfe6c8ef3707a1e38fdf35944d8b39277fb919d78244580f901d3e",
+      "bytes": 422
+    },
+    {
+      "path": "platform/releases/008/validation.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "8d498df5ac5cdd957e523f3147280075f7f49a5314174f8a607b87155510711b",
+      "bytes": 2515
+    }
+  ],
+  "manifest_self_excluded": true,
+  "dependencies": {
+    "hardware": "SM-G960F/starlte Exynos 9810",
+    "source_input_sha256": {
+      "source": "aaaa9be4d4b0c6d2ec767556b02c08c57b2fd608198e8eca6d321c10183a98b8",
+      "reference": "8cc54210ef40983a6828c31e3f1390c1b407979ce5dd656974dca938b5a45932",
+      "bsp": "492fda0e405f4d478cfc25d9f7bac6c50b40d714ca3381334e1c77eeffe87819"
+    },
+    "toolchain": "clang/LLVM, make, patch, Python3; Docker Buildx ARM64 for separate rootfs (not executed)"
+  },
+  "tests": {
+    "schema": 1,
+    "existing_python": {
+      "tools": 113,
+      "platform_boot": 19,
+      "firmware": 8,
+      "recovery": 10
+    },
+    "new_python": 12,
+    "host_c_parser_cases": 14,
+    "independent_clean_llvm_builds": 2,
+    "identical_elf": true,
+    "identical_container": true,
+    "identical_initramfs": true,
+    "identical_dtb": true,
+    "shell_syntax_checked": true,
+    "python_syntax_checked": true,
+    "docker_rootfs_built": false,
+    "qemu_executed": false,
+    "physical_boot_verified": false,
+    "flash_allowed": false
+  },
+  "flash_allowed": false,
+  "block_physical_closed": false
+}

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "release": "spyder-foundation-013",
+  "block": "06 Foundation Release Candidate integration",
+  "base_git_commit": "286442639ccbcf657801fe85a8e9bfb3b77cede4",
+  "base_archive_sha256": "136d22d3dbb1841322e77e07865bc478fb76e45af7515205bf6a7dfc3fbbd48b",
+  "previous_archive_sha256": "f6882c8b13dbc4401b89634017f4c6c9492cd818ea6635c5bf06a7168d953611",
+  "previous_files": 89,
+  "target_branch": "integration; existing ZIP Installer main",
+  "remote_head_verified": false,
+  "deleted_files": [],
+  "flash_allowed": false,
+  "physical_verified": false,
+  "rootfs_built": false,
+  "checks": "integration/foundation-013/evidence/checks.json",
+  "manifest_self_excluded": true,
+  "files": [
+    {
+      "path": "integration/foundation-013/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "fe26f1849ee50534cf5057e2cddf2611589758cd693e4a0939967ec1c38797f1",
+      "bytes": 4240
+    },
+    {
+      "path": "integration/foundation-013/evidence/boot-binding-build.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "2ec0950b21b1b3dabebce1f0a585d4742e70a112e6ac31586f283f2e073031b6",
+      "bytes": 2522
+    },
+    {
+      "path": "integration/foundation-013/evidence/boot-binding-check.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "f96f2e0bf82d511498b29febf32abbb97e7f694d83e8438bdd71529d0aba0786",
+      "bytes": 151
+    },
+    {
+      "path": "integration/foundation-013/evidence/checks.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "be01953c5d530c32c7d4c789bb6e75b3c2a4a77b48ca3e9ba7abb062040e84df",
+      "bytes": 738
+    },
+    {
+      "path": "integration/foundation-013/evidence/device-tests.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "d60222676fa5a443806f9172d0bf7c5a78ed04b01be475902e4d0a466a956d28",
+      "bytes": 1127
+    },
+    {
+      "path": "integration/foundation-013/evidence/integration-tests.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "2f38d2494588b4d5e9062153e21979c7aeb893790ccb7708660f25affa4bf65a",
+      "bytes": 991
+    },
+    {
+      "path": "integration/foundation-013/evidence/js-tests.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "e76cb2f51e79754fca7e97c8aaa23e691c223733953428878e750c576d7e5790",
+      "bytes": 2186
+    },
+    {
+      "path": "integration/foundation-013/evidence/performance-tests.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "fc9dd065d6eac072538ddfec2633f93cf3dd5e54964b59b2196d03604ec1891c",
+      "bytes": 1327
+    },
+    {
+      "path": "integration/foundation-013/inputs-012.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "d8666cd1cfdac2e32aad108086512bb7293b07404fd673e6a8056bd364d1f79d",
+      "bytes": 13815
+    },
+    {
+      "path": "integration/foundation-013/release.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "8ade1f3ead08e4bcdece458471622cb0a4866a3d0689ee6b39778313844cc68a",
+      "bytes": 7852
+    },
+    {
+      "path": "integration/foundation-013/spyder-foundation-arm64.yml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "f6b88a112beead2cf3d05678fa7adcc0fc0b7e1b30914de7d07ad2fce3b6e16b",
+      "bytes": 1118
+    },
+    {
+      "path": "integration/foundation-013/tests/test_release.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "fd8d1308e9b8326f957f555b5a13687ac8468941a58837347efc4d29c4c38b6b",
+      "bytes": 3143
+    }
+  ]
+}

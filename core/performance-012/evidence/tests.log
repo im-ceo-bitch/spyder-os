@@ -1,0 +1,22 @@
+test_bad_pressure (__main__.PerformanceTests.test_bad_pressure) ... ok
+test_cli_light (__main__.PerformanceTests.test_cli_light) ... ok
+test_cpp_policy (__main__.PerformanceTests.test_cpp_policy) ... health policy assertions passed
+ok
+test_docker_contract (__main__.PerformanceTests.test_docker_contract) ... ok
+test_gui_integration (__main__.PerformanceTests.test_gui_integration) ... ok
+test_light_skips_proc (__main__.PerformanceTests.test_light_skips_proc) ... ok
+test_missing (__main__.PerformanceTests.test_missing) ... ok
+test_negative_suspend (__main__.PerformanceTests.test_negative_suspend) ... ok
+test_pressure (__main__.PerformanceTests.test_pressure) ... ok
+test_report_invalid_duration (__main__.PerformanceTests.test_report_invalid_duration) ... ok
+test_report_summary (__main__.PerformanceTests.test_report_summary) ... ok
+test_staging_guard (__main__.PerformanceTests.test_staging_guard) ... ok
+test_suspend (__main__.PerformanceTests.test_suspend) ... ok
+test_unit_contract (__main__.PerformanceTests.test_unit_contract) ... ok
+test_watchdog_abstract_socket (__main__.PerformanceTests.test_watchdog_abstract_socket) ... ok
+test_watchdog_path_socket (__main__.PerformanceTests.test_watchdog_path_socket) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.863s
+
+OK

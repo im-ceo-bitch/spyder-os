@@ -1,0 +1,15 @@
+[Unit]
+Description=Spyder restricted backlight service
+[Service]
+ExecStart=/usr/bin/python3 -I /usr/local/lib/spyder/device-api/broker_entry.py
+User=root
+Group=root
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=CAP_DAC_OVERRIDE
+MemoryMax=64M
+TasksMax=4

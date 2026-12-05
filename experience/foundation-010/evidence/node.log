@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: only two first party apps
+ok 1 - only two first party apps
+  ---
+  duration_ms: 1.010141
+  type: 'test'
+  ...
+# Subtest: recent is bounded, ordered, deduplicated
+ok 2 - recent is bounded, ordered, deduplicated
+  ---
+  duration_ms: 1.048893
+  type: 'test'
+  ...
+# Subtest: short or reversed movement not navigation
+ok 3 - short or reversed movement not navigation
+  ---
+  duration_ms: 0.43713
+  type: 'test'
+  ...
+# Subtest: up swipe home, pause recent
+ok 4 - up swipe home, pause recent
+  ---
+  duration_ms: 0.24004
+  type: 'test'
+  ...
+# Subtest: missing readings never become invented zero
+ok 5 - missing readings never become invented zero
+  ---
+  duration_ms: 0.463188
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.04864

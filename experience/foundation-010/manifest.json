@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "release": "spyder-foundation-010",
+  "block": "03 Spyder Native Experience",
+  "base_git_commit": "286442639ccbcf657801fe85a8e9bfb3b77cede4",
+  "base_archive_sha256": "136d22d3dbb1841322e77e07865bc478fb76e45af7515205bf6a7dfc3fbbd48b",
+  "target_branch": "dev/experience (new files); previous blocks dev/platform and dev/core; ZIP installer applies main",
+  "remote_head_verified": false,
+  "cumulative_previous_release": {
+    "archive_sha256": "8168a960fb75a8ca0787698e3aaa2b7d9c9fa6c0a878da83fcb29c920b3fb4f2",
+    "files": 35
+  },
+  "deleted_files": [],
+  "flash_allowed": false,
+  "checks": "experience/foundation-010/evidence/checks.json",
+  "files": [
+    {
+      "path": "experience/foundation-010/Dockerfile",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "f20fabe616c5b1fcb6c104da269d1575ea98ba671a692fb3047380ad7966c3bb",
+      "bytes": 4049
+    },
+    {
+      "path": "experience/foundation-010/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "6bf8073cdce050e00444aa10c85ecf1913b64712105a8026d89e3366d33cf5d9",
+      "bytes": 4035
+    },
+    {
+      "path": "experience/foundation-010/evidence/checks.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "6a76688b0374fdbd7880688c89f166c9d5ba09908ca81e76f5f3cc9d750e6518",
+      "bytes": 357
+    },
+    {
+      "path": "experience/foundation-010/evidence/node.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "26c6b244c495e1d399cf72f8ead3ad5ab71c4e484f11244d73227195f945061c",
+      "bytes": 822
+    },
+    {
+      "path": "experience/foundation-010/evidence/qt-configure.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "719cb83f252483b93a403429bf94cf637d61363cba2579a53bb975b60634b3f1",
+      "bytes": 654
+    },
+    {
+      "path": "experience/foundation-010/evidence/shell.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "d3df8423e4636430d130802087d65f68c9d2cfe09e3c818e17fcc469ed837b0e",
+      "bytes": 48
+    },
+    {
+      "path": "experience/foundation-010/evidence/stage.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "ed71c983596b34085b94c966eb930f675bcf9c5aa7254dd61bf2f92057e4ffb8",
+      "bytes": 107
+    },
+    {
+      "path": "experience/foundation-010/qml/FoundationMain.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "e2d90e67f2196df620ab620818f066807bf1d4c4931cc74337465243a3ad738d",
+      "bytes": 10972
+    },
+    {
+      "path": "experience/foundation-010/qml/FoundationPanel.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "8c7d227b1544f7d5d8d62ddcffe4bdbec3e3215434b98ca59f30b69bf640a1f5",
+      "bytes": 2958
+    },
+    {
+      "path": "experience/foundation-010/qml/FoundationSettings.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "38acc48173e44ba2ceac2f8ef995935ec794fd21a72f5ef5d5a19ea303a84b97",
+      "bytes": 3627
+    },
+    {
+      "path": "experience/foundation-010/qml/FoundationSystem.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "4bc3cb76d09b44c6cecb81afb3a72b52ace2db69f8fee883349deae04ae481cf",
+      "bytes": 2511
+    },
+    {
+      "path": "experience/foundation-010/qml/HomeScreen.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "6d8f5723fedb3bd8c29f40df10dccdba297245bc99985f1dc1ec9d4fc0d8930e",
+      "bytes": 2446
+    },
+    {
+      "path": "experience/foundation-010/qml/Navigation.js",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "30d82c99b1463dadf1fabe9393846f808ef22e01bb2835f9212050dbae263291",
+      "bytes": 809
+    },
+    {
+      "path": "experience/foundation-010/tests/navigation.test.js",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "f3bbae598ededc909d79dfaebb3d2a88246e766a4b234d07b7af66043b6cf011",
+      "bytes": 1294
+    },
+    {
+      "path": "experience/foundation-010/tests/test_stage.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "f72d90b97bc0e04936e6e94ee862f6f9e2e5e3fdb6b114f81600ee5971dc2077",
+      "bytes": 3594
+    },
+    {
+      "path": "experience/foundation-010/tests/tst_foundation.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "67956e3de559ea8555bd80fd401a6011e51116226b89067529042e4d5a1f56b6",
+      "bytes": 948
+    },
+    {
+      "path": "experience/foundation-010/tools/stage_foundation.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "3e9f3ff541fa9604014e8422dbff4e7dfbaafb289b0e7492c39d8a2e8679d059",
+      "bytes": 4913
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "prior_files_sha256_verified": 89,
+  "staging": "pass",
+  "integration_unittest_cases_passed": 12,
+  "performance_unittest_cases_passed": 16,
+  "device_unittest_cases_passed": 17,
+  "node_test_cases_passed": 11,
+  "workflow_yaml_syntax": "pass",
+  "lab_boot_rebuild": "pass; /dev/sda1 synthetic binding only, not actual target storage",
+  "lab_boot_container_bytes": 54560784,
+  "lab_boot_sha256": "25b5f13f9b17c1e8487f085fbf23958e870c864abc05c3b7b0962937e405fc80",
+  "wrong_root_binding_rejected": true,
+  "docker_build": "not_run_missing_docker",
+  "arm64_qt_rootfs_built": false,
+  "real_ext4_fsck_and_smoke": "not_run_no_rootfs",
+  "physical_boot_verified": false,
+  "physical_storage_selected": false,
+  "flash_allowed": false
+}

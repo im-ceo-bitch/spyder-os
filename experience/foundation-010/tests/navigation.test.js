@@ -1,0 +1,6 @@
+const test=require('node:test'),assert=require('node:assert/strict'),N=require('../qml/Navigation.js');
+test('only two first party apps',()=>{for(const x of ['settings','system'])assert(N.allowed(x));for(const x of ['wallet','__proto__','Settings','',null,1,{}])assert(!N.allowed(x))});
+test('recent is bounded, ordered, deduplicated',()=>{let h=[];for(let i=0;i<100;i++){h=N.remember(h,i%2?'settings':'system');assert(h.length<=2)}assert.deepEqual(h,['settings','system']);assert.deepEqual(N.remember(h,'unknown'),h);assert.deepEqual(N.remember(h,'system'),['system','settings']);assert.deepEqual(h,['settings','system'])});
+test('short or reversed movement not navigation',()=>{for(let d=-100;d<24;d++)assert.equal(N.bottomAction(d,1000,500,740),'');assert.equal(N.bottomAction(40,0,100,740),'')});
+test('up swipe home, pause recent',()=>{assert.equal(N.bottomAction(110,800,200,740),'home');assert.equal(N.bottomAction(110,0,450,740),'recent');assert.equal(N.bottomAction(40,600,100,740),'home');assert.equal(N.bottomAction(110,220,450,740),'home')});
+test('missing readings never become invented zero',()=>{assert.equal(N.metric(null,'%'),'Unavailable');assert.equal(N.metric(undefined,' °C'),'Unavailable');assert.equal(N.metric(0,'%'),'0%');assert.equal(N.metric(42,' °C'),'42 °C')});

@@ -1,0 +1,279 @@
+--- a/arch/aarch64/reloc.S
++++ b/arch/aarch64/reloc.S
+@@ -29,6 +29,23 @@
+ ENTRY_ALIAS( _reloc_entry)
+ 	/* Copy initialized bytes from the actual image head, not BSS/stack. */
+ 	adr	x4, _head
++#ifdef CONFIG_EXYNOS_9810
++	msr	daifset, #0xf
++	mov	x19, x4 /* physical entry witness, preserved until C entry */
++	/* Do not write relocation targets under unknown virtual mappings. */
++	mrs	x9, CurrentEL
++	cmp	x9, #4
++	b.eq	.Lspyder_el1
++	cmp	x9, #8
++	b.ne	_dead
++	mrs	x9, sctlr_el2
++	b	.Lspyder_check_sctlr
++.Lspyder_el1:
++	mrs	x9, sctlr_el1
++.Lspyder_check_sctlr:
++	tbnz	x9, #0, _dead
++	tbnz	x9, #25, _dead
++#endif
+ 	ldr	x5, _rel_stack_base
+ 	cmp	x4, x5
+ 	beq	_entry
+@@ -38,6 +55,19 @@
+ 	b.cs	_dead
+ 	adds	x8, x5, x6
+ 	b.cs	_dead
++#ifdef CONFIG_EXYNOS_9810
++	/* Source and destination must fit the observed first RAM bank. */
++	mov	x9, #0x80000000
++	mov	x10, #0xbc800000
++	cmp	x4, x9
++	b.lo	_dead
++	cmp	x5, x9
++	b.lo	_dead
++	cmp	x7, x10
++	b.hi	_dead
++	cmp	x8, x10
++	b.hi	_dead
++#endif
+ 	/* Do not overwrite the running relocation trampoline. */
+ 	cmp	x4, x8
+ 	b.hs	_disjoint
+@@ -68,7 +98,7 @@
+ 	sub	x11, x9, #1
+ 	bic	x12, x13, x11
+ 1:
+-	dc	cvau, x12
++	dc	cvac, x12
+ 	add	x12, x12, x9
+ 	cmp	x12, x14
+ 	b.lo	1b
+--- a/arch/aarch64/start.S
++++ b/arch/aarch64/start.S
+@@ -52,6 +52,9 @@
+ 	add     x2, x2, #:lo12:ramdisk /* Add offset within the page */
+ #endif
+ 
++#ifdef CONFIG_EXYNOS_9810
++	mov x3, x19
++#endif
+ 	bl main
+ END(_start)
+ 
+--- a/arch/aarch64/load-kernel.c
++++ b/arch/aarch64/load-kernel.c
+@@ -22,21 +22,102 @@
+ }
+ #endif
+ 
++#ifdef CONFIG_EXYNOS_9810
++#include <main/main.h>
++#include <stdint.h>
++extern char _reloc_start, _reloc_end;
++
++static __attribute__((noreturn)) void refuse(const char *reason)
++{
++	printk(KERN_EMERG, "SPYDER008:REFUSED %s\n", reason);
++	HANG();
++	__builtin_unreachable();
++}
++
++static int overlap(unsigned long a, unsigned long an,
++		   unsigned long b, unsigned long bn)
++{
++	return an && bn && a < b + bn && b < a + an;
++}
++
++static int in_ram(unsigned long a, unsigned long n)
++{
++	/* Observed first RAM bank. Do not infer unknown firmware ownership. */
++	return n && a >= 0x80002000UL && a < 0xbc800000UL &&
++		n <= 0xbc800000UL - a;
++}
++
++static unsigned long le64(const unsigned char *p)
++{
++	unsigned long n = 0;
++	for (unsigned int i = 0; i < 8; ++i)
++		n |= (unsigned long)p[i] << (i * 8);
++	return n;
++}
++
++static void guard_payload(void *kernel, void *dt, void *ramdisk)
++{
++	const unsigned char *h = kernel;
++	unsigned long kn = (unsigned long)&kernel_size;
++	unsigned long rn = (unsigned long)&ramdisk_size;
++	unsigned long lo = (unsigned long)&_reloc_start;
++	unsigned long ln = (unsigned long)&_reloc_end - lo;
++	unsigned long dest = CONFIG_PAYLOAD_ENTRY;
++	unsigned long rd = CONFIG_RAMDISK_ENTRY;
++	unsigned long el, sctlr, off, size, flags, dn;
++	__asm__ volatile("mrs %0, CurrentEL" : "=r" (el));
++	if (el == 4)
++		__asm__ volatile("mrs %0, sctlr_el1" : "=r" (sctlr));
++	else if (el == 8)
++		__asm__ volatile("mrs %0, sctlr_el2" : "=r" (sctlr));
++	else
++		refuse("EL");
++	/* Never turn off a potentially non-identity MMU mapping blindly. */
++	if ((sctlr & 1) || (sctlr & (1UL << 25)))
++		refuse("MMU_OR_ENDIAN");
++	if (kn < 64 || memcmp(h + 56, "ARM\x64", 4))
++		refuse("IMAGE_MAGIC");
++	off = le64(h + 8); size = le64(h + 16); flags = le64(h + 24);
++	if (!size || size < kn || off > dest || ((dest - off) & 0x1fffffUL) ||
++	    (flags & 1) || !(flags & 8))
++		refuse("IMAGE_HEADER");
++	if (((unsigned long)dt & 7) || fdt_check_header(dt))
++		refuse("FDT_HEADER");
++	dn = fdt_totalsize(dt);
++	if (dn < 40 || dn > 0x200000 || !in_ram((unsigned long)dt, dn))
++		refuse("FDT_SIZE");
++	if (!in_ram(dest, size) || !in_ram(rd, rn) || !in_ram(lo, ln) ||
++	    overlap(dest, size, lo, ln) || overlap(rd, rn, lo, ln) ||
++	    overlap(dest, size, rd, rn) || overlap(dest, size, (unsigned long)dt, dn) ||
++	    overlap(rd, rn, (unsigned long)dt, dn) ||
++	    overlap(lo, ln, 0x89000000UL, 0x100000UL) ||
++	    overlap(lo, ln, 0x8a000000UL, 0x100000UL) ||
++	    overlap(dest, size, 0x91202000UL, 0x59a000UL))
++		refuse("MEMORY_OVERLAP");
++	if (!in_ram((unsigned long)kernel, kn) || !in_ram((unsigned long)ramdisk, rn))
++		refuse("SOURCE_RANGE");
++	printk(KERN_INFO, "SPYDER008:GUARD_OK EL%lu SCTLR=%lx\n", el >> 2, sctlr);
++}
++#endif
++
+ void arch_load_kernel(void* kernel, void* dt, void* ramdisk)
+ {
+-	memcpy((void*)CONFIG_PAYLOAD_ENTRY, kernel, (unsigned long) &kernel_size);
++#ifdef CONFIG_EXYNOS_9810
++	guard_payload(kernel, dt, ramdisk);
++#endif
++	memcpy((void*)CONFIG_PAYLOAD_ENTRY, kernel, (unsigned long)&kernel_size);
+ #ifndef CONFIG_RAMDISK_NO_COPY
+-	__optimized_memcpy((void*)CONFIG_RAMDISK_ENTRY, ramdisk, (unsigned long) &ramdisk_size);
++	__optimized_memcpy((void*)CONFIG_RAMDISK_ENTRY, ramdisk, (unsigned long)&ramdisk_size);
+ #endif
+ #ifdef CONFIG_EXYNOS_9810
+-	unsigned long el, sctlr;
+-	__asm__ volatile("mrs %0, CurrentEL" : "=r" (el));
+-	if (el == 8)
+-		__asm__ volatile("mrs %0, sctlr_el2" : "=r" (sctlr));
+-	else
+-		__asm__ volatile("mrs %0, sctlr_el1" : "=r" (sctlr));
+-	printk(KERN_INFO, "S9P handoff: EL%lu SCTLR=%lx kernel=%lx dt=%lx\n",
+-	       el >> 2, sctlr, (unsigned long)CONFIG_PAYLOAD_ENTRY, (unsigned long)dt);
++	if (memcmp((void*)CONFIG_PAYLOAD_ENTRY, kernel, (unsigned long)&kernel_size))
++		refuse("KERNEL_COPY");
++#ifndef CONFIG_RAMDISK_NO_COPY
++	if (memcmp((void*)CONFIG_RAMDISK_ENTRY, ramdisk, (unsigned long)&ramdisk_size))
++		refuse("RAMDISK_COPY");
++#endif
++	printk(KERN_INFO, "SPYDER008:COPY_OK K=%lx FDT=%lx\n",
++	       (unsigned long)CONFIG_PAYLOAD_ENTRY, (unsigned long)dt);
+ 	clean_range((void *)CONFIG_PAYLOAD_ENTRY, (unsigned long)&kernel_size);
+ 	clean_range(dt, fdt_totalsize(dt));
+ #ifndef CONFIG_RAMDISK_NO_COPY
+--- a/include/main/boot-fdt.h
++++ b/include/main/boot-fdt.h
+@@ -6,6 +6,6 @@
+ #ifndef BOOT_FDT_H_
+ #define BOOT_FDT_H_
+ 
+-void patch_dtb(void** dt);
++int patch_dtb(void** dt);
+ 
+ #endif // BOOT_FDT_H_
+--- a/main/boot-fdt.c
++++ b/main/boot-fdt.c
+@@ -5,16 +5,21 @@
+ 
+ #include <drivers/ramdisk-handler.h>
+ #include <lib/debug.h>
++#include <lib/libfdt/libfdt.h>
+ 
+-static char fdt_buf[CONFIG_FDT_BUF_SIZE];
++static char fdt_buf[CONFIG_FDT_BUF_SIZE] __attribute__((aligned(8)));
+ 
+-void patch_dtb(void** dt)
++int patch_dtb(void** dt)
+ {
+ 	int ret;
+ 
+ 	ret = ramdisk_handler_patch_dtb(*dt, &fdt_buf, sizeof(fdt_buf));
+-	if (ret != 0)
+-		printk(KERN_ERR, "failed to patch dtb\n");
+-	else
+-		*dt = &fdt_buf;
++	if (ret == 0)
++		ret = fdt_pack(fdt_buf);
++	if (ret != 0) {
++		printk(KERN_ERR, "SPYDER008:FDT_FAIL %d\n", ret);
++		return ret;
++	}
++	*dt = &fdt_buf;
++	return 0;
+ }
+--- a/main/boot.c
++++ b/main/boot.c
+@@ -7,12 +7,15 @@
+ #include <lib/debug.h>
+ #include <main/boot.h>
+ #include <main/boot-fdt.h>
++#include <main/main.h>
+ #include <string.h>
+ 
+ void boot_kernel(void* dt, void* kernel, void* ramdisk)
+ {
+ #ifdef CONFIG_LIBFDT
+-	patch_dtb(&dt);
++	if (patch_dtb(&dt) != 0) {
++		HANG();
++	}
+ #endif
+ 
+ 	printk(KERN_INFO, "Booting kernel...\n");
+--- a/main/main.c
++++ b/main/main.c
+@@ -25,7 +25,11 @@
+ 	printk(KERN_INFO, "welcome to uniLoader %s on %s\n", VER_TAG, board_ops.name);
+ }
+ 
+-void main(void* dt, void* kernel, void* ramdisk)
++void main(void* dt, void* kernel, void* ramdisk
++#if defined(__aarch64__) && defined(CONFIG_EXYNOS_9810)
++	, unsigned long source
++#endif
++	)
+ {
+ 	early_console_init();
+ 	INITCALL(board_ops.ops.early_init);
+@@ -33,6 +37,9 @@
+ 	driver_probe_all(board_ops.devices, board_ops.num_devices);
+ 
+ 	print_splash();
++#if defined(__aarch64__) && defined(CONFIG_EXYNOS_9810)
++	printk(KERN_INFO, "SPYDER008:SOURCE=%lx LINK=%lx\n", source, (unsigned long)CONFIG_TEXT_BASE);
++#endif
+ 
+ 	INITCALL(board_ops.ops.late_init);
+ 
+--- /dev/null
++++ b/configs/spyder_starlte_008_defconfig
+@@ -0,0 +1,10 @@
++CONFIG_POSITION_INDEPENDENT=y
++CONFIG_EXYNOS_9810=y
++CONFIG_SAMSUNG_STARLTE=y
++CONFIG_TEXT_BASE=0x85000000
++CONFIG_PAYLOAD_ENTRY=0x92000000
++CONFIG_RAMDISK_ENTRY=0x84000000
++CONFIG_FRAMEBUFFER_BASE=0xcc000000
++CONFIG_FRAMEBUFFER_WIDTH=1440
++CONFIG_FRAMEBUFFER_HEIGHT=2960
++CONFIG_FRAMEBUFFER_STRIDE=4

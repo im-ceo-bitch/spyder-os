@@ -1,0 +1,17 @@
+test_bad_device_paths (test_candidate.CandidateTests.test_bad_device_paths) ... ok
+test_hw_probe_empty_tree (test_candidate.CandidateTests.test_hw_probe_empty_tree) ... ok
+test_live_overlap (test_candidate.CandidateTests.test_live_overlap) ... ok
+test_memory_delta_exact (test_candidate.CandidateTests.test_memory_delta_exact) ... ok
+test_missing_property (test_candidate.CandidateTests.test_missing_property) ... ok
+test_new_layout (test_candidate.CandidateTests.test_new_layout) ... ok
+test_not_in_stock_ram (test_candidate.CandidateTests.test_not_in_stock_ram) ... ok
+test_old_sboot_overlap_rejected (test_candidate.CandidateTests.test_old_sboot_overlap_rejected) ... ok
+test_reserved_rejected (test_candidate.CandidateTests.test_reserved_rejected) ... ok
+test_root_opt_in (test_candidate.CandidateTests.test_root_opt_in) ... ok
+test_rootfs_arch_guard (test_candidate.CandidateTests.test_rootfs_arch_guard) ... ok
+test_wrong_dtb (test_candidate.CandidateTests.test_wrong_dtb) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.094s
+
+OK
