@@ -1,0 +1,48 @@
+name: Spyder OS - Kernel Boot Check
+"on":
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  boot-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download existing Kernel Build 001
+        uses: actions/download-artifact@v4
+        with:
+          name: starlte-kernel-smoke-review-only
+          run-id: '47511946877'
+          github-token: ${{ github.token }}
+          path: dist/kernel-001
+      - name: Verify exact artifact and embedded initramfs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/review
+          cd dist/kernel-001/starlte-smoke/candidate
+          echo '928596511601c29a068f7aeb20affde37be4b36e45c95b3fca0a95a00931b0fe  Image' | sha256sum -c -
+          echo '0384415c558d2332d30cdb9d03a43f5ff556f11f9f3287fbb3bb2d69161a3a94  starlte.dtb' | sha256sum -c -
+          echo 'bb325f3a060abbe645bcfd93d1296739135b3d2125b79afc484d8b31b1c0c6c0  initramfs.cpio.gz' | sha256sum -c -
+          echo '461d526e7ef6c4217175d02490131031bf539cf5ae4983b34bdefa24f637947d  kernel.config' | sha256sum -c -
+          echo '075ca8205a3f5494efc3f773d865567a26589d168e3fb2000efa6ac1ebd25dde  ../reviewed.config' | sha256sum -c -
+          cd "$GITHUB_WORKSPACE"
+          python3 tools/review_kernel.py dist/kernel-001/starlte-smoke/candidate --reviewed-config dist/kernel-001/starlte-smoke/reviewed.config --output dist/review/kernel-review.json
+      - name: Install QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-arm
+      - name: Boot built-in Spyder runtime (generic ARM64, no phone)
+        run: |
+          python3 boot/virt/run-embedded.py dist/kernel-001/starlte-smoke/candidate --reviewed-config dist/kernel-001/starlte-smoke/reviewed.config --log dist/review/serial.log --timeout 300
+      - name: Upload boot evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spyder-kernel-001-boot-check
+          path: dist/review/
+          if-no-files-found: warn
