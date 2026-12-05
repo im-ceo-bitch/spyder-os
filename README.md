@@ -71,3 +71,7 @@ See `docs/BLOCK_01_HARDWARE_EVIDENCE.md` for the exact captured hardware profile
 ## BLOCK 01 — Kernel Build 001 verified offline
 
 The actual CI artifact has been inspected. See `docs/BLOCK_01_KERNEL_001.md` and `devices/starlte/kernel-build-001-review.json`. Use `tools/review_kernel.py` to verify manifest hashes, exact DTB identity and embedded initramfs bytes. `boot/virt/run-embedded.py` tests the very same Image on generic QEMU virt without a separate initrd. `docs/ci/spyder-kernel-boot-check.yml` retrieves the existing artifact from its original CI run; install it separately in `.github/workflows/`. Physical boot and hardware drivers remain unverified.
+
+## BLOCK 01 — Exynos9810 BSP (build-only)
+
+Selected licensed S9+ driver source is now vendored separately under `third_party/exynos9810/`; the S9 ztOS device layer is a hardware reference only. A pinned Linux v7.1 build candidate with the existing Spyder RAM-only runtime is described in `docs/BLOCK_01_BSP_PORT.md`. Use `docs/ci/spyder-starlte-bsp.yml` separately in `.github/workflows/`. This is NOT a flashable image and hardware testing remains open. The earlier Linux 7.4 virtual boot result is independent and unchanged.

@@ -108,7 +108,8 @@ def find_embedded(image, expected):
     return offsets[0]
 
 
-def review(root, reviewed):
+def review(root, reviewed, profile="smoke"):
+    if profile not in ("smoke", "bsp"): raise ValueError("Unknown review profile")
     manifest=verify(root)
     if digest(regular(reviewed.parent,reviewed.name))!=manifest['reviewed_config']:
         raise ValueError('Reviewed config digest mismatch')
@@ -123,13 +124,17 @@ def review(root, reviewed):
     offset=find_embedded(image,raw)
     cfg=regular(root,'kernel.config').read_text().splitlines()
     options={k:v for line in cfg if line.startswith('CONFIG_') and '=' in line for k,v in [line.split('=',1)]}
-    required=(*REQUIRED_CONFIG,'CONFIG_INITRAMFS_COMPRESSION_GZIP','CONFIG_SERIAL_AMBA_PL011','CONFIG_SERIAL_AMBA_PL011_CONSOLE','CONFIG_ARCH_VEXPRESS','CONFIG_ARM_GIC')
-    if any(options.get(k)!='y' for k in required): raise ValueError('Missing smoke/VM configuration')
+    required=(*REQUIRED_CONFIG,'CONFIG_INITRAMFS_COMPRESSION_GZIP')
+    if profile == 'smoke':
+        required += ('CONFIG_SERIAL_AMBA_PL011','CONFIG_SERIAL_AMBA_PL011_CONSOLE','CONFIG_ARCH_VEXPRESS','CONFIG_ARM_GIC')
+    else:
+        required += ('CONFIG_SCSI_UFS_EXYNOS9810','CONFIG_DRM_PANFROST','CONFIG_DRM_S9P_DECON','CONFIG_S9P_ACPM','CONFIG_ARM_S9P_CPUFREQ','CONFIG_PCIE_EXYNOS9810','CONFIG_USB_DWC3_GADGET','CONFIG_TOUCHSCREEN_S6SY761')
+    if any(options.get(k)!='y' for k in required): raise ValueError('Missing required '+profile+' configuration')
     version=re.search(rb'Linux version ([^\x00\s]+)',image)
     if not version: raise ValueError('Kernel version banner missing')
     version=version.group(1).decode('ascii')
     if manifest['kernel_commit'][:12] not in version: raise ValueError('Kernel version/commit mismatch')
-    return {'schema':1,'target':manifest['target'],'kernel_commit':manifest['kernel_commit'],'kernel_version':version,
+    return {'schema':1,'target':manifest['target'],'kernel_commit':manifest['kernel_commit'],'kernel_version':version,'review_profile':profile,
             'files':manifest['files'],'reviewed_config_verified':True,'image_memory_bytes':memsize,'image_flags':flags,
             'dt_model':strings(nodes['/'].get('model',b'')),'dt_compatible':compatible,
             'dt_nodes':[{'path':p,'compatible':strings(v.get('compatible',b'')),'status':strings(v.get('status',b'')) or ['okay (implicit)']} for p,v in nodes.items() if 'compatible' in v],
@@ -139,9 +144,9 @@ def review(root, reviewed):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('directory',type=Path); p.add_argument('--reviewed-config',required=True,type=Path); p.add_argument('--output',required=True,type=Path); a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('directory',type=Path); p.add_argument('--reviewed-config',required=True,type=Path); p.add_argument('--output',required=True,type=Path); p.add_argument('--profile',choices=['smoke','bsp'],default='smoke'); a=p.parse_args()
     try:
-        result=review(a.directory,a.reviewed_config)
+        result=review(a.directory,a.reviewed_config,a.profile)
         with a.output.open('x') as f: json.dump(result,f,indent=2); f.write('\n')
         print('PASS: raw artifact integrity, exact target, embedded initramfs. Not physical boot evidence.')
     except (OSError,ValueError,TypeError,KeyError,struct.error,zlib.error) as e: p.exit(1,f'{e}\n')

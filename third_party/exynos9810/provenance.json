@@ -1,0 +1,44 @@
+{
+  "kernel_commit": "8cd9520d35a6c38db6567e97dd93b1f11f185dc6",
+  "archives": [
+    {
+      "archive": "galaxy-s9plus-mainline-linux-main.zip",
+      "sha256": "aaaa9be4d4b0c6d2ec767556b02c08c57b2fd608198e8eca6d321c10183a98b8",
+      "zip_comment_commit": "bcee6014fc2e44a4c4f1c34bca0a880d4b543ec3",
+      "role": "imported selected sources"
+    },
+    {
+      "archive": "ztos-device-samsung-starlte-main.zip",
+      "sha256": "8cc54210ef40983a6828c31e3f1390c1b407979ce5dd656974dca938b5a45932",
+      "zip_comment_commit": "c5387d109996d2a3c246cb2ffbddae02165f672f",
+      "role": "reference only; no files imported"
+    }
+  ],
+  "flash_allowed": false,
+  "files": {
+    "COPYING-GPL-2.0": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "LICENSE": "1b0b03858b73cabb9ed1007080c94bf5c38f7ae8693a0278dbd7ee44f23af846",
+    "THIRD-PARTY.md": "c3753c7204a10093d690dcb15038f7c9547c7d360afd1fa7d5b802df3fdfe24f",
+    "scripts/build/apply_drivers.sh": "ff8aebe867bfa30682b5f4cfd7148dcfa92b5e9382b73743cd1c64d41efb00b0",
+    "scripts/build/env.sh": "b8b006d9da26e88d40d8f7c16144d62f277ba274d543f51c03821d5c3f5a2108",
+    "scripts/build/patch_tree.py": "96f13ffd0d40655d1148eb9a0146015acde9ee8f09310f90d9d4b25a761acbe4",
+    "src/cpufreq/s9p-cpufreq.c": "4b70d7b68904396393ab35bbada8ccd70a69dcbcc85f8c5705c58a7bb21f25f6",
+    "src/gpu/drm/s9p/Kconfig": "d56353f00b8fdda046a276c4588cc296453c3161c35345d8a9c7a6238e3d1a31",
+    "src/gpu/drm/s9p/Makefile": "f471808701eccbb34e73403944179e824aed2508a0f4a83d197133b0a6856445",
+    "src/gpu/drm/s9p/s9p-decon.c": "784adb4bcddcec7d69f084d708d8990baa11fdbdde0df97511c0f204f586d62d",
+    "src/mainline-dts/exynos9810-star2lte.dts": "fa9b4c11be8cf7e426f6160bf68ccada48baac72b7a4fffd5dcb663d873e1c16",
+    "src/pci/pcie-exynos9810.c": "8be059369463c9946ce651e60d38e82fd7335cd47caed13b6c58459968f4f008",
+    "src/reference/max77705_charger.c": "f48557db4025e5e63f7f75dbb9a76f480b839b5e4cf3ea1021c1f4b1aa8e6c8a",
+    "src/soc/max77705_charger.c": "671bf7101d885880146eeccc7f10b9c432c1260642ee547fb7d98764a2fe95d9",
+    "src/soc/s9p-acpm.c": "4d4defcc0a46c028a16dde76e24f95ef339236acb80e07c953e9193aaf13be59",
+    "src/soc/s9p-acpm.h": "6ace6525a018e2b08f5668ebd85326008f56cc7c3e1528c430ad0a83301a8d79",
+    "src/soc/s9p-clkgate.c": "a660f6c2e69b2e4fa58d14e4f34d1c277c0b2cf99c3242349d5d0b5e2a74a641",
+    "src/soc/s9p-g3d-pd.c": "5e60954a9fa67c55f0ad19796c9fbc91001b7ab23cc6c59a2c27b9a1c98eabd2",
+    "src/soc/s9p-g3d.c": "eb154696a52c2f1e8011a716614ceb5820f8208b6550bd714d4f9a1e822e533b",
+    "src/soc/s9p-max77705-muic.c": "13faffba134ee0d21276dee7201cbc075d4aefd56beb66a97289638edf39071a",
+    "src/ufs/ufs-cal-9810.c": "a0ea376d046c429d386240e30f98cf4473d69640e1f9b0d32ee8a0de54618490",
+    "src/ufs/ufs-cal-9810.h": "2dd0f8750e7579dbee443c405f626b6d89a3628b8a7c814fcd45f8e0aefbdd3c",
+    "src/ufs/ufs-exynos9810.c": "c96a337679af89201430215c406ef381261bdec718a910bb47a047827e4a361b",
+    "src/usb/phy-exynos9810-usbdrd.c": "b1f4dc945f9f614517d2e72a7e6898a9d61fbc77fb61d3c5525fe8f110fe5de9"
+  }
+}
