@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "release": "005-reconcile",
+  "base_git_commit": "5e779f027b1a95aee06f56a79c7332514c7cdd5b",
+  "base_branch": "main (uploaded snapshot; dev/platform not verified)",
+  "scope": "platform only, restore missing files from releases 002 and 003",
+  "files": [
+    {
+      "path": "platform/boot/build-loader-candidate.sh",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "c5f3daf3f61e05365406463c4e0ab102fbd8778f7d3e781f3e912fd5006f260c"
+    },
+    {
+      "path": "platform/boot/diagnostics/build.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "aedc892c99f3b80add584e1a728d73f4970558b8bd77f86587b30b6955da6979"
+    },
+    {
+      "path": "platform/boot/diagnostics/init.c",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "e683d578c21bbf6c7b82acb224665cdc14f2faad289c1eff0c5952422deead78"
+    },
+    {
+      "path": "platform/boot/test_verify_loader_candidate.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "7f33ee663549dcde93edbeb7e1a3f725b06f2a172a303b27daadd0a25e767bab"
+    },
+    {
+      "path": "platform/boot/verify_loader_candidate.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "230f41f03072b6872a9fe7254295007915c16c364afd332f578b68a90ae8ff02"
+    },
+    {
+      "path": "platform/devices/samsung/starlte/preflight-003.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "1068ebd39ae3886313b4456aab690619a91165e0220f2bc58657a7d6a582557c"
+    },
+    {
+      "path": "platform/devices/samsung/starlte/qemu-crash-summary-003.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "0ada84789503fa1188b97d61ac7d886754539e8dc195f1f7ed55c3891723a0f4"
+    },
+    {
+      "path": "platform/recovery/crash_report.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "0d2f2d9845b0086f379d0f34f20deef4e075fa5b7a3eb2c8022a9710972231d3"
+    },
+    {
+      "path": "platform/recovery/install_preflight.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "fdc42a4b68f970b8f0283a63b64af0fc212f0db9b25f304c3b4720579fb9041a"
+    },
+    {
+      "path": "platform/recovery/test_crash_report.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "5376b32d17f372fc21d5d87731d73a9a6c5a209134e9c45062a38f2c48f82781"
+    },
+    {
+      "path": "platform/recovery/test_install_preflight.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "0bde47732fd149965db60e615d4556e268eb6d59bf728a24a4a118e1f81dcc55"
+    },
+    {
+      "path": "platform/releases/002/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "a00a998cd7b2e15f9a7fc6e35547290fc3759b3d11f6b7fddd23125b2eba8506"
+    },
+    {
+      "path": "platform/releases/002/manifest.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "85894c9229fce16bd8f0d316ccac40813c2b2bd6e3c77553200a45726688531a"
+    },
+    {
+      "path": "platform/releases/002/proposed-loader-candidate.yml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "b481cc0dce66d83620e4784fa3cdb498de0e146e8a7da2bf50c414be3330ddd0"
+    },
+    {
+      "path": "platform/releases/003/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "8ab75390bf7be6663a00365db040ee363329d9a9962d988e43c936bf6235a77c"
+    },
+    {
+      "path": "platform/releases/003/manifest.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "91e685a64f1b21a43106c8dfbc6f03ea007b94d721c318a509d738dde9357289"
+    }
+  ],
+  "delete": [],
+  "dependencies": [
+    "existing Platform 001 and 004",
+    "Python 3",
+    "legacy boot tools",
+    "BSP002 for future integration"
+  ],
+  "checks": [
+    "source ZIP CRC checked on read",
+    "all 16 target paths absent in supplied base",
+    "no existing files overwritten",
+    "candidate SHA256 matches Platform 004 manifest",
+    "no physical tests or firmware authorization"
+  ],
+  "flash_allowed": false
+}

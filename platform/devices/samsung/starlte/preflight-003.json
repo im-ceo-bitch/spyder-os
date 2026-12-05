@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "status": "NO_GO",
+  "flash_allowed": false,
+  "target": "SM-G960F",
+  "candidate": null,
+  "blockers": [
+    "bootloader_not_confirmed_unlocked",
+    "partition_sizes_missing",
+    "verified_pit_and_units_required",
+    "verified_stock_memory_map_required",
+    "verified_recovery_and_backup_required",
+    "power_reliability_required",
+    "corrected_loader_handoff_validation_required",
+    "candidate_binary_missing"
+  ],
+  "scope": "offline review, not a flash authorization"
+}

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "release": "spyder-platform-002",
+  "target_branch": "dev/platform",
+  "status": "review_only_branch_head_unverified",
+  "base_commit": "b6624cbae88cc4ea473567afa0026880ad585676",
+  "base_commit_scope": "historical source ZIP only",
+  "target_branch_head": null,
+  "requires_release": "spyder-platform-001",
+  "files": [
+    {
+      "path": "platform/boot/build-loader-candidate.sh",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "c5f3daf3f61e05365406463c4e0ab102fbd8778f7d3e781f3e912fd5006f260c",
+      "bytes": 4670
+    },
+    {
+      "path": "platform/boot/test_verify_loader_candidate.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "7f33ee663549dcde93edbeb7e1a3f725b06f2a172a303b27daadd0a25e767bab",
+      "bytes": 1286
+    },
+    {
+      "path": "platform/boot/verify_loader_candidate.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "230f41f03072b6872a9fe7254295007915c16c364afd332f578b68a90ae8ff02",
+      "bytes": 2928
+    },
+    {
+      "path": "platform/releases/002/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "a00a998cd7b2e15f9a7fc6e35547290fc3759b3d11f6b7fddd23125b2eba8506",
+      "bytes": 2178
+    },
+    {
+      "path": "platform/releases/002/proposed-loader-candidate.yml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "b481cc0dce66d83620e4784fa3cdb498de0e146e8a7da2bf50c414be3330ddd0",
+      "bytes": 2628
+    }
+  ],
+  "deleted_files": [],
+  "dependencies": {
+    "repo_files_sha256": {
+      "boot/starlte/build-loader-review.sh": "25cc371d48e5769ebf01410f5f0e6db0ce8700035d55f6b3c2a1480c9ce5658f",
+      "tools/starlte_boot_container.py": "49508311f90c8c9f6bc97d2735e0dc0b09f5bb9a73ded39597dd0883d950d41f",
+      "devices/starlte/uniloader-source.json": "06576864bc19374cb723946ada292514832affc82d61ef3e972d52223d5c014b",
+      "platform/boot/patches/uniloader-bounded-relocation.review.patch": "be4f9f06ffb6a8ec2e20d86ca3cd79ee4e94c55048f54746a46f4bb7f8a25395"
+    },
+    "upstream_commit": "bcee6014fc2e44a4c4f1c34bca0a880d4b543ec3",
+    "tools": [
+      "Linux",
+      "GNU AArch64 gcc/binutils",
+      "make",
+      "flex",
+      "bison",
+      "patch",
+      "Python 3"
+    ],
+    "target": "SM-G960F starlte",
+    "bsp_archive_sha256": "492fda0e405f4d478cfc25d9f7bac6c50b40d714ca3381334e1c77eeffe87819"
+  },
+  "validation": {
+    "python_tests": "6/6",
+    "bash_syntax": "pass",
+    "patch_dry_run_zero_fuzz": "pass",
+    "full_loader_build": "not run",
+    "physical_boot": "not run",
+    "flash_allowed": false
+  },
+  "manifest_self_hash": "excluded to avoid self-reference; ZIP digest is external"
+}

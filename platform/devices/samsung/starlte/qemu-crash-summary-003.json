@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "scope": "offline diagnostic summary; marker evidence only; no raw text or filenames",
+  "logs": [
+    {
+      "bytes": 15961,
+      "sha256": "a419b309f7c02082f370eeda3b70b23903fcf297c3bc6af80f83144e74523616",
+      "events": {
+        "kernel_panic": 0,
+        "kernel_oops": 0,
+        "watchdog_lockup": 0,
+        "out_of_memory": 0,
+        "storage_io_error": 0,
+        "thermal_shutdown": 0,
+        "early_failure": 0
+      },
+      "boot_markers": {
+        "BEGIN": true,
+        "PROC_OK": true,
+        "SYS_OK": true,
+        "DEV_OK": true,
+        "PASS": true,
+        "HOLD": true
+      },
+      "boot_marker_state": "early_runtime_pass_marker",
+      "boot_attempt_markers": 1
+    }
+  ],
+  "physical_boot_verified": false,
+  "flash_allowed": false,
+  "notes": [
+    "No matching event does not establish stability. A missing marker is not proof of a crash.",
+    "Ramoops can be lost during power loss or bootloader reset.",
+    "Keep original logs private for deeper analysis."
+  ]
+}

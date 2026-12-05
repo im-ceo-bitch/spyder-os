@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "release": "spyder-platform-003",
+  "target_branch": "dev/platform",
+  "base_commit": "b6624cbae88cc4ea473567afa0026880ad585676",
+  "base_commit_scope": "historical original source ZIP only",
+  "target_branch_head": null,
+  "status": "review_only_no_go",
+  "files": [
+    {
+      "path": "platform/boot/diagnostics/build.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "aedc892c99f3b80add584e1a728d73f4970558b8bd77f86587b30b6955da6979",
+      "bytes": 1701
+    },
+    {
+      "path": "platform/boot/diagnostics/init.c",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "e683d578c21bbf6c7b82acb224665cdc14f2faad289c1eff0c5952422deead78",
+      "bytes": 5760
+    },
+    {
+      "path": "platform/devices/samsung/starlte/preflight-003.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "1068ebd39ae3886313b4456aab690619a91165e0220f2bc58657a7d6a582557c",
+      "bytes": 502
+    },
+    {
+      "path": "platform/devices/samsung/starlte/qemu-crash-summary-003.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "0ada84789503fa1188b97d61ac7d886754539e8dc195f1f7ed55c3891723a0f4",
+      "bytes": 1025
+    },
+    {
+      "path": "platform/recovery/crash_report.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "0d2f2d9845b0086f379d0f34f20deef4e075fa5b7a3eb2c8022a9710972231d3",
+      "bytes": 2945
+    },
+    {
+      "path": "platform/recovery/install_preflight.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "fdc42a4b68f970b8f0283a63b64af0fc212f0db9b25f304c3b4720579fb9041a",
+      "bytes": 2484
+    },
+    {
+      "path": "platform/recovery/test_crash_report.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "5376b32d17f372fc21d5d87731d73a9a6c5a209134e9c45062a38f2c48f82781",
+      "bytes": 1677
+    },
+    {
+      "path": "platform/recovery/test_install_preflight.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "0bde47732fd149965db60e615d4556e268eb6d59bf728a24a4a118e1f81dcc55",
+      "bytes": 1142
+    },
+    {
+      "path": "platform/releases/003/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "8ab75390bf7be6663a00365db040ee363329d9a9962d988e43c936bf6235a77c",
+      "bytes": 5648
+    }
+  ],
+  "deleted_files": [],
+  "dependencies": {
+    "previous_platform_releases": [
+      "spyder-platform-001",
+      "spyder-platform-002"
+    ],
+    "repo_files_sha256": {
+      "boot/early/build.py": "81ace0892c6866ebd87cd275d720f59c3c9cbd4454337401e44687d063f277e3",
+      "boot/early/start.S": "1a2c60e6877bebab9dcffff9e9c548c710e5350724a4fb9d18bb922dff8176d7",
+      "boot/early/init.c": "f1c9b9dd9ae030b88eaaeef678324733210dda9a7203559a8bd128bad199b8ca"
+    },
+    "input_artifacts_sha256": {
+      "spyder-block00-reports.zip": "6c4680eef7b4fdb3d0c2178c4ff790cecc8835ab364cbc8f34165054b909a123",
+      "starlte-boot-layout.json": "7a4d03a7bda74bc93d3f10ab737f74b832d0651ef9bb0413f5a6d5e759babc8c",
+      "starlte-bsp-review-only.zip": "492fda0e405f4d478cfc25d9f7bac6c50b40d714ca3381334e1c77eeffe87819",
+      "spyder-bsp-002-boot-check.zip": "b086243b5e11b8b1040f09908d6ba45a15c825fb4c1b9dce01396f75fe43944b",
+      "spyder-starlte-loader-review-only.zip": "ef493d0b21568266268d2386ef936cf957258e22638e166e609a4d99343e1b53",
+      "spyder-platform-001.zip": "acffb002f6e073259a76cee106adacef3130407be94315f6852d5163664b9084",
+      "spyder-platform-002.zip": "db1a9218fdd0c475d15c1bc2e9f5388000b996d10f2f4406ed77050cb9b1987b"
+    },
+    "tools": [
+      "Python 3",
+      "clang with AArch64 target",
+      "lld"
+    ]
+  },
+  "validation": {
+    "new_python_tests": "10/10",
+    "arm64_diagnostics_build": "pass",
+    "repeat_build": "identical initramfs",
+    "diagnostic_build_manifest": {
+      "schema": 1,
+      "kind": "diagnostics-v2-review-only",
+      "flash_allowed": false,
+      "physical_boot_verified": false,
+      "files": {
+        "init": {
+          "bytes": 4216,
+          "sha256": "95226f5ba9819895b21210fab29aedcdfa440575c485f86947f9fb2775a1b06b"
+        },
+        "initramfs.cpio.gz": {
+          "bytes": 1990,
+          "sha256": "e1728965d89f95e5536f06fb38881514f7e1b87a423a9f0c3c76fcf037c8256b"
+        }
+      }
+    },
+    "physical_boot": "not tested",
+    "flash_allowed": false
+  },
+  "manifest_self_hash": "excluded; external zip digest"
+}
