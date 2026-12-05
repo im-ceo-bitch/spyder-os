@@ -1,0 +1,415 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x87000000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          54328608 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         7
+  Size of section headers:           64 (bytes)
+  Number of section headers:         14
+  Section header string table index: 12
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000087000000 010000 00b858 00  AX  0   0 64
+  [ 2] .kernel           PROGBITS        000000008700c000 01c000 33a8a00 00  WA  0   0  8
+  [ 3] .dtb              PROGBITS        000000008a3b5000 33c5000 0051f7 00  WA  0   0  8
+  [ 4] .ramdisk          PROGBITS        000000008a3bb000 33cb000 000014 00  WA  0   0  8
+  [ 5] .rodata           PROGBITS        000000008a3bb018 33cb018 00073e 00 AMS  0   0  4
+  [ 6] .uniloader_drivers PROGBITS        000000008a3bb758 33cb758 000010 00  WA  0   0  8
+  [ 7] .data             PROGBITS        000000008a3bb768 33cb768 001150 00  WA  0   0  8
+  [ 8] .got              PROGBITS        000000008a3bc8b8 33cc8b8 000028 00  WA  0   0  8
+  [ 9] .bss              NOBITS          000000008a3bc8e0 33cc8e0 07a248 00  WA  0   0  8
+  [10] .stack            NOBITS          000000008a437000 33cc8e0 001000 00  WA  0   0  1
+  [11] .symtab           SYMTAB          0000000000000000 33cc8e0 0020d0 18     13 199  8
+  [12] .shstrtab         STRTAB          0000000000000000 33ce9b0 000069 00      0   0  1
+  [13] .strtab           STRTAB          0000000000000000 33cea19 001300 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x010000 0x0000000087000000 0x0000000087000000 0x00b858 0x00b858 R E 0x10000
+  LOAD           0x01c000 0x000000008700c000 0x000000008700c000 0x33af014 0x33af014 RW  0x10000
+  LOAD           0x33cb018 0x000000008a3bb018 0x000000008a3bb018 0x00073e 0x00073e R   0x10000
+  LOAD           0x33cb758 0x000000008a3bb758 0x000000008a3bb758 0x001188 0x001188 RW  0x10000
+  LOAD           0x33cc8e0 0x000000008a3bc8e0 0x000000008a3bc8e0 0x000000 0x07b720 RW  0x10000
+  GNU_RELRO      0x33cc8b8 0x000000008a3bc8b8 0x000000008a3bc8b8 0x000028 0x000028 R   0x1
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text 
+   01     .kernel .dtb .ramdisk 
+   02     .rodata 
+   03     .uniloader_drivers .data .got 
+   04     .bss .stack 
+   05     .got 
+   06     
+
+Symbol table '.symtab' contains 350 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000087000000     0 NOTYPE  LOCAL  DEFAULT    1 $x
+     2: 0000000087000008     0 NOTYPE  LOCAL  DEFAULT    1 $d
+     3: 0000000087000018     0 NOTYPE  LOCAL  DEFAULT    1 $x
+     4: 00000000870000d8     0 NOTYPE  LOCAL  DEFAULT    1 _entry
+     5: 00000000870000e8     0 NOTYPE  LOCAL  DEFAULT    1 _dead
+     6: 0000000087000050     0 NOTYPE  LOCAL  DEFAULT    1 _disjoint
+     7: 0000000087000058     0 NOTYPE  LOCAL  DEFAULT    1 _copy
+     8: 0000000087000070     0 NOTYPE  LOCAL  DEFAULT    1 _tail
+     9: 0000000087000084     0 NOTYPE  LOCAL  DEFAULT    1 _sync
+    10: 00000000870000e0     0 NOTYPE  LOCAL  DEFAULT    1 _linked_start
+    11: 00000000870000e0     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    12: 00000000870000e8     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    13: 0000000087000100     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    14: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  ABS $d
+    15: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS load-kernel.c
+    16: 00000000870001a0     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    17: 00000000870002b0   416 FUNC    LOCAL  DEFAULT    1 __optimized_memcpy
+    18: 0000000087000450   148 FUNC    LOCAL  DEFAULT    1 clean_range
+    19: 00000000870004f0    72 FUNC    LOCAL  DEFAULT    1 fdt32_ld
+    20: 000000008a3bb64c     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    21: 0000000087000540     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    22: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  ABS $d
+    23: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS boot.c
+    24: 0000000087000770     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    25: 000000008a3bb4ed     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    26: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS main.c
+    27: 00000000870007c0     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    28: 00000000870008d0   176 FUNC    LOCAL  DEFAULT    1 print_splash
+    29: 000000008a3bb3d5     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    30: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS boot-fdt.c
+    31: 0000000087000980     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    32: 000000008a3bc8e0 0x7a120 OBJECT  LOCAL  DEFAULT    9 fdt_buf
+    33: 000000008a3bc8e0     0 NOTYPE  LOCAL  DEFAULT    9 $d
+    34: 000000008a3bb5c6     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    35: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS exynos9810.c
+    36: 00000000870009f0     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    37: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS board-starlte.c
+    38: 0000000087000a10     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    39: 000000008a3bb1f7     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    40: 000000008a3bc858    24 OBJECT  LOCAL  DEFAULT    7 starlte_devices
+    41: 000000008a3bc858     0 NOTYPE  LOCAL  DEFAULT    7 $d
+    42: 000000008a3bb798    32 OBJECT  LOCAL  DEFAULT    7 starlte_fb
+    43: 000000008a3bb768     0 NOTYPE  LOCAL  DEFAULT    7 $d
+    44: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS framework.c
+    45: 0000000087000a30     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    46: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS ramdisk-handler.c
+    47: 0000000087000b90     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    48: 0000000087000d40    76 FUNC    LOCAL  DEFAULT    1 fdt_setprop_u64
+    49: 0000000087000d90    84 FUNC    LOCAL  DEFAULT    1 cpu_to_fdt64
+    50: 0000000087000df0   108 FUNC    LOCAL  DEFAULT    1 fdt_setprop
+    51: 000000008a3bb500     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    52: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS compiler-rt.c
+    53: 0000000087000e60     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    54: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS console.c
+    55: 0000000087000ed0     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    56: 0000000087002120  1304 FUNC    LOCAL  DEFAULT    1 npf_parse_format_spec
+    57: 0000000087002640    80 FUNC    LOCAL  DEFAULT    1 npf_putc_cnt
+    58: 0000000087002690   180 FUNC    LOCAL  DEFAULT    1 npf_utoa_rev
+    59: 0000000087002750    68 FUNC    LOCAL  DEFAULT    1 npf_bin_len
+    60: 000000008a3bb018     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    61: 0000000087002d00    68 FUNC    LOCAL  DEFAULT    1 divmod
+    62: 0000000087002aa0    20 FUNC    LOCAL  DEFAULT    1 npf_bufputc_nop
+    63: 0000000087002a40    92 FUNC    LOCAL  DEFAULT    1 npf_bufputc
+    64: 000000008a436a00     4 OBJECT  LOCAL  DEFAULT    9 n_consoles
+    65: 000000008a436a08    16 OBJECT  LOCAL  DEFAULT    9 consoles
+    66: 000000008a436a18   256 OBJECT  LOCAL  DEFAULT    9 printk.print_buffer
+    67: 0000000087002ca0    88 FUNC    LOCAL  DEFAULT    1 log_prefix
+    68: 000000008a3bc870    64 OBJECT  LOCAL  DEFAULT    7 log_prefix.prefix
+    69: 000000008a436a00     0 NOTYPE  LOCAL  DEFAULT    9 $d
+    70: 000000008a3bc870     0 NOTYPE  LOCAL  DEFAULT    7 $d
+    71: 000000008a3bb194     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    72: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS fdt.c
+    73: 0000000087002d50     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    74: 0000000087002ec0    72 FUNC    LOCAL  DEFAULT    1 fdt32_ld
+    75: 0000000087002f10    32 FUNC    LOCAL  DEFAULT    1 can_assume_
+    76: 0000000087003300    84 FUNC    LOCAL  DEFAULT    1 check_off_
+    77: 0000000087003360   164 FUNC    LOCAL  DEFAULT    1 check_block_
+    78: 0000000087003580    68 FUNC    LOCAL  DEFAULT    1 fdt_offset_ptr_
+    79: 00000000870038d0    56 FUNC    LOCAL  DEFAULT    1 fdt32_to_cpu
+    80: 0000000087003e90   280 FUNC    LOCAL  DEFAULT    1 __optimized_memmove
+    81: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS fdt_ro.c
+    82: 0000000087003fb0     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    83: 00000000870042b0    32 FUNC    LOCAL  DEFAULT    1 can_assume_
+    84: 00000000870042d0    72 FUNC    LOCAL  DEFAULT    1 fdt32_ld
+    85: 0000000087005490    40 FUNC    LOCAL  DEFAULT    1 fdt32_ld_
+    86: 0000000087004610   208 FUNC    LOCAL  DEFAULT    1 fdt_mem_rsv
+    87: 00000000870046e0    40 FUNC    LOCAL  DEFAULT    1 fdt64_ld_
+    88: 0000000087006720    76 FUNC    LOCAL  DEFAULT    1 fdt_mem_rsv_
+    89: 0000000087006770    84 FUNC    LOCAL  DEFAULT    1 fdt64_to_cpu
+    90: 0000000087004890   236 FUNC    LOCAL  DEFAULT    1 fdt_nodename_eq_
+    91: 00000000870056c0   116 FUNC    LOCAL  DEFAULT    1 fdt_path_getprop_namelen
+    92: 0000000087004e40    68 FUNC    LOCAL  DEFAULT    1 fdt_offset_ptr_
+    93: 0000000087004ef0   184 FUNC    LOCAL  DEFAULT    1 nextprop_
+    94: 00000000870050a0   180 FUNC    LOCAL  DEFAULT    1 fdt_get_property_by_offset_
+    95: 0000000087005200   292 FUNC    LOCAL  DEFAULT    1 fdt_get_property_namelen_
+    96: 00000000870067d0   148 FUNC    LOCAL  DEFAULT    1 fdt_string_eq_
+    97: 0000000087006870    56 FUNC    LOCAL  DEFAULT    1 fdt32_to_cpu
+    98: 0000000087005ad0   416 FUNC    LOCAL  DEFAULT    1 __optimized_memcpy
+    99: 000000008a3bb18c     0 NOTYPE  LOCAL  DEFAULT    5 $d
+   100: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS fdt_rw.c
+   101: 00000000870068b0     0 NOTYPE  LOCAL  DEFAULT    1 $x
+   102: 0000000087006970   260 FUNC    LOCAL  DEFAULT    1 fdt_rw_probe_
+   103: 0000000087006a80    44 FUNC    LOCAL  DEFAULT    1 fdt_mem_rsv_w_
+   104: 0000000087006ab0   224 FUNC    LOCAL  DEFAULT    1 fdt_splice_mem_rsv_
+   105: 0000000087006b90    84 FUNC    LOCAL  DEFAULT    1 cpu_to_fdt64
+   106: 00000000870078a0    32 FUNC    LOCAL  DEFAULT    1 can_assume_
+   107: 0000000087007d30    72 FUNC    LOCAL  DEFAULT    1 fdt32_ld
+   108: 0000000087007d80   288 FUNC    LOCAL  DEFAULT    1 fdt_blocks_misordered_
+   109: 0000000087007ea0    56 FUNC    LOCAL  DEFAULT    1 fdt_set_version
+   110: 00000000870083d0    76 FUNC    LOCAL  DEFAULT    1 fdt_mem_rsv_
+   111: 0000000087008420   348 FUNC    LOCAL  DEFAULT    1 fdt_splice_
+   112: 0000000087008580    56 FUNC    LOCAL  DEFAULT    1 fdt_set_off_dt_struct
+   113: 00000000870085c0    56 FUNC    LOCAL  DEFAULT    1 fdt_set_off_dt_strings
+   114: 0000000087006da0   192 FUNC    LOCAL  DEFAULT    1 fdt_splice_struct_
+   115: 0000000087006e60   416 FUNC    LOCAL  DEFAULT    1 __optimized_memcpy
+   116: 0000000087007ee0    56 FUNC    LOCAL  DEFAULT    1 fdt_set_size_dt_struct
+   117: 00000000870070e0   224 FUNC    LOCAL  DEFAULT    1 fdt_resize_property_
+   118: 00000000870071c0   344 FUNC    LOCAL  DEFAULT    1 fdt_add_property_
+   119: 0000000087008600    68 FUNC    LOCAL  DEFAULT    1 fdt_get_property_namelen_w
+   120: 0000000087007590    56 FUNC    LOCAL  DEFAULT    1 cpu_to_fdt32
+   121: 0000000087008650   340 FUNC    LOCAL  DEFAULT    1 fdt_find_add_string_
+   122: 00000000870078c0    44 FUNC    LOCAL  DEFAULT    1 fdt_offset_ptr_w_
+   123: 00000000870087b0    88 FUNC    LOCAL  DEFAULT    1 fdt_del_last_string_
+   124: 0000000087007550    60 FUNC    LOCAL  DEFAULT    1 fdt_get_property_w
+   125: 0000000087008910    68 FUNC    LOCAL  DEFAULT    1 fdt_offset_ptr_
+   126: 0000000087007f20    56 FUNC    LOCAL  DEFAULT    1 fdt_set_totalsize
+   127: 0000000087007f60   368 FUNC    LOCAL  DEFAULT    1 fdt_packblocks_
+   128: 00000000870080d0   280 FUNC    LOCAL  DEFAULT    1 __optimized_memmove
+   129: 00000000870081f0    56 FUNC    LOCAL  DEFAULT    1 fdt_set_magic
+   130: 0000000087008230    56 FUNC    LOCAL  DEFAULT    1 fdt_set_last_comp_version
+   131: 0000000087008270    56 FUNC    LOCAL  DEFAULT    1 fdt_set_boot_cpuid_phys
+   132: 0000000087008960    56 FUNC    LOCAL  DEFAULT    1 fdt_set_off_mem_rsvmap
+   133: 00000000870088d0    56 FUNC    LOCAL  DEFAULT    1 fdt_set_size_dt_strings
+   134: 0000000087008380    68 FUNC    LOCAL  DEFAULT    1 fdt_data_size_
+   135: 0000000087008810   184 FUNC    LOCAL  DEFAULT    1 fdt_splice_string_
+   136: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS fdt_strerror.c
+   137: 00000000870089a0     0 NOTYPE  LOCAL  DEFAULT    1 $x
+   138: 000000008a3bb7b8   160 OBJECT  LOCAL  DEFAULT    7 fdt_errtable
+   139: 000000008a3bb4d7     0 NOTYPE  LOCAL  DEFAULT    5 $d
+   140: 000000008a3bb7b8     0 NOTYPE  LOCAL  DEFAULT    7 $d
+   141: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS fdt_sw.c
+   142: 0000000087008a60     0 NOTYPE  LOCAL  DEFAULT    1 $x
+   143: 0000000087008b60    56 FUNC    LOCAL  DEFAULT    1 fdt_set_magic
+   144: 0000000087008ba0    56 FUNC    LOCAL  DEFAULT    1 fdt_set_version
+   145: 0000000087008be0    56 FUNC    LOCAL  DEFAULT    1 fdt_set_last_comp_version
+   146: 0000000087008c20    56 FUNC    LOCAL  DEFAULT    1 fdt_set_totalsize
+   147: 0000000087008c60    56 FUNC    LOCAL  DEFAULT    1 fdt_set_off_mem_rsvmap
+   148: 0000000087008ce0    72 FUNC    LOCAL  DEFAULT    1 fdt32_ld
+   149: 0000000087008ca0    56 FUNC    LOCAL  DEFAULT    1 fdt_set_off_dt_struct
+   150: 0000000087008d30    56 FUNC    LOCAL  DEFAULT    1 fdt_set_off_dt_strings
+   151: 00000000870095f0    56 FUNC    LOCAL  DEFAULT    1 cpu_to_fdt32
+   152: 0000000087008f90   144 FUNC    LOCAL  DEFAULT    1 fdt_sw_probe_
+   153: 0000000087009020    32 FUNC    LOCAL  DEFAULT    1 can_assume_
+   154: 0000000087009040   280 FUNC    LOCAL  DEFAULT    1 __optimized_memmove
+   155: 0000000087009240   124 FUNC    LOCAL  DEFAULT    1 fdt_sw_probe_memrsv_
+   156: 00000000870092c0    84 FUNC    LOCAL  DEFAULT    1 cpu_to_fdt64
+   157: 0000000087009460   152 FUNC    LOCAL  DEFAULT    1 fdt_sw_probe_struct_
+   158: 0000000087009500   228 FUNC    LOCAL  DEFAULT    1 fdt_grab_space_
+   159: 0000000087009630   416 FUNC    LOCAL  DEFAULT    1 __optimized_memcpy
+   160: 0000000087009f20    56 FUNC    LOCAL  DEFAULT    1 fdt_set_size_dt_struct
+   161: 0000000087009eb0    44 FUNC    LOCAL  DEFAULT    1 fdt_offset_ptr_w_
+   162: 00000000870099a0    40 FUNC    LOCAL  DEFAULT    1 sw_flags
+   163: 00000000870099d0   272 FUNC    LOCAL  DEFAULT    1 fdt_add_string_
+   164: 0000000087009ae0   188 FUNC    LOCAL  DEFAULT    1 fdt_find_add_string_
+   165: 0000000087009ba0    84 FUNC    LOCAL  DEFAULT    1 fdt_del_last_string_
+   166: 0000000087009f60    56 FUNC    LOCAL  DEFAULT    1 fdt_set_size_dt_strings
+   167: 0000000087009fa0    92 FUNC    LOCAL  DEFAULT    1 fdt_find_string_
+   168: 0000000087009ee0    56 FUNC    LOCAL  DEFAULT    1 fdt32_to_cpu
+   169: 000000008700a000    68 FUNC    LOCAL  DEFAULT    1 fdt_offset_ptr_
+   170: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS fdt_wip.c
+   171: 000000008700a050     0 NOTYPE  LOCAL  DEFAULT    1 $x
+   172: 000000008700a110    68 FUNC    LOCAL  DEFAULT    1 fdt_getprop_namelen_w
+   173: 000000008700a160   416 FUNC    LOCAL  DEFAULT    1 __optimized_memcpy
+   174: 000000008700a450    60 FUNC    LOCAL  DEFAULT    1 fdt_get_property_w
+   175: 000000008700a490   108 FUNC    LOCAL  DEFAULT    1 fdt_nop_region_
+   176: 000000008700a640    56 FUNC    LOCAL  DEFAULT    1 cpu_to_fdt32
+   177: 000000008700a600    52 FUNC    LOCAL  DEFAULT    1 fdt_offset_ptr_w
+   178: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS simplefb.c
+   179: 000000008700a680     0 NOTYPE  LOCAL  DEFAULT    1 $x
+   180: 000000008a436b20     4 OBJECT  LOCAL  DEFAULT    9 __simplefb_raw_print.last_y
+   181: 000000008700ab70    80 FUNC    LOCAL  DEFAULT    1 clean_fbmem
+   182: 000000008700abc0    32 FUNC    LOCAL  DEFAULT    1 font_index
+   183: 000000008a3bb858  4096 OBJECT  LOCAL  DEFAULT    7 letters
+   184: 000000008700abe0   616 FUNC    LOCAL  DEFAULT    1 draw_pixel
+   185: 000000008700ae50   148 FUNC    LOCAL  DEFAULT    1 simplefb_probe
+   186: 000000008a3bc8b0     8 OBJECT  LOCAL  DEFAULT    7 simplefb_console
+   187: 000000008700aef0   220 FUNC    LOCAL  DEFAULT    1 simplefb_console_write
+   188: 000000008a3bb168    32 OBJECT  LOCAL  DEFAULT    5 level_color
+   189: 000000008a3bb188     4 OBJECT  LOCAL  DEFAULT    5 body_color
+   190: 000000008a436b18     0 NOTYPE  LOCAL  DEFAULT    9 $d
+   191: 000000008a3bb2ab     0 NOTYPE  LOCAL  DEFAULT    5 $d
+   192: 000000008a3bb758    16 OBJECT  LOCAL  DEFAULT    6 __uniloader_drv_simplefb_probe
+   193: 000000008a3bb758     0 NOTYPE  LOCAL  DEFAULT    6 $d
+   194: 000000008a3bb858     0 NOTYPE  LOCAL  DEFAULT    7 $d
+   195: 000000008a3bc8b0     0 NOTYPE  LOCAL  DEFAULT    7 $d
+   196: 000000008a3bb168     0 NOTYPE  LOCAL  DEFAULT    5 $d
+   197: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS string.c
+   198: 000000008700afd0     0 NOTYPE  LOCAL  DEFAULT    1 $x
+   199: 0000000087000000     0 FUNC    GLOBAL DEFAULT    1 _head
+   200: 00000000870000ec     0 FUNC    GLOBAL DEFAULT    1 _relocated_uni
+   201: 0000000087000018     0 FUNC    GLOBAL DEFAULT    1 _reloc_entry
+   202: 0000000087000008     0 FUNC    GLOBAL DEFAULT    1 _rel_stack_base
+   203: 0000000087000000     0 NOTYPE  GLOBAL DEFAULT    1 _reloc_start
+   204: 0000000087000010     0 FUNC    GLOBAL DEFAULT    1 _rel_stack_size
+   205: 00000000033bc8e0     0 NOTYPE  GLOBAL DEFAULT  ABS _reloc_file_size
+   206: 0000000087000100    76 FUNC    GLOBAL DEFAULT    1 _start
+   207: 000000008a438000     0 NOTYPE  GLOBAL DEFAULT   10 _stack_end
+   208: 000000008a3bc8e0     0 NOTYPE  GLOBAL DEFAULT    9 __bss_start
+   209: 000000008a436b28     0 NOTYPE  GLOBAL DEFAULT    9 __bss_end
+   210: 000000008a3b5000     0 NOTYPE  GLOBAL DEFAULT    3 dtb
+   211: 000000008700c000     0 NOTYPE  GLOBAL DEFAULT    2 kernel
+   212: 000000008a3bb000     0 NOTYPE  GLOBAL DEFAULT    4 ramdisk
+   213: 00000000870007c0   260 FUNC    GLOBAL DEFAULT    1 main
+   214: 0000000087000180    28 FUNC    GLOBAL DEFAULT    1 load_kernel_and_jump
+   215: 00000000870001a0   272 FUNC    GLOBAL DEFAULT    1 arch_load_kernel
+   216: 00000000033a8a00     0 NOTYPE  GLOBAL DEFAULT  ABS kernel_size
+   217: 0000000000000014     0 NOTYPE  GLOBAL DEFAULT  ABS ramdisk_size
+   218: 0000000087000540   556 FUNC    GLOBAL DEFAULT    1 memcpy
+   219: 0000000087002b50   336 FUNC    GLOBAL DEFAULT    1 printk
+   220: 0000000087000540     0 FUNC    GLOBAL DEFAULT    1 memmove
+   221: 0000000087000770    80 FUNC    GLOBAL DEFAULT    1 boot_kernel
+   222: 0000000087000980   112 FUNC    GLOBAL DEFAULT    1 patch_dtb
+   223: 0000000087002b30    20 FUNC    WEAK   DEFAULT    1 early_console_init
+   224: 000000008a3bb768    48 OBJECT  GLOBAL DEFAULT    7 board_ops
+   225: 0000000087000ae0   176 FUNC    GLOBAL DEFAULT    1 driver_probe_all
+   226: 0000000087000b90   420 FUNC    GLOBAL DEFAULT    1 ramdisk_handler_patch_dtb
+   227: 00000000870009f0    20 FUNC    GLOBAL DEFAULT    1 soc_init
+   228: 0000000087000a10    24 FUNC    GLOBAL DEFAULT    1 starlte_init
+   229: 0000000087000a30   172 FUNC    GLOBAL DEFAULT    1 driver_find
+   230: 000000008a3bb758     0 NOTYPE  GLOBAL DEFAULT    6 __drivers_start
+   231: 000000008a3bb768     0 NOTYPE  GLOBAL DEFAULT    6 __drivers_end
+   232: 000000008700b440   140 FUNC    GLOBAL DEFAULT    1 strcmp
+   233: 0000000087007a00   804 FUNC    GLOBAL DEFAULT    1 fdt_open_into
+   234: 00000000870089a0   184 FUNC    GLOBAL DEFAULT    1 fdt_strerror
+   235: 0000000087004cc0    76 FUNC    GLOBAL DEFAULT    1 fdt_path_offset
+   236: 000000008700b3a0    68 FUNC    GLOBAL DEFAULT    1 strlen
+   237: 0000000087007320   148 FUNC    GLOBAL DEFAULT    1 fdt_setprop_namelen
+   238: 0000000087000e60    16 FUNC    GLOBAL DEFAULT    1 raise
+   239: 0000000087000e70     4 FUNC    GLOBAL DEFAULT    1 __aeabi_unwind_cpp_pr0
+   240: 0000000087000e80     4 FUNC    GLOBAL DEFAULT    1 __aeabi_unwind_cpp_pr1
+   241: 0000000087000e90    20 FUNC    GLOBAL DEFAULT    1 __aeabi_idiv0
+   242: 0000000087000eb0    20 FUNC    GLOBAL DEFAULT    1 __aeabi_ldiv0
+   243: 0000000087000ed0  4676 FUNC    GLOBAL DEFAULT    1 npf_vpprintf
+   244: 00000000870027a0   192 FUNC    GLOBAL DEFAULT    1 npf_pprintf
+   245: 0000000087002860   192 FUNC    GLOBAL DEFAULT    1 npf_snprintf
+   246: 0000000087002920   284 FUNC    GLOBAL DEFAULT    1 npf_vsnprintf
+   247: 0000000087002ac0    92 FUNC    GLOBAL DEFAULT    1 console_register
+   248: 0000000087002b20     4 FUNC    GLOBAL DEFAULT    1 earlycon_register
+   249: 0000000087002d50   368 FUNC    GLOBAL DEFAULT    1 fdt_ro_probe_
+   250: 0000000087002f30   144 FUNC    GLOBAL DEFAULT    1 fdt_header_size_
+   251: 0000000087002fc0    84 FUNC    GLOBAL DEFAULT    1 fdt_header_size
+   252: 0000000087003020   728 FUNC    GLOBAL DEFAULT    1 fdt_check_header
+   253: 0000000087003410   364 FUNC    GLOBAL DEFAULT    1 fdt_offset_ptr
+   254: 00000000870035d0   768 FUNC    GLOBAL DEFAULT    1 fdt_next_tag
+   255: 0000000087003910   156 FUNC    GLOBAL DEFAULT    1 fdt_check_node_offset_
+   256: 00000000870039b0   156 FUNC    GLOBAL DEFAULT    1 fdt_check_prop_offset_
+   257: 0000000087003a50   388 FUNC    GLOBAL DEFAULT    1 fdt_next_node
+   258: 0000000087003be0   112 FUNC    GLOBAL DEFAULT    1 fdt_first_subnode
+   259: 0000000087003c50   140 FUNC    GLOBAL DEFAULT    1 fdt_next_subnode
+   260: 0000000087003ce0   196 FUNC    GLOBAL DEFAULT    1 fdt_find_string_len_
+   261: 000000008700b1a0   160 FUNC    GLOBAL DEFAULT    1 memcmp
+   262: 0000000087003db0   212 FUNC    GLOBAL DEFAULT    1 fdt_move
+   263: 0000000087003fb0   760 FUNC    GLOBAL DEFAULT    1 fdt_get_string
+   264: 000000008700b240   120 FUNC    GLOBAL DEFAULT    1 memchr
+   265: 0000000087004320    48 FUNC    GLOBAL DEFAULT    1 fdt_string
+   266: 0000000087004350   204 FUNC    GLOBAL DEFAULT    1 fdt_find_max_phandle
+   267: 0000000087004420   176 FUNC    GLOBAL DEFAULT    1 fdt_get_phandle
+   268: 0000000087005650   100 FUNC    GLOBAL DEFAULT    1 fdt_getprop
+   269: 00000000870044d0   144 FUNC    GLOBAL DEFAULT    1 fdt_generate_phandle
+   270: 0000000087004560   176 FUNC    GLOBAL DEFAULT    1 fdt_get_mem_rsv
+   271: 0000000087004710   128 FUNC    GLOBAL DEFAULT    1 fdt_num_mem_rsv
+   272: 0000000087004790   256 FUNC    GLOBAL DEFAULT    1 fdt_subnode_offset_namelen
+   273: 0000000087004d10   296 FUNC    GLOBAL DEFAULT    1 fdt_get_name
+   274: 0000000087004980    92 FUNC    GLOBAL DEFAULT    1 fdt_subnode_offset
+   275: 00000000870049e0   532 FUNC    GLOBAL DEFAULT    1 fdt_path_offset_namelen
+   276: 0000000087004c00   180 FUNC    GLOBAL DEFAULT    1 fdt_get_alias_namelen
+   277: 000000008700b690   152 FUNC    GLOBAL DEFAULT    1 strrchr
+   278: 0000000087004e90    92 FUNC    GLOBAL DEFAULT    1 fdt_first_property_offset
+   279: 0000000087004fb0    92 FUNC    GLOBAL DEFAULT    1 fdt_next_property_offset
+   280: 0000000087005010   140 FUNC    GLOBAL DEFAULT    1 fdt_get_property_by_offset
+   281: 0000000087005160   160 FUNC    GLOBAL DEFAULT    1 fdt_get_property_namelen
+   282: 0000000087005330   100 FUNC    GLOBAL DEFAULT    1 fdt_get_property
+   283: 00000000870053a0   228 FUNC    GLOBAL DEFAULT    1 fdt_getprop_namelen
+   284: 00000000870054c0   392 FUNC    GLOBAL DEFAULT    1 fdt_getprop_by_offset
+   285: 0000000087005740    76 FUNC    GLOBAL DEFAULT    1 fdt_get_alias
+   286: 0000000087005790    64 FUNC    GLOBAL DEFAULT    1 fdt_get_symbol_namelen
+   287: 00000000870057d0    76 FUNC    GLOBAL DEFAULT    1 fdt_get_symbol
+   288: 0000000087005820   680 FUNC    GLOBAL DEFAULT    1 fdt_get_path
+   289: 0000000087005c70   432 FUNC    GLOBAL DEFAULT    1 fdt_supernode_atdepth_offset
+   290: 0000000087005e20   148 FUNC    GLOBAL DEFAULT    1 fdt_node_depth
+   291: 0000000087005ec0   108 FUNC    GLOBAL DEFAULT    1 fdt_parent_offset
+   292: 0000000087005f30   248 FUNC    GLOBAL DEFAULT    1 fdt_node_offset_by_prop_value
+   293: 0000000087006030   224 FUNC    GLOBAL DEFAULT    1 fdt_node_offset_by_phandle
+   294: 0000000087006110   220 FUNC    GLOBAL DEFAULT    1 fdt_stringlist_contains
+   295: 00000000870061f0   244 FUNC    GLOBAL DEFAULT    1 fdt_stringlist_count
+   296: 000000008700b5a0   116 FUNC    GLOBAL DEFAULT    1 strnlen
+   297: 00000000870062f0   320 FUNC    GLOBAL DEFAULT    1 fdt_stringlist_search
+   298: 0000000087006430   376 FUNC    GLOBAL DEFAULT    1 fdt_stringlist_get
+   299: 00000000870065b0   124 FUNC    GLOBAL DEFAULT    1 fdt_node_check_compatible
+   300: 0000000087006630   236 FUNC    GLOBAL DEFAULT    1 fdt_node_offset_by_compatible
+   301: 00000000870068b0   192 FUNC    GLOBAL DEFAULT    1 fdt_add_mem_rsv
+   302: 0000000087006bf0   156 FUNC    GLOBAL DEFAULT    1 fdt_del_mem_rsv
+   303: 0000000087006c90   272 FUNC    GLOBAL DEFAULT    1 fdt_set_name
+   304: 0000000087007000   216 FUNC    GLOBAL DEFAULT    1 fdt_setprop_placeholder_namelen
+   305: 00000000870073c0   388 FUNC    GLOBAL DEFAULT    1 fdt_appendprop
+   306: 00000000870075d0   172 FUNC    GLOBAL DEFAULT    1 fdt_delprop
+   307: 0000000087007680   544 FUNC    GLOBAL DEFAULT    1 fdt_add_subnode_namelen
+   308: 000000008700afd0   452 FUNC    GLOBAL DEFAULT    1 memset
+   309: 00000000870078f0    92 FUNC    GLOBAL DEFAULT    1 fdt_add_subnode
+   310: 0000000087007950   164 FUNC    GLOBAL DEFAULT    1 fdt_del_node
+   311: 000000008700a500   120 FUNC    GLOBAL DEFAULT    1 fdt_node_end_offset_
+   312: 00000000870082b0   204 FUNC    GLOBAL DEFAULT    1 fdt_pack
+   313: 0000000087008a60   248 FUNC    GLOBAL DEFAULT    1 fdt_create_with_flags
+   314: 0000000087008d70    48 FUNC    GLOBAL DEFAULT    1 fdt_create
+   315: 0000000087008da0   488 FUNC    GLOBAL DEFAULT    1 fdt_resize
+   316: 0000000087009160   216 FUNC    GLOBAL DEFAULT    1 fdt_add_reservemap_entry
+   317: 0000000087009320   116 FUNC    GLOBAL DEFAULT    1 fdt_finish_reservemap
+   318: 00000000870093a0   184 FUNC    GLOBAL DEFAULT    1 fdt_begin_node
+   319: 00000000870097d0   128 FUNC    GLOBAL DEFAULT    1 fdt_end_node
+   320: 0000000087009850   324 FUNC    GLOBAL DEFAULT    1 fdt_property_placeholder
+   321: 0000000087009c00   116 FUNC    GLOBAL DEFAULT    1 fdt_property
+   322: 0000000087009c80   548 FUNC    GLOBAL DEFAULT    1 fdt_finish
+   323: 000000008700a050   180 FUNC    GLOBAL DEFAULT    1 fdt_setprop_inplace_namelen_partial
+   324: 000000008700a300   204 FUNC    GLOBAL DEFAULT    1 fdt_setprop_inplace
+   325: 000000008700a3d0   116 FUNC    GLOBAL DEFAULT    1 fdt_nop_property
+   326: 000000008700a580   116 FUNC    GLOBAL DEFAULT    1 fdt_nop_node
+   327: 000000008700a680   288 FUNC    GLOBAL DEFAULT    1 get_font_scale_factor
+   328: 000000008a436b18     8 OBJECT  GLOBAL DEFAULT    9 fb_info
+   329: 000000008700a7a0   972 FUNC    GLOBAL DEFAULT    1 __simplefb_raw_print
+   330: 000000008700b2c0    80 FUNC    GLOBAL DEFAULT    1 strcpy
+   331: 000000008700b310   136 FUNC    GLOBAL DEFAULT    1 strncpy
+   332: 000000008700b3f0    68 FUNC    GLOBAL DEFAULT    1 strcat
+   333: 000000008700b4d0   208 FUNC    GLOBAL DEFAULT    1 strncmp
+   334: 000000008700b620   100 FUNC    GLOBAL DEFAULT    1 strchr
+   335: 000000008700b730   216 FUNC    GLOBAL DEFAULT    1 atol
+   336: 000000008700b810    40 FUNC    GLOBAL DEFAULT    1 writel
+   337: 000000008700b840    24 FUNC    GLOBAL DEFAULT    1 readl
+   338: 000000008700c000     0 OBJECT  GLOBAL DEFAULT    2 _binary_blob_Image_start
+   339: 000000008a3b4a00     0 OBJECT  GLOBAL DEFAULT    2 _binary_blob_Image_end
+   340: 00000000033a8a00     0 OBJECT  GLOBAL DEFAULT  ABS _binary_blob_Image_size
+   341: 000000008a3b5000     0 OBJECT  GLOBAL DEFAULT    3 _binary_blob_dtb_start
+   342: 000000008a3ba1f7     0 OBJECT  GLOBAL DEFAULT    3 _binary_blob_dtb_end
+   343: 00000000000051f7     0 OBJECT  GLOBAL DEFAULT  ABS _binary_blob_dtb_size
+   344: 000000008a3bb000     0 OBJECT  GLOBAL DEFAULT    4 _binary_blob_ramdisk_start
+   345: 000000008a3bb014     0 OBJECT  GLOBAL DEFAULT    4 _binary_blob_ramdisk_end
+   346: 0000000000000014     0 OBJECT  GLOBAL DEFAULT  ABS _binary_blob_ramdisk_size
+   347: 000000008a438000     0 NOTYPE  GLOBAL DEFAULT   10 _reloc_end
+   348: 000000008a3bc8e0     0 NOTYPE  GLOBAL DEFAULT    8 _reloc_file_end
+   349: 0000000003438000     0 NOTYPE  GLOBAL DEFAULT  ABS _reloc_size

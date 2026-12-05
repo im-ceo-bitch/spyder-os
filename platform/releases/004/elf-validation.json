@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "entry": "0x87000000",
+  "load_segments": 5,
+  "writable_executable_segments": 0,
+  "noload_bss_stack": true,
+  "all_allocated_file_sections_match": true,
+  "embedded_kernel_sha256": "c8cf22ca88bae373ce2202919f65aae633863f5ba2f1bb95a3fe9781dc0a55d0",
+  "embedded_dtb_sha256": "4c48172f37c027ea4cd6c8c114d52fe9ec6e4e60074cc295b1500b1cf9abece1",
+  "raw_sha256": "cb36c5cefd39eadb23911f68fdb8f59b9001cc1dca77f73a819d5c9c04290e90",
+  "raw_bytes": 54249696,
+  "scope": "static ELF permissions only; MMU state and device handoff not verified",
+  "flash_allowed": false
+}

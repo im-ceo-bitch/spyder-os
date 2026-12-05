@@ -1,0 +1,20 @@
+--- a/arch/aarch64/linker.lds.S
++++ b/arch/aarch64/linker.lds.S
+@@ -74,7 +74,7 @@
+ 	_reloc_file_end = .;
+ #endif
+ 
+-	.bss ALIGN(8) : {
++	.bss ALIGN(8) (NOLOAD) : {
+ 		__bss_start = .;
+ 		*(.bss)
+ 		*(.bss.*)
+@@ -83,7 +83,7 @@
+ 		__bss_end = .;
+ 	}
+ 
+-	.stack ALIGN(4096) : {
++	.stack ALIGN(4096) (NOLOAD) : {
+ 		. = . + 4096;
+ 		_stack_end = .;
+ #ifdef CONFIG_POSITION_INDEPENDENT

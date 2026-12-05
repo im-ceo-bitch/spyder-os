@@ -1,0 +1,57 @@
+patching file arch/aarch64/reloc.S
+patching file arch/aarch64/linker.lds.S
+patching file arch/aarch64/linker.lds.S
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+scripts/kconfig/conf.c:647:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  647 | void xfgets(str, size, in)
+      |      ^
+1 warning generated.
+  SHIPPED scripts/kconfig/zconf.tab.c
+  SHIPPED scripts/kconfig/lex.zconf.c
+  SHIPPED scripts/kconfig/zconf.hash.c
+  HOSTCC  scripts/kconfig/zconf.tab.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+scripts/kconfig/conf --silentoldconfig Kconfig
+  LDS     arch/aarch64/linker.lds
+  CC      main/boot.o
+  AS      arch/aarch64/reloc.o
+  CC      soc/exynos/exynos9810.o
+  CC      board/samsung/board-starlte.o
+  CC      main/main.o
+  AR      soc/lib.a
+  AS      arch/aarch64/start.o
+  AR      board/lib.a
+  CC      drivers/framework.o
+  CC      lib/compiler-rt.o
+  CC      main/boot-fdt.o
+  CC      lib/console/console.o
+  CC      drivers/ramdisk-handler.o
+  LD      main/built-in.o
+  CC      arch/aarch64/load-kernel.o
+  AS      arch/aarch64/memcpy.o
+  AR      drivers/lib.a
+  CC      lib/libfdt/fdt.o
+  CC      lib/libfdt/fdt_ro.o
+  CC      lib/libfdt/fdt_rw.o
+  LD      arch/built-in.o
+  CC      lib/libfdt/fdt_strerror.o
+  CC      lib/libfdt/fdt_sw.o
+  CC      lib/libfdt/fdt_wip.o
+  CC      lib/simplefb/simplefb.o
+  CC      lib/unic/string.o
+lib/simplefb/simplefb.c:66:26: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   66 | int get_font_scale_factor()
+      |                          ^
+      |                           void
+1 warning generated.
+  AR      lib/lib.a
+  LD      uniLoader.o
+  OBJCOPY uniLoader
+  GZIP    uniLoader.gz
+Offline review complete. flash_allowed=false
+Patched loader static gate passed. flash_allowed=false
+ELF and embedded payload verification passed; no flash permission

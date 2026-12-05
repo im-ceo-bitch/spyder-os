@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "release": "spyder-platform-004",
+  "target_branch": "dev/platform",
+  "base_commit": "b6624cbae88cc4ea473567afa0026880ad585676",
+  "base_commit_scope": "historical original source ZIP; not current branch HEAD",
+  "target_branch_head": null,
+  "status": "review_only_no_go",
+  "files": [
+    {
+      "path": "platform/boot/build_local_review_004.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "68640259d675a65522196d16ab95f4f296245124ccd40981c06a6b51fae3504a",
+      "bytes": 5490
+    },
+    {
+      "path": "platform/boot/patches/uniloader-noload-004.patch",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "50d93e0a45f4a4fa2dd2ef8980336ca4fd963f04ddc9b1ad65c60ba18c5c502e",
+      "bytes": 381
+    },
+    {
+      "path": "platform/boot/test_verify_elf_004.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "462a48221282d367f2c11e30fb9879b4138bfe5745d8102843f4f56653b1fbdc",
+      "bytes": 1935
+    },
+    {
+      "path": "platform/boot/verify_elf_004.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "f8b41c8cadf990ab381e4859668920f1b11f70375a3a699a18cbd9cf9b05ecd1",
+      "bytes": 3362
+    },
+    {
+      "path": "platform/releases/004/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "a10ab1b4964cffaaba8c1cbd9373360db48b64036323392d11a15028d4d5e05e",
+      "bytes": 3378
+    },
+    {
+      "path": "platform/releases/004/boot-container-review.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "9f169f64c55c90dffae22d065705d59cf76e38983b9877bfaee1f604a4c71954",
+      "bytes": 13435
+    },
+    {
+      "path": "platform/releases/004/build.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "f0747067f47a8ece53bc665858cf775376e3a435358ff581c84ef1c753ad2d2a",
+      "bytes": 2014
+    },
+    {
+      "path": "platform/releases/004/elf-validation.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "2f1b33b66d857cad634e193d5d8e34e7a307ca567412452cc489c6b00bde824f",
+      "bytes": 584
+    },
+    {
+      "path": "platform/releases/004/legacy-tests.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "e644c56b9b00e1c6dc25b41d3bd46bda867efc893ac3d05e94528b6a6a1b85a4",
+      "bytes": 213
+    },
+    {
+      "path": "platform/releases/004/loader-elf.txt",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "717d0524ba171ddc12d3f3d2612d66a40a89c0a6d38c1cdb09206b19370ad486",
+      "bytes": 29165
+    },
+    {
+      "path": "platform/releases/004/loader.config",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "3e8c5714b7a3c774bdf694c14fe272d43737a98c2b5d0f908588e7d0f5db407f",
+      "bytes": 2279
+    },
+    {
+      "path": "platform/releases/004/physical-readiness.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "00ceffa02354abff7f8b1b684b9ad3be24ea4d22c94cc60324f566aa4ed2d2f5",
+      "bytes": 1555
+    },
+    {
+      "path": "platform/releases/004/platform-boot-tests.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "94f7f87d6f8cbcd4fa58cd7f08e000039b850c645cbced8f3f2e36e5212b20d7",
+      "bytes": 118
+    },
+    {
+      "path": "platform/releases/004/platform-candidate.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "8621a65292cbc09b469dbbe51afe7fcb8c5b96a9a276ec188e8b2672f02e4967",
+      "bytes": 613
+    },
+    {
+      "path": "platform/releases/004/platform-firmware-tests.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "698d16d7b93c4bd9707d3cfacda6fb1e0fea99ed0cda6e69bedc42772940540a",
+      "bytes": 106
+    },
+    {
+      "path": "platform/releases/004/platform-recovery-tests.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "38eeff1237d74275801617a271eced659e08b1cad8069897d18e659ae40641d8",
+      "bytes": 109
+    },
+    {
+      "path": "platform/releases/004/reproducibility.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "9447a4c248caadf0e39e137ad5d23584cd5783d54a67a9e9946d0a85f381d9a2",
+      "bytes": 697
+    },
+    {
+      "path": "platform/releases/004/toolchain.txt",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "40d469c333cdb4533aae16922cfbe79d87ef7838b36f37bf4d47f24570ddebae",
+      "bytes": 440
+    }
+  ],
+  "deleted_files": [],
+  "manifest_self_hash": "excluded; use ZIP sha256",
+  "dependencies": {
+    "previous_platform_releases": [
+      "001",
+      "002",
+      "003 (diagnostics only)"
+    ],
+    "repo_files_sha256": {
+      "devices/starlte/uniloader-source.json": "06576864bc19374cb723946ada292514832affc82d61ef3e972d52223d5c014b",
+      "tools/starlte_boot_container.py": "49508311f90c8c9f6bc97d2735e0dc0b09f5bb9a73ded39597dd0883d950d41f",
+      "platform/boot/patches/uniloader-bounded-relocation.review.patch": "be4f9f06ffb6a8ec2e20d86ca3cd79ee4e94c55048f54746a46f4bb7f8a25395",
+      "platform/boot/verify_loader_candidate.py": "230f41f03072b6872a9fe7254295007915c16c364afd332f578b68a90ae8ff02",
+      "tools/boot_layout_review.py": "ddaf07ed21d7ab452ac51ef1d272bd1da58d07d216e865ed02d01a780f82ee47"
+    },
+    "hardware": "SM-G960F, starlte; verified battery and layout required before writes",
+    "software": "Linux LLVM 17, make, patch, binutils readelf, Python 3.9+, exact uploaded ZIP inputs"
+  },
+  "tests": {
+    "boot": 19,
+    "firmware": 8,
+    "recovery": 10,
+    "legacy_tools": 113,
+    "new": 7,
+    "clean_builds": 2,
+    "physical_boot": false,
+    "flash_allowed": false
+  }
+}

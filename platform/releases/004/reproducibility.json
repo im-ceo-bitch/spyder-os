@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_count": 2,
+  "artifacts": {
+    "container": {
+      "sha256": "37c38273efcc515be03d7a3fb65bf0aa28742d0fe71d27f9de97d2a3a24bf9a0",
+      "bytes": 54558736,
+      "independent_clean_builds_match": true
+    },
+    "raw": {
+      "sha256": "cb36c5cefd39eadb23911f68fdb8f59b9001cc1dca77f73a819d5c9c04290e90",
+      "bytes": 54249696,
+      "independent_clean_builds_match": true
+    },
+    "elf": {
+      "sha256": "3d92aa87f6377cd1629b92cd2f9145933a0a47e8a884c9449fc50dd2a98c8cc2",
+      "bytes": 54329504,
+      "independent_clean_builds_match": true
+    }
+  },
+  "toolchain": "LLVM/Clang 17.0.0, same host/toolchain",
+  "kernel_rebuilt": false,
+  "flash_allowed": false
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "static review only",
+  "relocation": {
+    "file_bytes": 54249696,
+    "copy_bytes": 54249696,
+    "memory_bytes": 54755328,
+    "entry": "0x87000100"
+  },
+  "container_bytes": 54558736,
+  "container_sha256": "37c38273efcc515be03d7a3fb65bf0aa28742d0fe71d27f9de97d2a3a24bf9a0",
+  "flash_allowed": false,
+  "blockers": [
+    "Source physical load address and overlap unverified",
+    "Actual partition dimensions and live memory map unverified",
+    "Recovery and unique-data backup unverified",
+    "Power reliability and unlock state unverified",
+    "Physical boot not tested"
+  ]
+}

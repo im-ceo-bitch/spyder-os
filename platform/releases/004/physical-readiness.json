@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "target": "SM-G960F/starlte",
+  "scope": "last observed device state, not live",
+  "status": "NO_GO",
+  "flash_allowed": false,
+  "evidence": {
+    "layout": {
+      "schema": 1,
+      "model": "SM-G960F",
+      "device": "starlte",
+      "source": "existing Android ADB, read only",
+      "flash_locked": "1",
+      "partition_sizes_bytes": {
+        "BOOT": null,
+        "RECOVERY": null,
+        "DTB": null,
+        "DTBO": null
+      },
+      "device_tree_layout": null,
+      "flash_allowed": false
+    },
+    "battery": "BLOCK00 reported ~50% ASOC, voltage sag to 3.32V; replacement not confirmed",
+    "container": {
+      "sha256": "37c38273efcc515be03d7a3fb65bf0aa28742d0fe71d27f9de97d2a3a24bf9a0",
+      "bytes": 54558736,
+      "independent_clean_builds_match": true
+    }
+  },
+  "blockers": [
+    "physical PIT/verified partition sizes and sector units missing",
+    "live stock reserved RAM and S-Boot load address unknown; overlap and handoff untested",
+    "bootloader last reported locked; KG/RMM unknown",
+    "battery replacement/power reliability not confirmed",
+    "backup of unique device data and usable recovery route not verified",
+    "BSP002 Early Runtime stops at HOLD; no production userspace or 003 diagnostics built into this kernel",
+    "physical display, storage, GPU, touch, power and suspend untested"
+  ],
+  "next_hardware_action": "After reliable battery/power is confirmed, use Samsung Download Mode and Heimdall download-pit in read-only mode. Do not unlock or flash as part of this action."
+}
