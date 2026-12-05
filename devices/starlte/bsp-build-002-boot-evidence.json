@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kernel_sha256": "c8cf22ca88bae373ce2202919f65aae633863f5ba2f1bb95a3fe9781dc0a55d0",
+  "qemu_log_sha256": "a419b309f7c02082f370eeda3b70b23903fcf297c3bc6af80f83144e74523616",
+  "qemu": {
+    "machine": "generic QEMU virt",
+    "runtime_markers": [
+      "BEGIN v1",
+      "PROC_OK",
+      "SYS_OK",
+      "DEV_OK",
+      "PASS",
+      "HOLD"
+    ],
+    "hardware_markers": [
+      "BLOCK_UNOBSERVED",
+      "DRM_UNOBSERVED",
+      "INPUT_UNOBSERVED",
+      "POWER_UNOBSERVED",
+      "THERMAL_UNOBSERVED",
+      "USB_UNOBSERVED",
+      "NET_UNOBSERVED"
+    ],
+    "regulatory_db_missing": true
+  },
+  "original_loader_layout": {
+    "schema": 1,
+    "scope": "static candidate DTB only; not stock board memory evidence",
+    "proposed_payload": {
+      "start": "0x90000000",
+      "end_exclusive": "0x93470000",
+      "bytes": 54984704
+    },
+    "inside_single_ram_bank": true,
+    "memory_banks": [
+      {
+        "start": "0x80000000",
+        "end_exclusive": "0xbc800000",
+        "bytes": 1015021568
+      },
+      {
+        "start": "0xc0000000",
+        "end_exclusive": "0xe0000000",
+        "bytes": 536870912
+      },
+      {
+        "start": "0xe1900000",
+        "end_exclusive": "0x100000000",
+        "bytes": 510656512
+      },
+      {
+        "start": "0x880000000",
+        "end_exclusive": "0x900000000",
+        "bytes": 2147483648
+      }
+    ],
+    "ram_bytes_declared": 4210032640,
+    "reserved_intersections": [
+      {
+        "node": "/reserved-memory/sboot-logs@91202000",
+        "start": "0x91202000",
+        "end_exclusive": "0x9179c000",
+        "bytes": 5873664
+      }
+    ],
+    "stock_memory_verified": false,
+    "flash_allowed": false,
+    "note": "Intersections need review against stock memory and the loader; never relocate automatically."
+  },
+  "alternate_upstream_layout": {
+    "schema": 1,
+    "scope": "static candidate DTB only; not stock board memory evidence",
+    "proposed_payload": {
+      "start": "0x92000000",
+      "end_exclusive": "0x95470000",
+      "bytes": 54984704
+    },
+    "inside_single_ram_bank": true,
+    "memory_banks": [
+      {
+        "start": "0x80000000",
+        "end_exclusive": "0xbc800000",
+        "bytes": 1015021568
+      },
+      {
+        "start": "0xc0000000",
+        "end_exclusive": "0xe0000000",
+        "bytes": 536870912
+      },
+      {
+        "start": "0xe1900000",
+        "end_exclusive": "0x100000000",
+        "bytes": 510656512
+      },
+      {
+        "start": "0x880000000",
+        "end_exclusive": "0x900000000",
+        "bytes": 2147483648
+      }
+    ],
+    "ram_bytes_declared": 4210032640,
+    "reserved_intersections": [],
+    "stock_memory_verified": false,
+    "flash_allowed": false,
+    "note": "Intersections need review against stock memory and the loader; never relocate automatically."
+  },
+  "stock_memory_verified": false,
+  "physical_boot_verified": false,
+  "flash_allowed": false
+}

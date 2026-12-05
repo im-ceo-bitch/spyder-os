@@ -83,3 +83,7 @@ Fixed the probable TYPEC/RFKILL tristate dependency conflict exposed by the firs
 ### BSP Build 002 review
 
 Hardware BSP compiled in CI; exact binary and embedded runtime verified offline. See `docs/BLOCK_01_BSP_002.md`, `devices/starlte/bsp-build-002-review.json`, and `devices/starlte/bsp-build-002-layout.json`. A proposed loader placement intersects an inherited reserved-memory range; hardware/flash gate remains closed. Optional no-rebuild generic VM check: `docs/ci/spyder-bsp-boot-check.yml`.
+
+### BSP Build 002 virtual boot evidence
+
+Generic QEMU virt boot of BSP 002 confirmed; see `docs/BLOCK_01_BSP_BOOT_EVIDENCE.md` and `devices/starlte/bsp-build-002-boot-evidence.json`. Alternate loader placement passes only candidate-DTB static checks. Physical gate stays closed. Optional read-only ADB report: `python3 tools/collect_boot_layout.py --output starlte-boot-layout.json`.
