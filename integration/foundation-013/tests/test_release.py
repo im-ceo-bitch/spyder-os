@@ -9,6 +9,22 @@ class ReleaseTests(unittest.TestCase):
     def test_sources(self): self.assertEqual(m.verify_sources(m.REPO),89)
     def test_missing_sources(self):
         with self.assertRaises(ValueError):m.verify_sources(self.d)
+    def test_source_mismatch_reports_every_full_path(self):
+        inventory=json.loads((m.REPO/'integration/foundation-013/inputs-012.json').read_text())
+        for name in inventory:
+            dest=self.d/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes((m.REPO/name).read_bytes())
+        pins=self.d/'integration/foundation-013/inputs-012.json';pins.parent.mkdir(parents=True,exist_ok=True);pins.write_text(json.dumps(inventory))
+        names=[name for name in inventory if name.endswith('/manifest.json')][:2]
+        self.assertEqual(len(names),2)
+        self.assertEqual(m.verify_sources(self.d),89)
+        for name in names:
+            with (self.d/name).open('ab') as f:f.write(b'\n')
+        with self.assertRaises(ValueError) as error:m.verify_sources(self.d)
+        self.assertIn('2/89',str(error.exception))
+        for name in names:self.assertIn(name,str(error.exception))
+        self.assertIn('expected bytes=',str(error.exception));self.assertIn('actual bytes=',str(error.exception))
+    def test_stage_preflight(self):
+        self.assertTrue(m.preflight_stage(m.REPO))
     def test_symlink(self):
         a=self.d/'a';a.write_bytes(b'a');p=self.d/'link';p.symlink_to(a)
         with self.assertRaises(ValueError):m.regular(p)

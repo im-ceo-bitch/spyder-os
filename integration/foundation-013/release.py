@@ -22,15 +22,40 @@ def load(path): return json.loads(regular(path).read_text())
 
 def check_entry(path, meta):
     regular(path)
-    if type(meta.get('bytes')) is not int or path.stat().st_size!=meta['bytes'] or sha(path)!=meta.get('sha256'): raise ValueError('Artifact mismatch: '+path.name)
+    size=path.stat().st_size
+    actual=sha(path)
+    if type(meta.get('bytes')) is not int or size!=meta['bytes'] or actual!=meta.get('sha256'):
+        raise ValueError(f'Artifact mismatch: {path}; expected bytes={meta.get("bytes")} sha256={meta.get("sha256")}; actual bytes={size} sha256={actual}')
 
 def verify_sources(repo):
-    expected=load(HERE/'inputs-012.json')
-    for name, meta in expected.items():
-        p=repo/name
-        if any(q.is_symlink() for q in (p,*p.parents) if q==repo or repo in q.parents): raise ValueError('Symlink in source path: '+name)
-        check_entry(p,meta)
+    repo=Path(repo).absolute()
+    expected=load(repo/'integration/foundation-013/inputs-012.json')
+    if not isinstance(expected,dict) or len(expected)!=89:
+        raise ValueError('Unexpected Foundation 012 inventory (expected 89 entries)')
+    errors=[]
+    for name, meta in sorted(expected.items()):
+        rel=Path(name)
+        if rel.is_absolute() or '..' in rel.parts or not name or not isinstance(meta,dict):
+            raise ValueError('Invalid source inventory entry: '+name)
+        p=repo/rel
+        try:
+            if any(q.is_symlink() for q in (p,*p.parents) if q==repo or repo in q.parents):
+                raise ValueError('Symlink in source path: '+name)
+            check_entry(p,meta)
+        except (ValueError,OSError) as exc:
+            errors.append(str(exc))
+    if errors:
+        raise ValueError(f'Foundation source verification failed ({len(errors)}/{len(expected)} files):\n'+'\n'.join(errors))
     return len(expected)
+
+def preflight_stage(repo):
+    # Exercise the exact isolated source staging chain before spending ARM64 runner time.
+    with tempfile.TemporaryDirectory(prefix='spyder-source-preflight-') as tmp:
+        subprocess.run([sys.executable,str(repo/'core/performance-012/tools/stage_performance.py'),str(repo),str(Path(tmp)/'staged')],check=True,stdout=sys.stderr)
+        staged=Path(tmp)/'staged'
+        for name in ('FoundationMain.qml','HomeScreen.qml','FoundationSettings.qml','FoundationSystem.qml'):
+            regular(staged/'experience/shell'/name)
+    return True
 
 def verify_rootfs(folder, fs_check=True):
     report=load(folder/'manifest.json')
@@ -111,7 +136,7 @@ def main():
     q=s.add_parser('build-pair');q.add_argument('--rootfs',type=Path,required=True);q.add_argument('--root-device',required=True);q.add_argument('--output',type=Path,required=True)
     for n in INPUTS:q.add_argument('--'+n,type=Path,required=True)
     a=p.parse_args()
-    if a.action=='verify-sources':result={'verified_files':verify_sources(REPO)}
+    if a.action=='verify-sources':result={'verified_files':verify_sources(REPO),'stage_preflight':preflight_stage(REPO)}
     elif a.action=='build-rootfs':result=build_rootfs(a.output)
     elif a.action=='verify-rootfs':result=verify_rootfs(a.folder)
     else:result=build_pair(a)

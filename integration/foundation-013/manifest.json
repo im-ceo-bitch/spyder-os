@@ -82,8 +82,8 @@
       "path": "integration/foundation-013/release.py",
       "operation": "add",
       "before_sha256": null,
-      "after_sha256": "8ade1f3ead08e4bcdece458471622cb0a4866a3d0689ee6b39778313844cc68a",
-      "bytes": 7852
+      "after_sha256": "bf4efa435215d7732005201b7428920b54692f77d084f08bec55dfa1818f944b",
+      "bytes": 9270
     },
     {
       "path": "integration/foundation-013/spyder-foundation-arm64.yml",
@@ -96,10 +96,11 @@
       "path": "integration/foundation-013/tests/test_release.py",
       "operation": "add",
       "before_sha256": null,
-      "after_sha256": "fd8d1308e9b8326f957f555b5a13687ac8468941a58837347efc4d29c4c38b6b",
-      "bytes": 3143
+      "after_sha256": "8c9a07bcf102021c4adfc07fcd6fed0bad30f3e6e0237cd24fd9b8ce2a56529f",
+      "bytes": 4260
     }
   ],
   "hotfix_014": "Updated input hashes for Dockerfile hotfix; prior evidence remains historical",
-  "hotfix_015": "Source pins updated for QML hotfix; prior evidence historical"
+  "hotfix_015": "Source pins updated for QML hotfix; prior evidence historical",
+  "hotfix_016": "Complete cumulative restore; strict path-aware source verification and actual stage preflight; earlier reports historical."
 }
