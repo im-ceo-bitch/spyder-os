@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "target": "SM-G960F/starlte",
+  "source_memory_map_sha256": "0e68d168cc8c95a0b89cd73442f9b82572f6ff18a569f125ceeeb66aa7e7de12",
+  "stock_boot_header_hex": "414e44524f4944210870d8010080001067c30d0000000011000000000000f010000100100008000000c81b0063010014",
+  "candidate_boot_header_hex": "414e44524f494421e0c83b03008000101400000000000011000000000000f010000100100008000000a0040034010420",
+  "stock_header": {
+    "kernel_size": 30961672,
+    "kernel_addr": 268468224,
+    "ramdisk_size": 901991,
+    "ramdisk_addr": 285212672,
+    "second_size": 0,
+    "second_addr": 284164096,
+    "tags_addr": 268435712,
+    "page_size": 2048,
+    "dt_size": 1820672,
+    "os_field": 335544675
+  },
+  "candidate_header": {
+    "kernel_size": 54249696,
+    "kernel_addr": 268468224,
+    "ramdisk_size": 20,
+    "ramdisk_addr": 285212672,
+    "second_size": 0,
+    "second_addr": 284164096,
+    "tags_addr": 268435712,
+    "page_size": 2048,
+    "dt_size": 303104,
+    "os_field": 537133364
+  },
+  "header_addresses_and_page_match": true,
+  "rkp_before": {
+    "start": "0xaf800000",
+    "end_exclusive": "0xb1000000",
+    "size": 25165824
+  },
+  "rkp_observed_and_corrected": {
+    "start": "0xaf800000",
+    "end_exclusive": "0xb1800000",
+    "size": 33554432
+  },
+  "old_dtb_sha256": "4c48172f37c027ea4cd6c8c114d52fe9ec6e4e60074cc295b1500b1cf9abece1",
+  "review_dtb_sha256": "5ee417a581a553c5a6486165e26fd163631cd64ac2f7fd6785ed49f9e9b36f9b",
+  "only_rkp_reg_changed": true,
+  "memory_bank_note": "Live DT declares bank 0xe1900000..0x100000000; /proc/iomem lists System RAM only to 0xff800000 exclusive. Candidate already reserves final 8 MiB camera-firmware, so do not truncate the DT bank based on iomem alone.",
+  "open_gates": [
+    "actual S-Boot load/relocation source address",
+    "stock snapshot/pstore window not separately verified",
+    "stable battery (reported sag)",
+    "rebuild loader/container with revised DTB",
+    "physical boot and crash diagnostics"
+  ],
+  "flash_allowed": false
+}

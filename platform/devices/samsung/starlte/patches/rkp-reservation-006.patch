@@ -1,0 +1,11 @@
+--- a/starlte.dts
++++ b/starlte.dts
+@@ -137,7 +137,7 @@
+ 		};
+ 
+ 		rkp@af800000 {
+-			reg = <0x0 0xaf800000 0x1800000>;
++			reg = <0x0 0xaf800000 0x2000000>;
+ 			no-map;
+ 		};
+ 

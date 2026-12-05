@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "release": "spyder-platform-006",
+  "target_branch": "dev/platform",
+  "base_commit": "b6624cbae88cc4ea473567afa0026880ad585676",
+  "base_commit_scope": "historical only; current HEAD unknown",
+  "reviewed_repo_zip_sha256": "9883dff808a8eefcbf8104f4cd1147e954ed47eaae0a14747cd77767de521277",
+  "files": [
+    {
+      "path": "platform/devices/samsung/starlte/patches/rkp-reservation-006.patch",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "dbac0d652c151ada5d49a99b8cd115fdcc7148c9fe644266ac1d56ab3d55abb6",
+      "bytes": 178
+    },
+    {
+      "path": "platform/devices/samsung/starlte/review/boot-header-memory-006.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "8a26b5c20af2727d3d87e8fe50a2553b35a1811efc34f1f4a18d479bd1c0b61f",
+      "bytes": 2008
+    },
+    {
+      "path": "platform/devices/samsung/starlte/review/rkp-006.dtb.review-only",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "5ee417a581a553c5a6486165e26fd163631cd64ac2f7fd6785ed49f9e9b36f9b",
+      "bytes": 20983
+    },
+    {
+      "path": "platform/releases/006/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "98d82770a29a48ddd548fd5f34b4928246a8336bfc2479d14eba03163a7273e5",
+      "bytes": 502
+    }
+  ],
+  "deleted_files": [],
+  "dependencies": {
+    "BSP002_original_dtb_sha256": "4c48172f37c027ea4cd6c8c114d52fe9ec6e4e60074cc295b1500b1cf9abece1",
+    "hardware": "SM-G960F/starlte"
+  },
+  "tests": {
+    "header_address_fields_match": true,
+    "fdt_roundtrip_only_rkp_changed": true,
+    "dtb_size_unchanged": true,
+    "physical_boot": false,
+    "new_container_built": false
+  },
+  "flash_allowed": false
+}
