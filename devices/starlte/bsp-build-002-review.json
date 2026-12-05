@@ -1,0 +1,664 @@
+{
+  "schema": 1,
+  "target": "SM-G960F/starlte",
+  "kernel_commit": "8cd9520d35a6c38db6567e97dd93b1f11f185dc6",
+  "kernel_version": "7.1.0-spyder-bsp-review-g8cd9520d35a6+",
+  "review_profile": "bsp",
+  "files": {
+    "Image": {
+      "bytes": 54168064,
+      "sha256": "c8cf22ca88bae373ce2202919f65aae633863f5ba2f1bb95a3fe9781dc0a55d0"
+    },
+    "starlte.dtb": {
+      "bytes": 20983,
+      "sha256": "4c48172f37c027ea4cd6c8c114d52fe9ec6e4e60074cc295b1500b1cf9abece1"
+    },
+    "kernel.config": {
+      "bytes": 320340,
+      "sha256": "ffcd7c3995f018461301ccc924ae2ffbc07626e6af5b32f391de5bd8a3c13ccb"
+    },
+    "initramfs.cpio.gz": {
+      "bytes": 1666,
+      "sha256": "bb325f3a060abbe645bcfd93d1296739135b3d2125b79afc484d8b31b1c0c6c0"
+    },
+    "bsp-manifest.json": {
+      "bytes": 732,
+      "sha256": "f05e4f7db38c22ace00561303080f4a8eb69c4dd99792d7275e6ca0826471aa1"
+    }
+  },
+  "reviewed_config_verified": true,
+  "image_memory_bytes": 54984704,
+  "image_flags": 10,
+  "dt_model": [
+    "Samsung Galaxy S9 (SM-G960F)"
+  ],
+  "dt_compatible": [
+    "samsung,starlte",
+    "samsung,exynos9810"
+  ],
+  "dt_nodes": [
+    {
+      "path": "/",
+      "compatible": [
+        "samsung,starlte",
+        "samsung,exynos9810"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/cpus/cpu@0",
+      "compatible": [
+        "arm,cortex-a55"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/cpus/cpu@1",
+      "compatible": [
+        "arm,cortex-a55"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/cpus/cpu@2",
+      "compatible": [
+        "arm,cortex-a55"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/cpus/cpu@3",
+      "compatible": [
+        "arm,cortex-a55"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/cpus/cpu@100",
+      "compatible": [
+        "samsung,mongoose-m3"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/cpus/cpu@101",
+      "compatible": [
+        "samsung,mongoose-m3"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/cpus/cpu@102",
+      "compatible": [
+        "samsung,mongoose-m3"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/cpus/cpu@103",
+      "compatible": [
+        "samsung,mongoose-m3"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/osc-clock",
+      "compatible": [
+        "fixed-clock"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/pmu-a55",
+      "compatible": [
+        "arm,cortex-a55-pmu"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/pmu-mongoose-m3",
+      "compatible": [
+        "samsung,mongoose-pmu"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/psci",
+      "compatible": [
+        "arm,psci"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0",
+      "compatible": [
+        "simple-bus"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/chipid@10000000",
+      "compatible": [
+        "samsung,exynos9810-chipid",
+        "samsung,exynos850-chipid"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/interrupt-controller@10101000",
+      "compatible": [
+        "arm,gic-400"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@10430000",
+      "compatible": [
+        "samsung,exynos9810-pinctrl"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@10830000",
+      "compatible": [
+        "samsung,exynos9810-pinctrl"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@11050000",
+      "compatible": [
+        "samsung,exynos9810-pinctrl"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@11430000",
+      "compatible": [
+        "samsung,exynos9810-pinctrl"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@13880000",
+      "compatible": [
+        "samsung,exynos9810-pinctrl"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@13a80000",
+      "compatible": [
+        "samsung,exynos9810-pinctrl"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@14050000",
+      "compatible": [
+        "samsung,exynos9810-pinctrl"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@14050000/wakeup-interrupt-controller",
+      "compatible": [
+        "samsung,exynos9810-wakeup-eint",
+        "samsung,exynos850-wakeup-eint",
+        "samsung,exynos7-wakeup-eint"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/system-controller@14060000",
+      "compatible": [
+        "samsung,exynos9810-pmu",
+        "samsung,exynos7-pmu",
+        "syscon"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/system-controller@14060000/syscon-poweroff",
+      "compatible": [
+        "syscon-poweroff"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/system-controller@14060000/syscon-reboot",
+      "compatible": [
+        "syscon-reboot"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/system-controller@14060000/reboot-mode",
+      "compatible": [
+        "syscon-reboot-mode"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@14220000",
+      "compatible": [
+        "samsung,exynos9810-pinctrl"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@14220000/wakeup-interrupt-controller",
+      "compatible": [
+        "samsung,exynos9810-wakeup-eint",
+        "samsung,exynos850-wakeup-eint",
+        "samsung,exynos7-wakeup-eint"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pinctrl@17c60000",
+      "compatible": [
+        "samsung,exynos9810-pinctrl"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/watchdog@10060000",
+      "compatible": [
+        "samsung,exynos7-wdt"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/syscon@11010000",
+      "compatible": [
+        "samsung,exynos9810-fsys0-sysreg",
+        "syscon"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/phy@11100000",
+      "compatible": [
+        "samsung,exynos9810-usbdrd-phy"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/usb@10c00000",
+      "compatible": [
+        "snps,dwc3"
+      ],
+      "status": [
+        "okay"
+      ]
+    },
+    {
+      "path": "/soc@0/i2c@104b0000",
+      "compatible": [
+        "samsung,exynosautov9-hsi2c"
+      ],
+      "status": [
+        "okay"
+      ]
+    },
+    {
+      "path": "/soc@0/i2c@104b0000/touchscreen@48",
+      "compatible": [
+        "samsung,s6sy761"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/i2c@14360000",
+      "compatible": [
+        "samsung,exynosautov9-hsi2c"
+      ],
+      "status": [
+        "okay"
+      ]
+    },
+    {
+      "path": "/soc@0/i2c@14360000/pmic@66",
+      "compatible": [
+        "maxim,max77705"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/i2c@14360000/charger@69",
+      "compatible": [
+        "maxim,max77705-charger"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/i2c@14360000/fuel-gauge@36",
+      "compatible": [
+        "maxim,max77705-battery"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/i2c@14360000/muic@25",
+      "compatible": [
+        "samsung,s9p-max77705-muic"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/ufs@11120000",
+      "compatible": [
+        "samsung,exynos9810-ufs"
+      ],
+      "status": [
+        "okay"
+      ]
+    },
+    {
+      "path": "/soc@0/decon@16030000",
+      "compatible": [
+        "samsung,exynos9810-decon"
+      ],
+      "status": [
+        "okay"
+      ]
+    },
+    {
+      "path": "/soc@0/power-domain@14064040",
+      "compatible": [
+        "samsung,exynos9810-g3d-pd"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/gpu@17500000",
+      "compatible": [
+        "samsung,exynos9810-mali",
+        "arm,mali-bifrost"
+      ],
+      "status": [
+        "okay"
+      ]
+    },
+    {
+      "path": "/soc@0/gpu@17500000/opp-table",
+      "compatible": [
+        "operating-points-v2"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/syscon@11410000",
+      "compatible": [
+        "samsung,exynos9810-fsys1-sysreg",
+        "syscon"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/soc@0/pcie@116a0000",
+      "compatible": [
+        "samsung,exynos9810-pcie"
+      ],
+      "status": [
+        "disabled"
+      ]
+    },
+    {
+      "path": "/timer",
+      "compatible": [
+        "arm,armv8-timer"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/chosen/framebuffer@cc000000",
+      "compatible": [
+        "simple-framebuffer"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/gpio-keys",
+      "compatible": [
+        "gpio-keys"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/reserved-memory/linux,cma",
+      "compatible": [
+        "shared-dma-pool"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/reserved-memory/ramoops@fed10000",
+      "compatible": [
+        "ramoops"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/regulator-ufs-vcc",
+      "compatible": [
+        "regulator-fixed"
+      ],
+      "status": [
+        "okay"
+      ]
+    },
+    {
+      "path": "/clock-gates",
+      "compatible": [
+        "s9p,clock-gates"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/clock-hsi2c-stub",
+      "compatible": [
+        "fixed-clock"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/clock-wdt",
+      "compatible": [
+        "fixed-clock"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/clock-usb-ref",
+      "compatible": [
+        "fixed-clock"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/regulator-vbus-stub",
+      "compatible": [
+        "regulator-fixed"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/battery",
+      "compatible": [
+        "simple-battery"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/regulator-tsp-io",
+      "compatible": [
+        "regulator-fixed"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/regulator-tsp-avdd",
+      "compatible": [
+        "regulator-fixed"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/clock-ufs-hci",
+      "compatible": [
+        "fixed-clock"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/clock-ufs-unipro",
+      "compatible": [
+        "fixed-clock"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    },
+    {
+      "path": "/clock-g3d",
+      "compatible": [
+        "samsung,exynos9810-g3d-clock"
+      ],
+      "status": [
+        "okay (implicit)"
+      ]
+    }
+  ],
+  "embedded_initramfs": {
+    "offset": 38260940,
+    "uncompressed_bytes": 4608,
+    "sha256": "3bf5a02587d3828cbf21d812a6ba159ef64ef5d85fafff38646cc2122e190a3b",
+    "init_bytes": 3392,
+    "exact_match": true
+  },
+  "selected_config": {
+    "CONFIG_DRM_PANFROST": "y",
+    "CONFIG_SCSI_UFS_EXYNOS": "y",
+    "CONFIG_USB_DWC3_EXYNOS": "y",
+    "CONFIG_BRCMFMAC": "y",
+    "CONFIG_SUSPEND": "y",
+    "CONFIG_SERIAL_AMBA_PL011_CONSOLE": "y"
+  },
+  "flash_allowed": false,
+  "physical_boot_verified": false,
+  "virtual_boot_verified": false
+}

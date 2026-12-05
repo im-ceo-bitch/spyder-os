@@ -79,3 +79,7 @@ Selected licensed S9+ driver source is now vendored separately under `third_part
 ### BSP build 001 correction
 
 Fixed the probable TYPEC/RFKILL tristate dependency conflict exposed by the first hardware BSP CI run. The required built-in Kconfig gate remains strict and now prints requested/resolved values. Existing Starlte BSP workflow can be reused. Full kernel compilation still needs CI verification; no flashable image is produced.
+
+### BSP Build 002 review
+
+Hardware BSP compiled in CI; exact binary and embedded runtime verified offline. See `docs/BLOCK_01_BSP_002.md`, `devices/starlte/bsp-build-002-review.json`, and `devices/starlte/bsp-build-002-layout.json`. A proposed loader placement intersects an inherited reserved-memory range; hardware/flash gate remains closed. Optional no-rebuild generic VM check: `docs/ci/spyder-bsp-boot-check.yml`.

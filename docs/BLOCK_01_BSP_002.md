@@ -1,0 +1,9 @@
+# BSP Build 002 — verified offline, hardware gate OPEN
+
+CI run 47517189334, artifact 15932063930. Uploaded ZIP SHA256 matches the CI log (492fda0e405f4d478cfc25d9f7bac6c50b40d714ca3381334e1c77eeffe87819). Image, DTB, config, embedded initramfs independently checked using tools/review_kernel.py --profile bsp. Source commit 8cd9520d35a6c38db6567e97dd93b1f11f185dc6. No claim of physical functionality or safe flashability.
+
+The donor uniLoader starlte_defconfig proposes PAYLOAD_ENTRY=0x90000000. The ARM64 Image header advertises 54,984,704 bytes of memory footprint. The interval [0x90000000, 0x93470000) intersects candidate reserved-memory/sboot-logs [0x91202000, 0x9179c000). This is an unresolved static conflict, not proof of actual corruption; do not relocate or remove reservations automatically. Verify exact SM-G960F stock memory map, donor loader assumptions and bootloader layout first. Candidate DT memory was inherited from S9+ and adjusted, not measured. Also need actual partition capacities, battery replacement confirmation, bootloader eligibility and review of compatible recovery/boot reference. Wi-Fi remains disabled; no firmware blobs included.
+
+Next independent CI check: existing binary on generic QEMU virt using `docs/ci/spyder-bsp-boot-check.yml`; no rebuild, phone, external initrd or Samsung DTB. Local environment has no QEMU; result pending. This test does not validate hardware. No flashable image is produced.
+
+Minimal targeted evidence to collect on authorized Android, read-only: sysfs size of BOOT/RECOVERY/DTB/DTBO aliases (512-byte sectors), stock DT memory and reserved regions if readable. No root or bypass if unavailable. Do not share full boot command line or identifiers. Do not delete Android yet. The ztOS prebuilt and S9+ boot images are references, not approved binaries for Spyder.
