@@ -1,0 +1,24 @@
+test_conflict_no_write (test_overlay_002.Guard002.test_conflict_no_write) ... ok
+test_corrupt (test_overlay_002.Guard002.test_corrupt) ... ok
+test_cumulative_skip (test_overlay_002.Guard002.test_cumulative_skip) ... ok
+test_path_traversal (test_overlay_002.Guard002.test_path_traversal) ... ok
+test_preserve_foreign (test_overlay_002.Guard002.test_preserve_foreign) ... ok
+test_rollback (test_overlay_002.Guard002.test_rollback) ... ok
+test_symlink (test_overlay_002.Guard002.test_symlink) ... ok
+test_wrong_base (test_overlay_002.Guard002.test_wrong_base) ... ok
+test_wrong_branch (test_overlay_002.Guard002.test_wrong_branch) ... ok
+test_actual_profile_mapping (test_overlay_002.ReferenceProfile.test_actual_profile_mapping) ... ok
+test_preview_boundaries (test_overlay_002.ReferenceProfile.test_preview_boundaries) ... ok
+test_check_is_read_only_and_apply_preserves_other_file (test_update.GuardTests.test_check_is_read_only_and_apply_preserves_other_file) ... ok
+test_exclusive_write_rolls_back_on_collision (test_update.GuardTests.test_exclusive_write_rolls_back_on_collision) ... ok
+test_existing_target_stops (test_update.GuardTests.test_existing_target_stops) ... ok
+test_symlink_parent_stops (test_update.GuardTests.test_symlink_parent_stops) ... ok
+test_tampered_payload_stops (test_update.GuardTests.test_tampered_payload_stops) ... ok
+test_unknown_base_stops (test_update.GuardTests.test_unknown_base_stops) ... ok
+test_wrong_branch_stops (test_update.GuardTests.test_wrong_branch_stops) ... ok
+test_lock_surface_never_grants_access (test_update.SourceBoundaryTests.test_lock_surface_never_grants_access) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.260s
+
+OK

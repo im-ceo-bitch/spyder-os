@@ -1,0 +1,238 @@
+{
+  "schema_version": 2,
+  "update": "spyder-experience-003",
+  "block": "01 System Experience \u2014 shell candidate; integration and device acceptance pending",
+  "branch": "dev/experience",
+  "base_git_commit": "b5d04c91e20512e8da44c6292d7d996375937de2",
+  "base_provenance": "Supplied spyder-os-main 4.zip Git archive comment; live HEAD unverified",
+  "cumulative_policy": "All 002 payload paths exact; additive 003 paths only; no shared paths; identical existing paths skipped",
+  "files": [
+    {
+      "path": "experience/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "4a2f4eb0828209f67e091a5af159f081c7f839fa6b9661e7898103eac2832b93"
+    },
+    {
+      "path": "experience/SYSTEM_API_REQUEST.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "40b01653401d3afe912e694b8017391c21e3fffa89022ada4578c51c4e223a59"
+    },
+    {
+      "path": "experience/applications/AppUnavailable.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "b29661083042b5c79abacb3f484a1647cc2ffa1a62425820b14cbb740b85932e"
+    },
+    {
+      "path": "experience/applications/ApplicationLibrary.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "329d829639cdd3cbcd6ccc7345a9c6f838d751166dc54f0f86f034f3b317f677"
+    },
+    {
+      "path": "experience/components/ActionPill.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "b00a22ff3b76c9b5b7515f7fcc5d1d459e80e45be22cf7656f1f51bde868076e"
+    },
+    {
+      "path": "experience/components/AppTile.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "e269e9f7da9afdc64d0e755ba631ba357508a380229c783ded61395017d0e8f7"
+    },
+    {
+      "path": "experience/components/GlassOverlay.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "83c2c82178a8a000051391e63dc0ef34a6944dadcb99f027813e70ffb9df68e0"
+    },
+    {
+      "path": "experience/components/OverlayRow.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "bc22c471a5ccaba827558a430bda712bdb9183457fbd7bf498ac64f2ee0de09c"
+    },
+    {
+      "path": "experience/control-center/ControlPanel.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "7ee876ba73e3960f6e093fd058672448040b4d805fc7c364f028315de735c4a3"
+    },
+    {
+      "path": "experience/design-system/AppCatalog.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "f6a2a6ef96eeb350b29c6cc12a9749e99c1814bc3f95cb45c4dc2207967b5f5e"
+    },
+    {
+      "path": "experience/design-system/OverlayProfile.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "1e66e98c57c475ee840fdb83aeadf8e68775a1663adaa33dea6ae80604f9dbad"
+    },
+    {
+      "path": "experience/design-system/Tokens.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "b727f5cdd6820ecc178f779b90536c4bb91606e00d2ba7cdfbe192bb871b0400"
+    },
+    {
+      "path": "experience/shell/ActivityPanel.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "d2b1e332aa2ad48dc6c7d34c07b1141a0a57a8e34cd2596a2ecae234bb7af31b"
+    },
+    {
+      "path": "experience/shell/ExperiencePreview.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "634621911ad7338c6776e794f3871a664f147008714bb9af3e474d36d1c76d39"
+    },
+    {
+      "path": "experience/shell/HomeSurface.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "dda9495fdc9788a46ba50a58ad4d84e4960d13899d40df93598aac3f9c0c533d"
+    },
+    {
+      "path": "experience/shell/LockSurface.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "b9b3337218ce2592bce3b890a434c16ea40cd2fe5aff32dc5fe303f006f97e18"
+    },
+    {
+      "path": "experience/shell/NavigationHistory.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "a4db4434368a94075690ec4bb7bd48bab05eb92239a32afb2cd31cc7c48fd4e0"
+    },
+    {
+      "path": "experience/shell/RecentPanel.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "63be9d82e0d98e08a5627e174a22bdef64bd9babd5939315ea6b3a97869ea253"
+    },
+    {
+      "path": "experience/shell/SidePanel.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "76c74ef3c242021719fd3929de44ed130377470b89d2dc3ae11c9622ce21bf6f"
+    },
+    {
+      "path": "experience/shell/SystemExperience003.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "82b0a7eac4cbdeb0b104382e9484b092ac0c1f0eb2a6279f1a8a76388a5c435c"
+    },
+    {
+      "path": "experience/shell/SystemExperiencePreview.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "57bb82bbc021b2a0ebc3b8c94f8e34083572d873a313ee88c51d1c579210b6f8"
+    },
+    {
+      "path": "experience/tests/test_overlay_002.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "32768599265f8ca347042d88016bfdf62613ae450b6cd5ea7a05be8a73527835"
+    },
+    {
+      "path": "experience/tests/test_system_003.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "2a8209d4afc2acbea0ca7649648e5c988964450e51570b07a5d1ff0d38f1591e"
+    },
+    {
+      "path": "experience/tests/test_update.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "ba4e4aad5f4280297ba21dedbe81fab96d9e181d1166a2044b73d086b0c88ae9"
+    },
+    {
+      "path": "experience/tools/apply_experience_002.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "ead6155367c5e975adb63aac84aa08f05fd9eca350989362b717d94c99fc8d39"
+    },
+    {
+      "path": "experience/tools/apply_experience_003.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "6d522a44625e8909345dadaeaf40388cdd4a6c48a93d9f32058bb24f9deeedae"
+    },
+    {
+      "path": "experience/tools/apply_update.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "e35cddab90e0a080162846f40f219980d79d637978c7952f8f9045c2328ef3a8"
+    },
+    {
+      "path": "experience/update-manifest.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "4c325c73f3a3ab3cb68a5301d950af7a4cc4b15fb0ace3874625d95bdba20bb0"
+    },
+    {
+      "path": "experience/updates/002-CORE-CONTRACT.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "f4c425b933424853fd5b752026f1e571c4fec2054f6bbe52afa4ab4645049d09"
+    },
+    {
+      "path": "experience/updates/002-README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "8238cb628104b3dbe7c248dfb644a857ea2fd6703ad275aa1f91942d8ac44a6b"
+    },
+    {
+      "path": "experience/updates/002-checks.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "7c35d447fb3f351de89ff8d14246181b2a51e4a8b62bc9e02ab818ba2409afae"
+    },
+    {
+      "path": "experience/updates/002.json",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "750df4e86388c3cedf8b279f6f6a9edb13346fde08360b0850de9f8db08e248b"
+    },
+    {
+      "path": "experience/updates/003-README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "3a2c2ab4138a55126a9540b42734b909d8b46f351a701dff6f8c4d8bfdf7b9a2"
+    },
+    {
+      "path": "experience/updates/003-checks.log",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "2e902985594fa27b58abb92d33950f53fcf0c23a85f61a09728b1ee7d264a5c9"
+    },
+    {
+      "path": "experience/widgets/WidgetPanel.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "33053d8d1a0a24b1f42d5abd0c7ae9f4fa1b040bab04cc7f0e26f540289b3f94"
+    }
+  ],
+  "deleted_files": [],
+  "api_requirements": {
+    "preview": "Qt >=6.5 Quick Controls Layouts Effects; no system APIs",
+    "production": "Proposed Shell/Launch/Task/Notification/Session/Power/Isolation/Motion/Backdrop v1; not yet approved or integrated"
+  },
+  "checks": {
+    "host_tests": {
+      "passed": 27,
+      "failed": 0,
+      "scope": "Python guard fixtures, extracted actual QML JS functions executed in Node, static source checks"
+    },
+    "previous_payload": "all prior paths byte-identical",
+    "native_qt_build": "not run; Qt6 SDK and runner absent",
+    "s9_device": "not run",
+    "live_git_branch": "not verified"
+  },
+  "manifest_integrity": "self excluded from record hashes; external archive digest"
+}

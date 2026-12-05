@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "update": "spyder-experience-001",
+  "branch": "dev/experience",
+  "base_git_commit": "b5d04c91e20512e8da44c6292d7d996375937de2",
+  "base_provenance": "Git archive ZIP comment from supplied spyder-os-main 4.zip; current remote HEAD not verified",
+  "previous_delivery": "Native Experience 02B, separate patch; merge status unknown; untouched",
+  "cumulative_policy": "Additive atop existing source; preserves previous updates without repackaging them. Migration pending cross-team approval.",
+  "files": [
+    {
+      "path": "experience/README.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "4a2f4eb0828209f67e091a5af159f081c7f839fa6b9661e7898103eac2832b93"
+    },
+    {
+      "path": "experience/SYSTEM_API_REQUEST.md",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "40b01653401d3afe912e694b8017391c21e3fffa89022ada4578c51c4e223a59"
+    },
+    {
+      "path": "experience/components/ActionPill.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "b00a22ff3b76c9b5b7515f7fcc5d1d459e80e45be22cf7656f1f51bde868076e"
+    },
+    {
+      "path": "experience/design-system/Tokens.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "b727f5cdd6820ecc178f779b90536c4bb91606e00d2ba7cdfbe192bb871b0400"
+    },
+    {
+      "path": "experience/shell/ExperiencePreview.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "634621911ad7338c6776e794f3871a664f147008714bb9af3e474d36d1c76d39"
+    },
+    {
+      "path": "experience/shell/LockSurface.qml",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "b9b3337218ce2592bce3b890a434c16ea40cd2fe5aff32dc5fe303f006f97e18"
+    },
+    {
+      "path": "experience/tests/test_update.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "ba4e4aad5f4280297ba21dedbe81fab96d9e181d1166a2044b73d086b0c88ae9"
+    },
+    {
+      "path": "experience/tools/apply_update.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "e35cddab90e0a080162846f40f219980d79d637978c7952f8f9045c2328ef3a8"
+    }
+  ],
+  "deleted_files": [],
+  "manifest_integrity": "Manifest cannot contain its own hash; all payload files SHA-256 verified. Manifest itself must be absent before application. External archive SHA-256 available separately.",
+  "api_requirements": {
+    "standalone_preview": "Qt >= 6.5, QtQuick, QtQuick.Controls, QtQuick.Layouts; no system service required",
+    "production_integration": "Session v1, Power v1, Isolation v1, Motion v1 proposed only; approval and implementation required; no active integration in this update"
+  },
+  "checks": {
+    "host_unit_tests": {
+      "passed": 8,
+      "failed": 0,
+      "scope": "7 guarded installer checks and 1 source-boundary check"
+    },
+    "archive_paths": "experience/ only; additions only; no existing base paths",
+    "native_qt_build": "not run; Qt SDK/runner absent",
+    "actual_git_checkout": "not run; live branch and commit ancestry not available",
+    "s9_device": "not run; no 60 FPS or real lock claim"
+  }
+}
