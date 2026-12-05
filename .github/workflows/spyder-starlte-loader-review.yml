@@ -1,0 +1,57 @@
+name: Spyder OS - Starlte Loader Review
+"on":
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: starlte-bsp-review-only
+          run-id: '47517189334'
+          github-token: ${{ github.token }}
+          path: dist/bsp-002
+      - name: Install ARM64 loader build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu make flex bison bc gzip python3
+      - name: Fetch exact reviewed source commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          fetch() {
+            local path="$1" url="$2" commit="$3"
+            git init "$path"
+            git -C "$path" remote add origin "$url"
+            git -C "$path" fetch --depth=1 origin "$commit"
+            git -C "$path" checkout --detach FETCH_HEAD
+            test "$(git -C "$path" rev-parse HEAD)" = "$commit"
+          }
+          fetch "$RUNNER_TEMP/s9-port" https://github.com/SheroAbi/galaxy-s9plus-mainline-linux.git bcee6014fc2e44a4c4f1c34bca0a880d4b543ec3
+          fetch "$RUNNER_TEMP/ztos-starlte" https://github.com/Zerone-Laboratories/ztos-device-samsung-starlte.git c5387d109996d2a3c246cb2ffbddae02165f672f
+      - name: Compile and review loader (no device access)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tools -p 'test_*.py'
+          bash boot/starlte/build-loader-review.sh "$RUNNER_TEMP/s9-port" "$PWD/dist/bsp-002/starlte-bsp/candidate" "$RUNNER_TEMP/ztos-starlte/prebuilts/boot/ztos-starlte-boot.img" "$PWD/dist/loader-review" 2>&1 | tee dist/loader-review.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spyder-starlte-loader-review-only
+          path: |
+            dist/loader-review.log
+            dist/loader-review/preflight/
+            dist/loader-review/loader-build.log
+            dist/loader-review/loader/loader.config
+            dist/loader-review/loader/loader-elf.txt
+            dist/loader-review/loader/spyder_starlte_review_defconfig
+            dist/loader-review/review/boot-container-review.json
+          if-no-files-found: warn
