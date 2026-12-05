@@ -20,12 +20,12 @@
     "sha256": "a861c4df3f19ebddf4f8077f4504cc145bb8201a17996a37495f6b18b5826d6d"
   },
   "core/graphics-009/manifest.json": {
-    "bytes": 8913,
-    "sha256": "e388bf25a0e6566ab4d6f44b8382f953a09bd9e2e91f168054143c0aecb42f03"
+    "bytes": 9024,
+    "sha256": "8b6e380df95a94dbc1ed6ae454d95eb2586fd669e0946a0618812309b289b14f"
   },
   "core/graphics-009/motion/MotionDriver.qml": {
-    "bytes": 1504,
-    "sha256": "f7e7bce76e6c3579c0775502ec1ce13d075203db1ebea49638af2023cd225f82"
+    "bytes": 1515,
+    "sha256": "8c4cfeed216db374919ecbdce451ac90d5e391fc996d77947b283943b1e86fae"
   },
   "core/graphics-009/motion/physics.js": {
     "bytes": 2373,
@@ -148,12 +148,12 @@
     "sha256": "ed71c983596b34085b94c966eb930f675bcf9c5aa7254dd61bf2f92057e4ffb8"
   },
   "experience/foundation-010/manifest.json": {
-    "bytes": 4789,
-    "sha256": "9c485b83f5c1b48ebccd1e5b753e69821c6de4a63fd0af4e35b5fe0a2d6de0af"
+    "bytes": 4900,
+    "sha256": "057745ae57f3f18fcbe77d2063b28b86f1d56a2fa68512b9e0dfeb339ac2c9fb"
   },
   "experience/foundation-010/qml/FoundationMain.qml": {
-    "bytes": 10972,
-    "sha256": "e2d90e67f2196df620ab620818f066807bf1d4c4931cc74337465243a3ad738d"
+    "bytes": 10994,
+    "sha256": "2bc55c51fc1c4353b348f19387280483c399718e059522bcfe76db7e4a8e6d97"
   },
   "experience/foundation-010/qml/FoundationPanel.qml": {
     "bytes": 2958,
@@ -168,8 +168,8 @@
     "sha256": "4bc3cb76d09b44c6cecb81afb3a72b52ace2db69f8fee883349deae04ae481cf"
   },
   "experience/foundation-010/qml/HomeScreen.qml": {
-    "bytes": 2446,
-    "sha256": "6d8f5723fedb3bd8c29f40df10dccdba297245bc99985f1dc1ec9d4fc0d8930e"
+    "bytes": 2444,
+    "sha256": "d96d6427e0c3e50a69e0b1694e2c9d8ba7458e9d107e927b4de8473cbc4a4a41"
   },
   "experience/foundation-010/qml/Navigation.js": {
     "bytes": 809,
@@ -220,8 +220,8 @@
     "sha256": "4efb21e230d4e08331febd7f94a52668c80b7e1810ef5145af13d8c18ac1bd7e"
   },
   "experience/foundation-011/manifest.json": {
-    "bytes": 5502,
-    "sha256": "8ba11fdd4ef59f0275e5e2c6a3d74667055328f097b8ada17ea4831b7b637094"
+    "bytes": 5613,
+    "sha256": "d4c53c4af91ef128b1abc9f8d0d993e121e59e3b50e069f6bd01bcab9e691bcb"
   },
   "experience/foundation-011/qml/FoundationSettings.qml": {
     "bytes": 5327,
@@ -272,8 +272,8 @@
     "sha256": "33e3e361f22cedbf78a4dd8129540f5d03d97b8d1178b173b63b6b133b319b8a"
   },
   "experience/foundation-011/tools/stage_apps.py": {
-    "bytes": 4811,
-    "sha256": "8235be2338fbccfcfb1b9bc85b1efa2e608c7fe7850bc2b7d64a957995ae003f"
+    "bytes": 4822,
+    "sha256": "0f5932695859b1a60bfe4be46542b4754a8c8eafcf74ef86584a1383469d4d8a"
   },
   "platform/boot/native-008/build_candidate.py": {
     "bytes": 10735,
