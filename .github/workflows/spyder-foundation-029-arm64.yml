@@ -12,10 +12,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install ext4 validators
-        run: sudo apt-get update && sudo apt-get install -y e2fsprogs
+      - name: Install build validation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y e2fsprogs python3-pil
+          if ! command -v node >/dev/null 2>&1; then
+            sudo apt-get install -y nodejs
+          fi
+          /usr/bin/python3 -c 'from PIL import Image; print("Pillow import OK")'
+          node --version
+          docker buildx version
       - name: Verify source, compile Rust and Qt, smoke both apps, verify ext4
-        run: python3 integration/foundation-029/release.py build-rootfs --output "$RUNNER_TEMP/spyder-rootfs-029"
+        run: /usr/bin/python3 integration/foundation-029/release.py build-rootfs --output "$RUNNER_TEMP/spyder-rootfs-029"
       - name: Upload verified review candidate
         uses: actions/upload-artifact@v4
         with:
