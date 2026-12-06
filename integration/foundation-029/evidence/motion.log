@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: drag tracks finger and clamps; invalid values safe
+ok 1 - drag tracks finger and clamps; invalid values safe
+  ---
+  duration_ms: 0.766275
+  type: 'test'
+  ...
+# Subtest: hysteresis and fling
+ok 2 - hysteresis and fling
+  ---
+  duration_ms: 0.179276
+  type: 'test'
+  ...
+# Subtest: monotonic bounded critically damped curves and exact endpoint
+ok 3 - monotonic bounded critically damped curves and exact endpoint
+  ---
+  duration_ms: 42.226083
+  type: 'test'
+  ...
+# Subtest: interruption uses current position and reduced motion settles faster
+ok 4 - interruption uses current position and reduced motion settles faster
+  ---
+  duration_ms: 0.28393
+  type: 'test'
+  ...
+# Subtest: nonfinite inputs remain bounded
+ok 5 - nonfinite inputs remain bounded
+  ---
+  duration_ms: 0.130583
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52.224878

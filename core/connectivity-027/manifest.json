@@ -1,0 +1,33 @@
+{
+  "block": "04",
+  "build": "027",
+  "status": "source_staged_not_hardware_validated",
+  "dependencies": [
+    "core/graphics-026"
+  ],
+  "tests": {
+    "connectivity": 19,
+    "graphics_regression": 14,
+    "systemd_verify": true
+  },
+  "boot_modified": false,
+  "arm64_build": false,
+  "device_test": false,
+  "files_sha256": {
+    "Dockerfile": "6bd4a4a54a57e3585e5c3731ed29fd6f789f11aedefd96ba232e5a959fe16c82",
+    "README.md": "d73c58b74eb71785d48bcff58b0997d2af7ea7fdddc58a93417ecf6cfc06533d",
+    "graphics-regression.txt": "361dcd0532bd4c8b74407a452466a23e60d01598edb30958c59d57a3e381afe5",
+    "hardware-evidence.json": "3d7f6626a83629701e0bf2a270a2d815fe243d0b64af5067446492a474915d3b",
+    "runtime/broker.py": "7fc7350111a2ad996de1786e49e4c8962b65cd881e01f93af3aeef9f854cc68f",
+    "runtime/client.py": "6fecc913fd7263a3f32f6fce6c9b5dab204bedaae796713bf1a103aae7195305",
+    "runtime/connectivity.py": "3ea38be78d946e7499bb1f6eb74d57be0c801e0c9d676c699aaf4973d4a57ac2",
+    "stage_connectivity.py": "6bf75edf4dd117053a40363f18fe75fb83f691f985588b711e71e52b7ad083ef",
+    "system/90-spyder-connectivity.conf": "9c8372cdf4b9fe095a4895877f743b0a2538684ae31beb54f93d46ddb6a9ac1f",
+    "system/spyder-connectivity.socket": "c91c93699249894193d7e999da2e4222cd6b6e41150a79dd3f969da8ad79abba",
+    "systemd-verify.txt": "d0d96b44e0e403564f9ed628d1915ac132cba9deefa96ba865042daea63cd7c4",
+    "test-results.txt": "18f662655283fde9b11765b02ad22ce891b8cdf1a6825d924b9c79b8bf27fe44",
+    "tests/test_connectivity.py": "e37b38cd41f51b2c8043ac344e67ca4f34a37c19bfe044e9372d2d1da803c137",
+    "system/spyder-connectivity-template.service": "3d1ffab8346db6ead340e543352fbacab12d77f4714db1730e28b17e7da82e7c"
+  },
+  "source_template_note": "Renamed source template for ZIP Installer path allowlist; Docker installs canonical @.service unchanged."
+}

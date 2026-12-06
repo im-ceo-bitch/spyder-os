@@ -1,0 +1,6 @@
+{
+  "boot_sha256": "6c2784e06266a91c90e9d0d6e8f1fc2072d15bc0ec7a138e9ef56b716e97a731",
+  "root_device": "/dev/sda18",
+  "boot_unchanged": true,
+  "physical_verified": false
+}

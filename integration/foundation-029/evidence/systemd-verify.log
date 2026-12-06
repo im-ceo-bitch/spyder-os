@@ -1,0 +1,1 @@
+systemd-analyze verify (socket and canonical @.service, host unit syntax): exit 0; no runtime test

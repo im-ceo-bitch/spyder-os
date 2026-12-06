@@ -1,0 +1,52 @@
+name: Spyder OS - Minimal Kernel 020
+"on":
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      JOBS: '4'
+      KERNEL_COMMIT: '8cd9520d35a6c38db6567e97dd93b1f11f185dc6'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install kernel and loader tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu clang lld llvm device-tree-compiler flex bison bc libssl-dev libelf-dev dwarves zstd cpio rsync python3
+      - name: Fetch pinned kernel
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/spyder-linux"
+          git -C "$RUNNER_TEMP/spyder-linux" remote add origin https://github.com/torvalds/linux.git
+          git -C "$RUNNER_TEMP/spyder-linux" fetch --depth=1 origin "$KERNEL_COMMIT"
+          git -C "$RUNNER_TEMP/spyder-linux" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/spyder-linux" rev-parse HEAD)" = "$KERNEL_COMMIT"
+      - name: Rebuild and validate minimal kernel
+        run: |
+          bash platform/boot/native-020/build-kernel.sh "$RUNNER_TEMP/spyder-linux" "$RUNNER_TEMP/spyder-bsp-020"
+      - name: Compile validated boot container
+        run: |
+          python3 platform/boot/native-020/pack.py --candidate "$RUNNER_TEMP/spyder-bsp-020/candidate" --output "$RUNNER_TEMP/spyder-boot-020"
+          cd "$RUNNER_TEMP/spyder-boot-020/review"
+          sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: spyder-boot-020-minimal-REVIEW-ONLY
+          path: ${{ runner.temp }}/spyder-boot-020/review/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spyder-020-build-logs
+          path: |
+            ${{ runner.temp }}/spyder-bsp-020/build.log
+            ${{ runner.temp }}/spyder-bsp-020/reviewed.config
+            ${{ runner.temp }}/spyder-bsp-020/kernel-tracked-changes.patch
+            ${{ runner.temp }}/spyder-boot-020/build.log
+          if-no-files-found: warn

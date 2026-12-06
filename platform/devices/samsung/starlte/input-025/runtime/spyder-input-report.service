@@ -1,0 +1,14 @@
+[Unit]
+Description=Spyder bounded hardware input report
+After=systemd-journald.service spyder-shell.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/spyder/input-025/report.py
+StateDirectory=spyder-input-025
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+TimeoutStartSec=20

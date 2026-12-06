@@ -1,0 +1,147 @@
+--- a/arch/aarch64/linker.lds.S
++++ b/arch/aarch64/linker.lds.S
+@@ -33,11 +33,13 @@
+ 		*(.text.*)
+ 	}
+ 
+-	.kernel ALIGN(4096) : {
++	.kernel ALIGN(0x200000) : {
+ 		kernel = .;
+ 		KERNEL_PATH
+ 	}
+ 
++	ASSERT(SIZEOF(.kernel) <= SPYDER_KERNEL_FOOTPRINT, "kernel footprint exceeds contract")
++	. = kernel + SPYDER_KERNEL_FOOTPRINT;
+ 	.dtb ALIGN(4096) : {
+ 		dtb = .;
+ 		DTB_PATH
+--- a/configs/spyder_starlte_008_defconfig
++++ b/configs/spyder_starlte_008_defconfig
+@@ -2,7 +2,7 @@
+ CONFIG_EXYNOS_9810=y
+ CONFIG_SAMSUNG_STARLTE=y
+ CONFIG_TEXT_BASE=0x85000000
+-CONFIG_PAYLOAD_ENTRY=0x92000000
++CONFIG_PAYLOAD_ENTRY=0x85200000
+ CONFIG_RAMDISK_ENTRY=0x84000000
+ CONFIG_FRAMEBUFFER_BASE=0xcc000000
+ CONFIG_FRAMEBUFFER_WIDTH=1440
+--- a/arch/aarch64/load-kernel.c
++++ b/arch/aarch64/load-kernel.c
+@@ -25,11 +25,34 @@
+ #ifdef CONFIG_EXYNOS_9810
+ #include <main/main.h>
+ #include <stdint.h>
+-extern char _reloc_start, _reloc_end;
++extern char _reloc_start, _reloc_end, spyder_vectors;
++void spyder_exception(void) __attribute__((noreturn));
++void spyder_exception(void)
++{
++    unsigned long el, esr, far, pc;
++    __asm__ volatile("mrs %0, CurrentEL" : "=r"(el));
++    if (el == 4) {
++        __asm__ volatile("mrs %0, esr_el1; mrs %1, far_el1; mrs %2, elr_el1" : "=r"(esr), "=r"(far), "=r"(pc));
++    } else {
++        __asm__ volatile("mrs %0, esr_el2; mrs %1, far_el2; mrs %2, elr_el2" : "=r"(esr), "=r"(far), "=r"(pc));
++    }
++    printk(KERN_EMERG, "SPYDER019:TRAP EL%lu ESR=%lx\n", el >> 2, esr);
++    printk(KERN_EMERG, "FAR=%lx PC=%lx\n", far, pc);
++    HANG();
++    __builtin_unreachable();
++}
++static void install_vectors(void)
++{
++    unsigned long el, addr = (unsigned long)&spyder_vectors;
++    __asm__ volatile("mrs %0, CurrentEL" : "=r"(el));
++    if (el == 4) __asm__ volatile("msr vbar_el1, %0; isb" :: "r"(addr) : "memory");
++    else if (el == 8) __asm__ volatile("msr vbar_el2, %0; isb" :: "r"(addr) : "memory");
++}
++
+ 
+ static __attribute__((noreturn)) void refuse(const char *reason)
+ {
+-	printk(KERN_EMERG, "SPYDER008:REFUSED %s\n", reason);
++	printk(KERN_EMERG, "SPYDER019:REFUSED %s\n", reason);
+ 	HANG();
+ 	__builtin_unreachable();
+ }
+@@ -87,7 +110,8 @@
+ 	if (dn < 40 || dn > 0x200000 || !in_ram((unsigned long)dt, dn))
+ 		refuse("FDT_SIZE");
+ 	if (!in_ram(dest, size) || !in_ram(rd, rn) || !in_ram(lo, ln) ||
+-	    overlap(dest, size, lo, ln) || overlap(rd, rn, lo, ln) ||
++	    dest != (unsigned long)kernel || size != SPYDER_KERNEL_FOOTPRINTUL ||
++	    dest < lo || dest + size > lo + ln || overlap(rd, rn, lo, ln) ||
+ 	    overlap(dest, size, rd, rn) || overlap(dest, size, (unsigned long)dt, dn) ||
+ 	    overlap(rd, rn, (unsigned long)dt, dn) ||
+ 	    overlap(lo, ln, 0x89000000UL, 0x100000UL) ||
+@@ -96,33 +120,38 @@
+ 		refuse("MEMORY_OVERLAP");
+ 	if (!in_ram((unsigned long)kernel, kn) || !in_ram((unsigned long)ramdisk, rn))
+ 		refuse("SOURCE_RANGE");
+-	printk(KERN_INFO, "SPYDER008:GUARD_OK EL%lu SCTLR=%lx\n", el >> 2, sctlr);
++	printk(KERN_INFO, "SPYDER019:GUARD_OK EL%lu SCTLR=%lx\n", el >> 2, sctlr);
+ }
+ #endif
+ 
+ void arch_load_kernel(void* kernel, void* dt, void* ramdisk)
+ {
+ #ifdef CONFIG_EXYNOS_9810
++	install_vectors();
+ 	guard_payload(kernel, dt, ramdisk);
++	printk(KERN_INFO, "SPYDER019:KERNEL_IN_PLACE %lx\n", (unsigned long)kernel);
+ #endif
++#ifndef CONFIG_EXYNOS_9810
+ 	memcpy((void*)CONFIG_PAYLOAD_ENTRY, kernel, (unsigned long)&kernel_size);
++#endif
+ #ifndef CONFIG_RAMDISK_NO_COPY
+ 	__optimized_memcpy((void*)CONFIG_RAMDISK_ENTRY, ramdisk, (unsigned long)&ramdisk_size);
+ #endif
+ #ifdef CONFIG_EXYNOS_9810
+-	if (memcmp((void*)CONFIG_PAYLOAD_ENTRY, kernel, (unsigned long)&kernel_size))
+-		refuse("KERNEL_COPY");
++	printk(KERN_INFO, "SPYDER019:RAMDISK_COPIED\n");
+ #ifndef CONFIG_RAMDISK_NO_COPY
+ 	if (memcmp((void*)CONFIG_RAMDISK_ENTRY, ramdisk, (unsigned long)&ramdisk_size))
+ 		refuse("RAMDISK_COPY");
+ #endif
+-	printk(KERN_INFO, "SPYDER008:COPY_OK K=%lx FDT=%lx\n",
++	printk(KERN_INFO, "SPYDER019:PAYLOAD_OK K=%lx FDT=%lx\n",
+ 	       (unsigned long)CONFIG_PAYLOAD_ENTRY, (unsigned long)dt);
+ 	clean_range((void *)CONFIG_PAYLOAD_ENTRY, (unsigned long)&kernel_size);
++	printk(KERN_INFO, "SPYDER019:KERNEL_CLEAN\n");
+ 	clean_range(dt, fdt_totalsize(dt));
+ #ifndef CONFIG_RAMDISK_NO_COPY
+ 	clean_range((void *)CONFIG_RAMDISK_ENTRY, (unsigned long)&ramdisk_size);
+ #endif
++	printk(KERN_INFO, "SPYDER019:JUMP\n");
+ #endif
+ 	load_kernel_and_jump(dt, 0, 0, 0, (void*)CONFIG_PAYLOAD_ENTRY);
+ }
+--- a/arch/aarch64/start.S
++++ b/arch/aarch64/start.S
+@@ -72,3 +72,13 @@
+ #endif
+ 	br	x4
+ END(load_kernel_and_jump)
++
++#ifdef CONFIG_EXYNOS_9810
++.p2align 11
++.global spyder_vectors
++spyder_vectors:
++.rept 16
++    b spyder_exception
++    .space 124
++.endr
++#endif
+--- a/main/main.c
++++ b/main/main.c
+@@ -38,7 +38,7 @@
+ 
+ 	print_splash();
+ #if defined(__aarch64__) && defined(CONFIG_EXYNOS_9810)
+-	printk(KERN_INFO, "SPYDER008:SOURCE=%lx LINK=%lx\n", source, (unsigned long)CONFIG_TEXT_BASE);
++	printk(KERN_INFO, "SPYDER019:SOURCE=%lx LINK=%lx\n", source, (unsigned long)CONFIG_TEXT_BASE);
+ #endif
+ 
+ 	INITCALL(board_ops.ops.late_init);

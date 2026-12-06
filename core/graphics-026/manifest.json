@@ -1,0 +1,31 @@
+{
+  "block": "03",
+  "build": "026",
+  "status": "source_staged_not_hardware_validated",
+  "dependencies": [
+    "experience/design-024",
+    "platform/devices/samsung/starlte/input-025",
+    "core/performance-012"
+  ],
+  "tests": {
+    "new_python": 14,
+    "design_python": 7,
+    "input_python": 18,
+    "motion_node": 5
+  },
+  "qt6_build": false,
+  "device_test": false,
+  "boot_modified": false,
+  "files_sha256": {
+    "Dockerfile": "b7c630c61c1c7a6b6e7f3de72b91358ab9e0ef7505845610c187e3ffeeca8f6a",
+    "README.md": "e61f3a65e0b3337340d78918a49445fc8bfb0c3dbc1493fffe7a926ae578087b",
+    "design-regression.txt": "55f6f79f55f72f2484834d33bcafaa617625752682a27114e3eac40b2942e96b",
+    "input-regression.txt": "24e7e09a31c254369f03459a234dfb6200a8c009dab0877f7c9275b1bb6ef69b",
+    "motion-regression.txt": "ac0fa5368e6c5e4b407ddf252559c8390b4244bf0b6169b6859de76eabbfc6f9",
+    "runtime/profile.py": "10b30451796d21193c77350c00945307abdf115d31f117a9608e1cde2ca075cd",
+    "runtime/report.py": "0127262c34d8ab3102ace19849d1a02f5e17d607fd07696d0efee15ffc3749a9",
+    "stage_graphics.py": "7afa8d444f67b77e507ce27ba27f63611128df614ded05985d2ddc0c911e56ff",
+    "test-results.txt": "3da81484844bdc813b54b724fd66f7b0ec56a25a3e0df8824db08ce4ad7bd226",
+    "tests/test_graphics.py": "3a9b075d94ddbaac3c99fb3b8807f705c2f18e12a6f386055c038135ee447ff8"
+  }
+}

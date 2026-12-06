@@ -1,0 +1,1166 @@
+{
+  ".dockerignore": {
+    "bytes": 55,
+    "sha256": "fe02c1c281d943efe8d3f18a56fa6e1465e5bd44f1fa4de08397fb36a18a0b0e"
+  },
+  "Cargo.lock": {
+    "bytes": 161,
+    "sha256": "8a35f8f682e1de6674fafc4f1ac8dde739e4f9f9cce53da9d9dab2bfc38fcb27"
+  },
+  "Cargo.toml": {
+    "bytes": 278,
+    "sha256": "8940d69032a7073b76d87a7a3624fe5a098e0724473417120c4f503f8103ec3b"
+  },
+  "core/connectivity-027/Dockerfile": {
+    "bytes": 6443,
+    "sha256": "6bd4a4a54a57e3585e5c3731ed29fd6f789f11aedefd96ba232e5a959fe16c82"
+  },
+  "core/connectivity-027/README.md": {
+    "bytes": 2410,
+    "sha256": "d73c58b74eb71785d48bcff58b0997d2af7ea7fdddc58a93417ecf6cfc06533d"
+  },
+  "core/connectivity-027/graphics-regression.txt": {
+    "bytes": 1079,
+    "sha256": "361dcd0532bd4c8b74407a452466a23e60d01598edb30958c59d57a3e381afe5"
+  },
+  "core/connectivity-027/hardware-evidence.json": {
+    "bytes": 822,
+    "sha256": "3d7f6626a83629701e0bf2a270a2d815fe243d0b64af5067446492a474915d3b"
+  },
+  "core/connectivity-027/manifest.json": {
+    "bytes": 1847,
+    "sha256": "1746d011df8d211d8413efaed6367f4e1821b8841e9cb04faab545532480950d"
+  },
+  "core/connectivity-027/runtime/broker.py": {
+    "bytes": 1085,
+    "sha256": "7fc7350111a2ad996de1786e49e4c8962b65cd881e01f93af3aeef9f854cc68f"
+  },
+  "core/connectivity-027/runtime/client.py": {
+    "bytes": 715,
+    "sha256": "6fecc913fd7263a3f32f6fce6c9b5dab204bedaae796713bf1a103aae7195305"
+  },
+  "core/connectivity-027/runtime/connectivity.py": {
+    "bytes": 8630,
+    "sha256": "3ea38be78d946e7499bb1f6eb74d57be0c801e0c9d676c699aaf4973d4a57ac2"
+  },
+  "core/connectivity-027/stage_connectivity.py": {
+    "bytes": 904,
+    "sha256": "6bf75edf4dd117053a40363f18fe75fb83f691f985588b711e71e52b7ad083ef"
+  },
+  "core/connectivity-027/system/90-spyder-connectivity.conf": {
+    "bytes": 81,
+    "sha256": "9c8372cdf4b9fe095a4895877f743b0a2538684ae31beb54f93d46ddb6a9ac1f"
+  },
+  "core/connectivity-027/system/spyder-connectivity-template.service": {
+    "bytes": 480,
+    "sha256": "3d1ffab8346db6ead340e543352fbacab12d77f4714db1730e28b17e7da82e7c"
+  },
+  "core/connectivity-027/system/spyder-connectivity.socket": {
+    "bytes": 224,
+    "sha256": "c91c93699249894193d7e999da2e4222cd6b6e41150a79dd3f969da8ad79abba"
+  },
+  "core/connectivity-027/systemd-verify.txt": {
+    "bytes": 31,
+    "sha256": "d0d96b44e0e403564f9ed628d1915ac132cba9deefa96ba865042daea63cd7c4"
+  },
+  "core/connectivity-027/test-results.txt": {
+    "bytes": 1338,
+    "sha256": "18f662655283fde9b11765b02ad22ce891b8cdf1a6825d924b9c79b8bf27fe44"
+  },
+  "core/connectivity-027/tests/test_connectivity.py": {
+    "bytes": 5416,
+    "sha256": "e37b38cd41f51b2c8043ac344e67ca4f34a37c19bfe044e9372d2d1da803c137"
+  },
+  "core/graphics-009/README.md": {
+    "bytes": 4673,
+    "sha256": "ce6694234fb9bf1c96ff293945bef15e270228da818bea022abc53dfb2ffa5d1"
+  },
+  "core/graphics-009/evidence/checks.json": {
+    "bytes": 411,
+    "sha256": "a5679aff6a837dfcc86896515c17114c8e6ca7a7768a3e27d7101de0a8e2c6e3"
+  },
+  "core/graphics-009/evidence/node.log": {
+    "bytes": 933,
+    "sha256": "14c3bc8dbe7809de6b7a6ce78d48c950c672542f2204e667b77020b2eb7c085d"
+  },
+  "core/graphics-009/evidence/python.log": {
+    "bytes": 1034,
+    "sha256": "910aebf193df4d1cedbd5c6a79f217533653f7c39d413b6e2efd6135bae13656"
+  },
+  "core/graphics-009/evidence/qt-configure.log": {
+    "bytes": 913,
+    "sha256": "a861c4df3f19ebddf4f8077f4504cc145bb8201a17996a37495f6b18b5826d6d"
+  },
+  "core/graphics-009/manifest.json": {
+    "bytes": 9024,
+    "sha256": "8b6e380df95a94dbc1ed6ae454d95eb2586fd669e0946a0618812309b289b14f"
+  },
+  "core/graphics-009/motion/MotionDriver.qml": {
+    "bytes": 1515,
+    "sha256": "8c4cfeed216db374919ecbdce451ac90d5e391fc996d77947b283943b1e86fae"
+  },
+  "core/graphics-009/motion/physics.js": {
+    "bytes": 2373,
+    "sha256": "69723a69d94aabe77465b280967a1c6d54cf263f4d59f758d9c0893606da416f"
+  },
+  "core/graphics-009/motion/qmldir": {
+    "bytes": 34,
+    "sha256": "d71ab8b528e8f53acd60f84e61104805b09b582ea6e3cbba0baa9f90196fc54d"
+  },
+  "core/graphics-009/tests/motion.test.js": {
+    "bytes": 1726,
+    "sha256": "942ec3f76f483563d85f951c988cfcb44248e8314fb6ce3e5e817d01982275c1"
+  },
+  "core/graphics-009/tests/test_core.py": {
+    "bytes": 5148,
+    "sha256": "c989fd3c0785177c53d790a27ec8eeea690e04c017ed8b477be6cff9d9d84059"
+  },
+  "core/graphics-009/tests/tst_motion.qml": {
+    "bytes": 1052,
+    "sha256": "679e1e9326eaa1b60843e2c4861ec515e8578f94972a9ea81cf25d5d398c8727"
+  },
+  "core/graphics-009/tools/frame_metrics.py": {
+    "bytes": 2238,
+    "sha256": "30f8cbead0589cdc8edae3375a48e332869500e7d274e40b6093b6be4519114a"
+  },
+  "core/graphics-009/tools/graphics_profile.py": {
+    "bytes": 3633,
+    "sha256": "e23260ce51b27fa9923957cd105a981a8e663e640aef46644a4cc5fbbe6351c7"
+  },
+  "core/graphics-009/tools/stage_experience.py": {
+    "bytes": 3769,
+    "sha256": "ce77c8d97fc81454b0423088c05f71deb58eb424e9b9300c819a0316632e02a2"
+  },
+  "core/graphics-026/Dockerfile": {
+    "bytes": 5794,
+    "sha256": "b7c630c61c1c7a6b6e7f3de72b91358ab9e0ef7505845610c187e3ffeeca8f6a"
+  },
+  "core/graphics-026/README.md": {
+    "bytes": 1833,
+    "sha256": "e61f3a65e0b3337340d78918a49445fc8bfb0c3dbc1493fffe7a926ae578087b"
+  },
+  "core/graphics-026/design-regression.txt": {
+    "bytes": 530,
+    "sha256": "55f6f79f55f72f2484834d33bcafaa617625752682a27114e3eac40b2942e96b"
+  },
+  "core/graphics-026/input-regression.txt": {
+    "bytes": 1157,
+    "sha256": "24e7e09a31c254369f03459a234dfb6200a8c009dab0877f7c9275b1bb6ef69b"
+  },
+  "core/graphics-026/manifest.json": {
+    "bytes": 1357,
+    "sha256": "301651fb54fe45356c50bd4bf3ecd65bdd1f96f5ef0b295d2ce4d2174fe559ca"
+  },
+  "core/graphics-026/motion-regression.txt": {
+    "bytes": 934,
+    "sha256": "ac0fa5368e6c5e4b407ddf252559c8390b4244bf0b6169b6859de76eabbfc6f9"
+  },
+  "core/graphics-026/runtime/profile.py": {
+    "bytes": 2240,
+    "sha256": "10b30451796d21193c77350c00945307abdf115d31f117a9608e1cde2ca075cd"
+  },
+  "core/graphics-026/runtime/report.py": {
+    "bytes": 1607,
+    "sha256": "0127262c34d8ab3102ace19849d1a02f5e17d607fd07696d0efee15ffc3749a9"
+  },
+  "core/graphics-026/stage_graphics.py": {
+    "bytes": 5909,
+    "sha256": "7afa8d444f67b77e507ce27ba27f63611128df614ded05985d2ddc0c911e56ff"
+  },
+  "core/graphics-026/test-results.txt": {
+    "bytes": 1079,
+    "sha256": "3da81484844bdc813b54b724fd66f7b0ec56a25a3e0df8824db08ce4ad7bd226"
+  },
+  "core/graphics-026/tests/test_graphics.py": {
+    "bytes": 4467,
+    "sha256": "3a9b075d94ddbaac3c99fb3b8807f705c2f18e12a6f386055c038135ee447ff8"
+  },
+  "core/hardware-028/Dockerfile": {
+    "bytes": 7210,
+    "sha256": "fe95be0810cbc95b9b82dc6f23f16e5f4f0ce8be11de09383b3dfb6072b6196c"
+  },
+  "core/hardware-028/README.md": {
+    "bytes": 818,
+    "sha256": "7ba061da039110c00bdec3503d96cff92b8abd79e40fbe160dfada716a0f384c"
+  },
+  "core/hardware-028/runtime/LocalServices.h": {
+    "bytes": 2271,
+    "sha256": "34af7a28074f5f4fc4106039db36fad0ab5cafe3c531a60321f78908518b778c"
+  },
+  "core/hardware-028/runtime/hardware.py": {
+    "bytes": 4781,
+    "sha256": "c22ea0ada5955b762745ef3f3248a71b7e385d654b8192316bb28e740fc2a8fc"
+  },
+  "core/hardware-028/runtime/hardware_broker.py": {
+    "bytes": 990,
+    "sha256": "54319d8aee7d25ea7041b2e653f85738ecef2182631b90a901bbd999d0e37d69"
+  },
+  "core/hardware-028/runtime/service_client.py": {
+    "bytes": 1069,
+    "sha256": "1dfe4c1d3f176719c56cd3b31fdb95d735164d8d6547c0520669c8d8438d44bc"
+  },
+  "core/hardware-028/stage_hardware.py": {
+    "bytes": 2888,
+    "sha256": "07c56bcf00114a0fb45673f142f540bedca1c615d66b35783f0b0d6b40d9f4f0"
+  },
+  "core/hardware-028/system/spyder-hardware-028-template.service": {
+    "bytes": 539,
+    "sha256": "159e017ed5f890edc190c65fa838187214b7c6b3079e3a09863cdd2c86d73e8e"
+  },
+  "core/hardware-028/system/spyder-hardware-028.socket": {
+    "bytes": 219,
+    "sha256": "2e5d714bae63ee4b21a91b7c49e10008f7483ddb02198dfb375009715f1be729"
+  },
+  "core/hardware-028/tests/test_hardware.py": {
+    "bytes": 4401,
+    "sha256": "e95859c7353a0b7560704ad0a05400bf5ed248dceafbb30b6590aa5f3e469f6e"
+  },
+  "core/performance-012/Dockerfile": {
+    "bytes": 5026,
+    "sha256": "ebbbdcf0bf2901c022828b4ca3d225385ca1a4791cc685f7cc04b516bf9d90b5"
+  },
+  "core/performance-012/README.md": {
+    "bytes": 4464,
+    "sha256": "b7d5b3d79100a921934285e6987071023e1371e1f4eb63176d89abe07abfc9e2"
+  },
+  "core/performance-012/evidence/checks.json": {
+    "bytes": 391,
+    "sha256": "5c8515b07262d46943f9b8756f75ef7d088ac1963e0f14af88cfc616250b69d8"
+  },
+  "core/performance-012/evidence/motion.log": {
+    "bytes": 1872,
+    "sha256": "facc291d62657b9f0afc9497f139118bdb6ed582755030cdb0ce9d833d5ad5de"
+  },
+  "core/performance-012/evidence/qt-configure.log": {
+    "bytes": 913,
+    "sha256": "a861c4df3f19ebddf4f8077f4504cc145bb8201a17996a37495f6b18b5826d6d"
+  },
+  "core/performance-012/evidence/regression.log": {
+    "bytes": 1127,
+    "sha256": "bd07c12479ce0e980010ac8d0eb350addaecbc3600fce24264e563c87666993d"
+  },
+  "core/performance-012/evidence/tests.log": {
+    "bytes": 1327,
+    "sha256": "d2e4be8a5ffcc4a03cc5013d88b0107237445b97c6b38adeb6cca6a18a7c03b4"
+  },
+  "core/performance-012/manifest.json": {
+    "bytes": 4091,
+    "sha256": "68060729657d3f4c3752d504d439c0e103f6eafc03f310876aeebac51e4cc451"
+  },
+  "core/performance-012/runtime/collect_report.py": {
+    "bytes": 2542,
+    "sha256": "c9b20c08b2ce23d91a8579904dfb6e6b12cbac81b3274f8d3a112af2e10011db"
+  },
+  "core/performance-012/runtime/health.h": {
+    "bytes": 1517,
+    "sha256": "d37c2984589ade1dafe88f4c1340593a3a1aef06dc385a1cb17809527de8aba0"
+  },
+  "core/performance-012/runtime/metrics.py": {
+    "bytes": 1065,
+    "sha256": "6a13ba3893ff60668b52fc1d2dfcc0fc5ba3f35445c4f7b496dc708e8f0c28d5"
+  },
+  "core/performance-012/runtime/spyder-shell-performance.conf": {
+    "bytes": 406,
+    "sha256": "bf9cb0bea2303a27d6aaae03f4665d82b3624d8a859bb42a07070b24499ef0fb"
+  },
+  "core/performance-012/tests/health_test.cpp": {
+    "bytes": 973,
+    "sha256": "017ef5ef7014a64907c59acce7e18389e64774902f432a5ae508c464b12ceea4"
+  },
+  "core/performance-012/tests/test_performance.py": {
+    "bytes": 6167,
+    "sha256": "fbe75cbbd2838d92e44643da3ec3b6bf8d06062fa394f9bab63149ff04b8204b"
+  },
+  "core/performance-012/tools/stage_performance.py": {
+    "bytes": 7068,
+    "sha256": "7edde1efced3b63248e52b41eefadaaca4b1dad1ecdb6d137a5c4f84101c1f01"
+  },
+  "experience/README.md": {
+    "bytes": 4656,
+    "sha256": "4a2f4eb0828209f67e091a5af159f081c7f839fa6b9661e7898103eac2832b93"
+  },
+  "experience/SYSTEM_API_REQUEST.md": {
+    "bytes": 1774,
+    "sha256": "40b01653401d3afe912e694b8017391c21e3fffa89022ada4578c51c4e223a59"
+  },
+  "experience/applications/AppUnavailable.qml": {
+    "bytes": 1065,
+    "sha256": "b29661083042b5c79abacb3f484a1647cc2ffa1a62425820b14cbb740b85932e"
+  },
+  "experience/applications/ApplicationLibrary.qml": {
+    "bytes": 1687,
+    "sha256": "329d829639cdd3cbcd6ccc7345a9c6f838d751166dc54f0f86f034f3b317f677"
+  },
+  "experience/components/ActionPill.qml": {
+    "bytes": 907,
+    "sha256": "b00a22ff3b76c9b5b7515f7fcc5d1d459e80e45be22cf7656f1f51bde868076e"
+  },
+  "experience/components/AppTile.qml": {
+    "bytes": 1069,
+    "sha256": "e269e9f7da9afdc64d0e755ba631ba357508a380229c783ded61395017d0e8f7"
+  },
+  "experience/components/GlassOverlay.qml": {
+    "bytes": 7335,
+    "sha256": "83c2c82178a8a000051391e63dc0ef34a6944dadcb99f027813e70ffb9df68e0"
+  },
+  "experience/components/OverlayRow.qml": {
+    "bytes": 1137,
+    "sha256": "bc22c471a5ccaba827558a430bda712bdb9183457fbd7bf498ac64f2ee0de09c"
+  },
+  "experience/control-center/ControlPanel.qml": {
+    "bytes": 5281,
+    "sha256": "7ee876ba73e3960f6e093fd058672448040b4d805fc7c364f028315de735c4a3"
+  },
+  "experience/design-024/README.ru.md": {
+    "bytes": 2838,
+    "sha256": "0494f715fc3a11585403488f9c8cfa3736a3750e9942715da2343ca22878357c"
+  },
+  "experience/design-024/icons/about-glyph-dark.png": {
+    "bytes": 3032,
+    "sha256": "3cca1c0a0e642da92046c5a3937689efcec6b26bf602212c9872114e5979f0fd"
+  },
+  "experience/design-024/icons/about-glyph-dark.svg": {
+    "bytes": 251,
+    "sha256": "21af67ff7d0969a575037bf7de4b722056669df95463d35fb054774eba552e21"
+  },
+  "experience/design-024/icons/about-glyph-light.png": {
+    "bytes": 3088,
+    "sha256": "7c92653660beca32cd2a097c4f5e873ff31ce7069393cef0b2adf0d7fa7633ba"
+  },
+  "experience/design-024/icons/about-glyph-light.svg": {
+    "bytes": 251,
+    "sha256": "190816bbf3e3be3591e86a168f5d31e0f6fc08efcb998260c76da2a903219025"
+  },
+  "experience/design-024/icons/accessibility-glyph-dark.png": {
+    "bytes": 1907,
+    "sha256": "5ddfffa2c3ab33bbf0b093ff3dba445d3dae36b0b98ea62f2db64238c30cb327"
+  },
+  "experience/design-024/icons/accessibility-glyph-dark.svg": {
+    "bytes": 268,
+    "sha256": "c30f5055f6890cd0753aca19b83e6a1f4776b75c137afa0bf4e36c0583b0a3b2"
+  },
+  "experience/design-024/icons/accessibility-glyph-light.png": {
+    "bytes": 2043,
+    "sha256": "dbcddc3def2c973ca2cfc6a89d9942731249b4cc40eeb91e5a1bd8ac06307c94"
+  },
+  "experience/design-024/icons/accessibility-glyph-light.svg": {
+    "bytes": 268,
+    "sha256": "79b0cb005d94dd0453e56fc19d50b819c7edf3f24982d12beecb8192fa58df10"
+  },
+  "experience/design-024/icons/battery-glyph-dark.png": {
+    "bytes": 1489,
+    "sha256": "3b0b9c9f4682cb194f287b532f720335907874624a7e185b25013c1812e4182b"
+  },
+  "experience/design-024/icons/battery-glyph-dark.svg": {
+    "bytes": 277,
+    "sha256": "e087551612521b3d38ce399eeba618d6858989178ab30fce88937393feea795a"
+  },
+  "experience/design-024/icons/battery-glyph-light.png": {
+    "bytes": 1513,
+    "sha256": "e499e53c1abbac167a6edd43b5b55006254f0476fca5cbff3d324841625aceeb"
+  },
+  "experience/design-024/icons/battery-glyph-light.svg": {
+    "bytes": 277,
+    "sha256": "39772deb0af42cc5ecdb2352d0d7373a9e0eb0352f8bf39a45a2623df2714656"
+  },
+  "experience/design-024/icons/connections-glyph-dark.png": {
+    "bytes": 2343,
+    "sha256": "3689275323a05bba255cb1c3f4f72e76824d49c9209215dd5f70c552d3424878"
+  },
+  "experience/design-024/icons/connections-glyph-dark.svg": {
+    "bytes": 295,
+    "sha256": "fe3df56053ddd8214f8f1c1f687ae9d4c208cc84fcf9707c08a899f52235e8f2"
+  },
+  "experience/design-024/icons/connections-glyph-light.png": {
+    "bytes": 2438,
+    "sha256": "aa25bab54413d7bbc98fc7797a9e60188f21e9e7964c82ca539cb31bf05c0b3d"
+  },
+  "experience/design-024/icons/connections-glyph-light.svg": {
+    "bytes": 295,
+    "sha256": "29abb321da646da5c92024587169b7d3b5e3f4566c13aae2aaa29eaafb01ade3"
+  },
+  "experience/design-024/icons/display-glyph-dark.png": {
+    "bytes": 2150,
+    "sha256": "abe7a2eaef30176803ba711b770a99cf7cbfa3daaa5899ceba829221ac26952d"
+  },
+  "experience/design-024/icons/display-glyph-dark.svg": {
+    "bytes": 310,
+    "sha256": "519f530e45599d9eb2115dbd2dddb8522cfc1e064d1d54c7d27ed496dc62cdf7"
+  },
+  "experience/design-024/icons/display-glyph-light.png": {
+    "bytes": 2303,
+    "sha256": "9dd69ec764ed1f83bb152d589711b6af38275ef06f76adbb9f52f3b547ee543c"
+  },
+  "experience/design-024/icons/display-glyph-light.svg": {
+    "bytes": 310,
+    "sha256": "e9d821938fd629a5f7a7411467e03dce7dca8b445f0a71619850e71d4f328bb4"
+  },
+  "experience/design-024/icons/general-glyph-dark.png": {
+    "bytes": 1263,
+    "sha256": "0cafa22b55bc41593c6b55d14d063203a8579089bc31c59085b4b555fe0e8b1f"
+  },
+  "experience/design-024/icons/general-glyph-dark.svg": {
+    "bytes": 362,
+    "sha256": "59b6b0fa313af443d516db6997cb7d4d6c5b1461e4a7935a95ce57b7d54efaa5"
+  },
+  "experience/design-024/icons/general-glyph-light.png": {
+    "bytes": 1359,
+    "sha256": "62a13759623c82ac3066d669b9a15a46187d5b1eff264b8e2b802ae169c92cd3"
+  },
+  "experience/design-024/icons/general-glyph-light.svg": {
+    "bytes": 362,
+    "sha256": "67134d8a925fd3048194c786904485b4643925580ec4cc60a2fa2c9d666ed7ed"
+  },
+  "experience/design-024/icons/gestures-glyph-dark.png": {
+    "bytes": 797,
+    "sha256": "70b6e31034e0bfd6ad59f171af8473b0f3827663b870544d45f2fffc5bb6a8ec"
+  },
+  "experience/design-024/icons/gestures-glyph-dark.svg": {
+    "bytes": 237,
+    "sha256": "9a80c0ea51ac024feb2166c77eab3221b8c3f044514cb6acce0150cf3bc0b03b"
+  },
+  "experience/design-024/icons/gestures-glyph-light.png": {
+    "bytes": 884,
+    "sha256": "74d622df8542618acf0cd17f57514171f4099ed1f8aefc86fb1e159c84306bc2"
+  },
+  "experience/design-024/icons/gestures-glyph-light.svg": {
+    "bytes": 237,
+    "sha256": "c1bbe12d01312687f889327c9ac671ac39cb5146d49c42358d8f4a5579f4c2db"
+  },
+  "experience/design-024/icons/lock-glyph-dark.png": {
+    "bytes": 2061,
+    "sha256": "0ad8d24840be8c2dac3784993cb6534710088cd7a37958891a6a2364813973d5"
+  },
+  "experience/design-024/icons/lock-glyph-dark.svg": {
+    "bytes": 283,
+    "sha256": "774950216e0560aa7ea5662b235bdf7a067fb1f2b6ebe5900c352e9fed07ff75"
+  },
+  "experience/design-024/icons/lock-glyph-light.png": {
+    "bytes": 2092,
+    "sha256": "472bce2042f2b268d8bc6c17718d52d302b68382ff3842b4b556e8602b2966f9"
+  },
+  "experience/design-024/icons/lock-glyph-light.svg": {
+    "bytes": 283,
+    "sha256": "b42eca2a07e8495d59496a5e6fde603872d5c1ead6739d23425cc37b4e1c307d"
+  },
+  "experience/design-024/icons/security-glyph-dark.png": {
+    "bytes": 2721,
+    "sha256": "af0d0ecbf22c4d71d8bcabe8b89e9d98524da9ca0547cb64268bb6f0a086283b"
+  },
+  "experience/design-024/icons/security-glyph-dark.svg": {
+    "bytes": 254,
+    "sha256": "4b042a69cecb8630d01088844cf72adb484ad4370f2176a9089c070e29e3f895"
+  },
+  "experience/design-024/icons/security-glyph-light.png": {
+    "bytes": 2765,
+    "sha256": "c0f4aa8de52b1d15f11b8e64b55f3c2022e83c9fe61a2dc3cd8ffee407f464c2"
+  },
+  "experience/design-024/icons/security-glyph-light.svg": {
+    "bytes": 254,
+    "sha256": "c33c24aa7b5faf34b585a2d3918c488057cca5fd0fb17b4daf4be87fb8cf208b"
+  },
+  "experience/design-024/icons/settings-dark.png": {
+    "bytes": 11702,
+    "sha256": "177c6796af1d8eb3f2847616e6ffa24111b66fc486e18ed19ecd89af688261f4"
+  },
+  "experience/design-024/icons/settings-dark.svg": {
+    "bytes": 455,
+    "sha256": "120427bdd6eec90ae8a264f9c9b8c531754df3d7b56a6461898f7ed2ecef56ad"
+  },
+  "experience/design-024/icons/settings-light.png": {
+    "bytes": 11741,
+    "sha256": "362f6752371c168ea6dfef801e5f76bad1a43e530bbc7d87391e2a9df7e2c304"
+  },
+  "experience/design-024/icons/settings-light.svg": {
+    "bytes": 455,
+    "sha256": "8f6a5788568cde132d3885bebd1c3d170fe4ce33cece6fa3d9602920c43b794f"
+  },
+  "experience/design-024/icons/sound-glyph-dark.png": {
+    "bytes": 2144,
+    "sha256": "b3b0611f8fbd867675bac599359470b2ab3695066afb2052cf07dbdbd8737102"
+  },
+  "experience/design-024/icons/sound-glyph-dark.svg": {
+    "bytes": 262,
+    "sha256": "e78e5895a75f94efcca1660d7ac657c1adef38265d70ea2c609f3d0e3f6453da"
+  },
+  "experience/design-024/icons/sound-glyph-light.png": {
+    "bytes": 2178,
+    "sha256": "dd2239289b352a0c28deaa2be9903210f4658ff6b4e6f7e6c0a3282b0bd60314"
+  },
+  "experience/design-024/icons/sound-glyph-light.svg": {
+    "bytes": 262,
+    "sha256": "c12a83aafdafc0cf9533dd0a3e8126b4e0553e66d35fef0a3527fc7dc453b912"
+  },
+  "experience/design-024/icons/storage-glyph-dark.png": {
+    "bytes": 1542,
+    "sha256": "bfe8147ca77029b589e81bf5f682b717de0e7518e072050bd646093c0b370398"
+  },
+  "experience/design-024/icons/storage-glyph-dark.svg": {
+    "bytes": 274,
+    "sha256": "1b5c97d32b8129b0c37807fa6a135f14ab0939a07269153ea727ffcbd69ee4cc"
+  },
+  "experience/design-024/icons/storage-glyph-light.png": {
+    "bytes": 1572,
+    "sha256": "17394502d3adbd0ddabcae58afb6514717ecee8230082d0092e1b584ade9cb57"
+  },
+  "experience/design-024/icons/storage-glyph-light.svg": {
+    "bytes": 274,
+    "sha256": "fde4182780b29c1016560263be1ba6e6b9eb3f096f135a6f656c805e4bb1716e"
+  },
+  "experience/design-024/icons/system-dark.png": {
+    "bytes": 5926,
+    "sha256": "08dff4f598108a59ca9060a30b3060f0c393136c393326f5a61fc9b7facfc698"
+  },
+  "experience/design-024/icons/system-dark.svg": {
+    "bytes": 348,
+    "sha256": "7bb93391f4664b03875441d202ecf0f93e6c3db862ec927a3e43720761c2cb7f"
+  },
+  "experience/design-024/icons/system-light.png": {
+    "bytes": 5879,
+    "sha256": "4a2541fb1432220a38d98aea2c5cc978f665a469da525aaeafa5e6f339e66475"
+  },
+  "experience/design-024/icons/system-light.svg": {
+    "bytes": 348,
+    "sha256": "562240dcda8a4b6ba3738bf070a5bdf16101f6270af6638e7685d5741007db9e"
+  },
+  "experience/design-024/icons/update-glyph-dark.png": {
+    "bytes": 2491,
+    "sha256": "d61738f79894ff9879e9f3b5eba9aed53b7d94d3e33aa30b803854220ec04b2c"
+  },
+  "experience/design-024/icons/update-glyph-dark.svg": {
+    "bytes": 233,
+    "sha256": "1a0ba38d71ae85d8fef9f9f50ff177c4411fa99028a32cf0b2df2493d81074e2"
+  },
+  "experience/design-024/icons/update-glyph-light.png": {
+    "bytes": 2597,
+    "sha256": "644e68ad6cca1851c04248ab4456b7b698cdf10db659bc4592f69b116808c776"
+  },
+  "experience/design-024/icons/update-glyph-light.svg": {
+    "bytes": 233,
+    "sha256": "3faf4292dabbcda43541959f6be18d313a8e4656f746e2450f6ee41789d002a0"
+  },
+  "experience/design-024/manifest.json": {
+    "bytes": 10320,
+    "sha256": "547e04cd2c291a1f2346d469d7eb22dc48eaf30cf92e1b139aa9ab754a258c72"
+  },
+  "experience/design-024/qml/AppTile.qml": {
+    "bytes": 1173,
+    "sha256": "dad5dba49f3fd921a03dd28ebef9563d5ba3c05f6c6272e50bf9214875fd2374"
+  },
+  "experience/design-024/qml/FoundationPanel.qml": {
+    "bytes": 3198,
+    "sha256": "426c420037c66d578765778e1f64aaece951975c4f2a1771f63289a7a3e25143"
+  },
+  "experience/design-024/qml/FoundationSettings.qml": {
+    "bytes": 5476,
+    "sha256": "f39d7230480ded81d9e842bb5a3e3db9ebd540d2eaf7c91071dd4f900eaca0d9"
+  },
+  "experience/design-024/qml/FoundationSystem.qml": {
+    "bytes": 8047,
+    "sha256": "634079f848927671ba932abb17e844b06b62b71216c49d5fad7edba4bf78f930"
+  },
+  "experience/design-024/qml/HomeScreen.qml": {
+    "bytes": 3486,
+    "sha256": "2b2a08f524fb0cfc65603f2d579915766b10161b32e88fc971e5a950d13a5a09"
+  },
+  "experience/design-024/qml/OverlayRow.qml": {
+    "bytes": 1976,
+    "sha256": "68f44bdb2d42de6123dbe7a17259b1a29858a0b7910ffd31465b8ecebc8530e1"
+  },
+  "experience/design-024/qml/SettingsModel.js": {
+    "bytes": 3621,
+    "sha256": "953d2d90901b52189fd1f1f27c14b9173d59d48fc8ffce68b72c8a94422246bf"
+  },
+  "experience/design-024/qml/Tokens.qml": {
+    "bytes": 767,
+    "sha256": "509381aee121867407e883727bb419de96fdc93d336f306ae32d3d0d771007bb"
+  },
+  "experience/design-024/stage_design.py": {
+    "bytes": 2984,
+    "sha256": "94132de0cca1783a47cbe059ec1a2f29b7f7ace00ce5ea34534823457627184f"
+  },
+  "experience/design-024/test-results.txt": {
+    "bytes": 530,
+    "sha256": "348daff2b22d3a97a07eb8973870a4eda324b25679e369e2900208b8145a43d4"
+  },
+  "experience/design-024/test_design.py": {
+    "bytes": 3772,
+    "sha256": "a58ecc21c1ee857d5b0f9924c18effbaa541fcdb31f4bc53ec78d7d91cbfa0d7"
+  },
+  "experience/design-024/tokens.json": {
+    "bytes": 704,
+    "sha256": "49b2b62a99573b3e5da8fa41a0866b14027d5443b177f116c3003776930c5436"
+  },
+  "experience/design-system/AppCatalog.qml": {
+    "bytes": 1120,
+    "sha256": "f6a2a6ef96eeb350b29c6cc12a9749e99c1814bc3f95cb45c4dc2207967b5f5e"
+  },
+  "experience/design-system/OverlayProfile.qml": {
+    "bytes": 1752,
+    "sha256": "1e66e98c57c475ee840fdb83aeadf8e68775a1663adaa33dea6ae80604f9dbad"
+  },
+  "experience/design-system/Tokens.qml": {
+    "bytes": 669,
+    "sha256": "b727f5cdd6820ecc178f779b90536c4bb91606e00d2ba7cdfbe192bb871b0400"
+  },
+  "experience/foundation-010/Dockerfile": {
+    "bytes": 4049,
+    "sha256": "f20fabe616c5b1fcb6c104da269d1575ea98ba671a692fb3047380ad7966c3bb"
+  },
+  "experience/foundation-010/README.md": {
+    "bytes": 4035,
+    "sha256": "6bf8073cdce050e00444aa10c85ecf1913b64712105a8026d89e3366d33cf5d9"
+  },
+  "experience/foundation-010/evidence/checks.json": {
+    "bytes": 357,
+    "sha256": "6a76688b0374fdbd7880688c89f166c9d5ba09908ca81e76f5f3cc9d750e6518"
+  },
+  "experience/foundation-010/evidence/node.log": {
+    "bytes": 822,
+    "sha256": "26c6b244c495e1d399cf72f8ead3ad5ab71c4e484f11244d73227195f945061c"
+  },
+  "experience/foundation-010/evidence/qt-configure.log": {
+    "bytes": 654,
+    "sha256": "719cb83f252483b93a403429bf94cf637d61363cba2579a53bb975b60634b3f1"
+  },
+  "experience/foundation-010/evidence/shell.log": {
+    "bytes": 48,
+    "sha256": "d3df8423e4636430d130802087d65f68c9d2cfe09e3c818e17fcc469ed837b0e"
+  },
+  "experience/foundation-010/evidence/stage.log": {
+    "bytes": 107,
+    "sha256": "ed71c983596b34085b94c966eb930f675bcf9c5aa7254dd61bf2f92057e4ffb8"
+  },
+  "experience/foundation-010/manifest.json": {
+    "bytes": 4900,
+    "sha256": "057745ae57f3f18fcbe77d2063b28b86f1d56a2fa68512b9e0dfeb339ac2c9fb"
+  },
+  "experience/foundation-010/qml/FoundationMain.qml": {
+    "bytes": 10994,
+    "sha256": "2bc55c51fc1c4353b348f19387280483c399718e059522bcfe76db7e4a8e6d97"
+  },
+  "experience/foundation-010/qml/FoundationPanel.qml": {
+    "bytes": 2958,
+    "sha256": "8c7d227b1544f7d5d8d62ddcffe4bdbec3e3215434b98ca59f30b69bf640a1f5"
+  },
+  "experience/foundation-010/qml/FoundationSettings.qml": {
+    "bytes": 3627,
+    "sha256": "38acc48173e44ba2ceac2f8ef995935ec794fd21a72f5ef5d5a19ea303a84b97"
+  },
+  "experience/foundation-010/qml/FoundationSystem.qml": {
+    "bytes": 2511,
+    "sha256": "4bc3cb76d09b44c6cecb81afb3a72b52ace2db69f8fee883349deae04ae481cf"
+  },
+  "experience/foundation-010/qml/HomeScreen.qml": {
+    "bytes": 2444,
+    "sha256": "d96d6427e0c3e50a69e0b1694e2c9d8ba7458e9d107e927b4de8473cbc4a4a41"
+  },
+  "experience/foundation-010/qml/Navigation.js": {
+    "bytes": 809,
+    "sha256": "30d82c99b1463dadf1fabe9393846f808ef22e01bb2835f9212050dbae263291"
+  },
+  "experience/foundation-010/tests/navigation.test.js": {
+    "bytes": 1294,
+    "sha256": "f3bbae598ededc909d79dfaebb3d2a88246e766a4b234d07b7af66043b6cf011"
+  },
+  "experience/foundation-010/tests/test_stage.py": {
+    "bytes": 3594,
+    "sha256": "f72d90b97bc0e04936e6e94ee862f6f9e2e5e3fdb6b114f81600ee5971dc2077"
+  },
+  "experience/foundation-010/tests/tst_foundation.qml": {
+    "bytes": 948,
+    "sha256": "67956e3de559ea8555bd80fd401a6011e51116226b89067529042e4d5a1f56b6"
+  },
+  "experience/foundation-010/tools/stage_foundation.py": {
+    "bytes": 4913,
+    "sha256": "3e9f3ff541fa9604014e8422dbff4e7dfbaafb289b0e7492c39d8a2e8679d059"
+  },
+  "experience/foundation-011/Dockerfile": {
+    "bytes": 4510,
+    "sha256": "ceeb911c4611333a95e6422f03140c2c1fc64d02696c9cc11e35d6658330f8bf"
+  },
+  "experience/foundation-011/README.md": {
+    "bytes": 3592,
+    "sha256": "bad72927084708c4b854108adb45368262c06713ede0f8b21f2a4fe8063184c2"
+  },
+  "experience/foundation-011/evidence/checks.json": {
+    "bytes": 292,
+    "sha256": "62a1484a9433c5bb9a68c725595a08f42c6ca327b1e3b65f77ca8651bf6ad2da"
+  },
+  "experience/foundation-011/evidence/node.log": {
+    "bytes": 116,
+    "sha256": "e75e8ae86139da6ff9232cbec5954af1afcc7aa67eddf8cea617c6e122e340e8"
+  },
+  "experience/foundation-011/evidence/python.log": {
+    "bytes": 1127,
+    "sha256": "efe15f3683501ae2b6e4a1ae8c86c42b627782cc178a010b28ea70f564dc5ee9"
+  },
+  "experience/foundation-011/evidence/qt-configure.log": {
+    "bytes": 913,
+    "sha256": "a861c4df3f19ebddf4f8077f4504cc145bb8201a17996a37495f6b18b5826d6d"
+  },
+  "experience/foundation-011/evidence/stage.log": {
+    "bytes": 504,
+    "sha256": "4efb21e230d4e08331febd7f94a52668c80b7e1810ef5145af13d8c18ac1bd7e"
+  },
+  "experience/foundation-011/manifest.json": {
+    "bytes": 5613,
+    "sha256": "d4c53c4af91ef128b1abc9f8d0d993e121e59e3b50e069f6bd01bcab9e691bcb"
+  },
+  "experience/foundation-011/qml/FoundationSettings.qml": {
+    "bytes": 5327,
+    "sha256": "0295a34e9b91fd4546f0a03a1be0f89030854f2b9701605f44ef79d126ccf4ad"
+  },
+  "experience/foundation-011/qml/FoundationSystem.qml": {
+    "bytes": 7087,
+    "sha256": "c2153d7785e9b38526aa2029b155fd9a73ccb8e20a2a6c028683de3bcfe2dae2"
+  },
+  "experience/foundation-011/qml/SettingsModel.js": {
+    "bytes": 3090,
+    "sha256": "3edc4ed13a1dbe7a530a2ee69c68483b57798a01895aebc3c614258b2cf049bc"
+  },
+  "experience/foundation-011/system/DeviceBridge.h": {
+    "bytes": 3213,
+    "sha256": "02deb717600b64f37b400f3eae83de7c580b63b0c5671fb0a78f53c3aac1c3e8"
+  },
+  "experience/foundation-011/system/broker.py": {
+    "bytes": 1131,
+    "sha256": "597c211beca4b52f923a948ce8d1c03cd82fae737918a7f9a37746107ceee27b"
+  },
+  "experience/foundation-011/system/broker_entry.py": {
+    "bytes": 96,
+    "sha256": "80a1bbe2e3fdda01abbf30fd4c769a3b9dfe10de147208f392485ac7968efe97"
+  },
+  "experience/foundation-011/system/device.py": {
+    "bytes": 6860,
+    "sha256": "2fb6793492a08d0c1d00f3c38830e6ce919324a540ebb223936f011ea2a585b3"
+  },
+  "experience/foundation-011/system/spyder-hardware.service": {
+    "bytes": 352,
+    "sha256": "abf3d0e74e2df215e59c62804a0723a58aa4f1297b40db96872785386167e3a9"
+  },
+  "experience/foundation-011/system/spyder-hardware.socket": {
+    "bytes": 211,
+    "sha256": "c7fc09962a8fa96a11ca1296352bf4dc0a385c8317c4fe25dd1290660beb23e7"
+  },
+  "experience/foundation-011/tests/model.test.js": {
+    "bytes": 1075,
+    "sha256": "6dddc14dba00f95afa8f1f70944e4616a7faed439c513d47aa5b60bc42cde462"
+  },
+  "experience/foundation-011/tests/test_device.py": {
+    "bytes": 5099,
+    "sha256": "fdf944cb5a0182e7373395795321d7f59be7804ddc7ccd8d0939db20886c747d"
+  },
+  "experience/foundation-011/tests/test_stage.py": {
+    "bytes": 2275,
+    "sha256": "33e3e361f22cedbf78a4dd8129540f5d03d97b8d1178b173b63b6b133b319b8a"
+  },
+  "experience/foundation-011/tools/stage_apps.py": {
+    "bytes": 4822,
+    "sha256": "0f5932695859b1a60bfe4be46542b4754a8c8eafcf74ef86584a1383469d4d8a"
+  },
+  "experience/shell/ActivityPanel.qml": {
+    "bytes": 1569,
+    "sha256": "d2b1e332aa2ad48dc6c7d34c07b1141a0a57a8e34cd2596a2ecae234bb7af31b"
+  },
+  "experience/shell/ExperiencePreview.qml": {
+    "bytes": 1469,
+    "sha256": "634621911ad7338c6776e794f3871a664f147008714bb9af3e474d36d1c76d39"
+  },
+  "experience/shell/HomeSurface.qml": {
+    "bytes": 5056,
+    "sha256": "dda9495fdc9788a46ba50a58ad4d84e4960d13899d40df93598aac3f9c0c533d"
+  },
+  "experience/shell/LockSurface.qml": {
+    "bytes": 4832,
+    "sha256": "b9b3337218ce2592bce3b890a434c16ea40cd2fe5aff32dc5fe303f006f97e18"
+  },
+  "experience/shell/NavigationHistory.qml": {
+    "bytes": 429,
+    "sha256": "a4db4434368a94075690ec4bb7bd48bab05eb92239a32afb2cd31cc7c48fd4e0"
+  },
+  "experience/shell/RecentPanel.qml": {
+    "bytes": 1441,
+    "sha256": "63be9d82e0d98e08a5627e174a22bdef64bd9babd5939315ea6b3a97869ea253"
+  },
+  "experience/shell/SidePanel.qml": {
+    "bytes": 2989,
+    "sha256": "76c74ef3c242021719fd3929de44ed130377470b89d2dc3ae11c9622ce21bf6f"
+  },
+  "experience/shell/SystemExperience003.qml": {
+    "bytes": 5752,
+    "sha256": "82b0a7eac4cbdeb0b104382e9484b092ac0c1f0eb2a6279f1a8a76388a5c435c"
+  },
+  "experience/shell/SystemExperiencePreview.qml": {
+    "bytes": 7610,
+    "sha256": "57bb82bbc021b2a0ebc3b8c94f8e34083572d873a313ee88c51d1c579210b6f8"
+  },
+  "experience/tests/test_overlay_002.py": {
+    "bytes": 5572,
+    "sha256": "32768599265f8ca347042d88016bfdf62613ae450b6cd5ea7a05be8a73527835"
+  },
+  "experience/tests/test_system_003.py": {
+    "bytes": 5440,
+    "sha256": "2a8209d4afc2acbea0ca7649648e5c988964450e51570b07a5d1ff0d38f1591e"
+  },
+  "experience/tests/test_update.py": {
+    "bytes": 4437,
+    "sha256": "ba4e4aad5f4280297ba21dedbe81fab96d9e181d1166a2044b73d086b0c88ae9"
+  },
+  "experience/tools/apply_experience_002.py": {
+    "bytes": 4339,
+    "sha256": "ead6155367c5e975adb63aac84aa08f05fd9eca350989362b717d94c99fc8d39"
+  },
+  "experience/tools/apply_experience_003.py": {
+    "bytes": 4339,
+    "sha256": "6d522a44625e8909345dadaeaf40388cdd4a6c48a93d9f32058bb24f9deeedae"
+  },
+  "experience/tools/apply_update.py": {
+    "bytes": 4851,
+    "sha256": "e35cddab90e0a080162846f40f219980d79d637978c7952f8f9045c2328ef3a8"
+  },
+  "experience/update-manifest.json": {
+    "bytes": 3164,
+    "sha256": "4c325c73f3a3ab3cb68a5301d950af7a4cc4b15fb0ace3874625d95bdba20bb0"
+  },
+  "experience/updates/002-CORE-CONTRACT.md": {
+    "bytes": 2258,
+    "sha256": "f4c425b933424853fd5b752026f1e571c4fec2054f6bbe52afa4ab4645049d09"
+  },
+  "experience/updates/002-README.md": {
+    "bytes": 4747,
+    "sha256": "8238cb628104b3dbe7c248dfb644a857ea2fd6703ad275aa1f91942d8ac44a6b"
+  },
+  "experience/updates/002-checks.log": {
+    "bytes": 1723,
+    "sha256": "7c35d447fb3f351de89ff8d14246181b2a51e4a8b62bc9e02ab818ba2409afae"
+  },
+  "experience/updates/002.json": {
+    "bytes": 5555,
+    "sha256": "750df4e86388c3cedf8b279f6f6a9edb13346fde08360b0850de9f8db08e248b"
+  },
+  "experience/updates/003-README.md": {
+    "bytes": 4093,
+    "sha256": "3a2c2ab4138a55126a9540b42734b909d8b46f351a701dff6f8c4d8bfdf7b9a2"
+  },
+  "experience/updates/003-checks.log": {
+    "bytes": 2424,
+    "sha256": "2e902985594fa27b58abb92d33950f53fcf0c23a85f61a09728b1ee7d264a5c9"
+  },
+  "experience/updates/003.json": {
+    "bytes": 8593,
+    "sha256": "cf21ea82ef647b3f3ec6b793acce49e331c21411a3c6b79bb7614593415932af"
+  },
+  "experience/widgets/WidgetPanel.qml": {
+    "bytes": 2516,
+    "sha256": "33053d8d1a0a24b1f42d5abd0c7ae9f4fa1b040bab04cc7f0e26f540289b3f94"
+  },
+  "integration/foundation-013/README.md": {
+    "bytes": 4240,
+    "sha256": "fe26f1849ee50534cf5057e2cddf2611589758cd693e4a0939967ec1c38797f1"
+  },
+  "integration/foundation-013/evidence/boot-binding-build.log": {
+    "bytes": 2522,
+    "sha256": "2ec0950b21b1b3dabebce1f0a585d4742e70a112e6ac31586f283f2e073031b6"
+  },
+  "integration/foundation-013/evidence/boot-binding-check.log": {
+    "bytes": 151,
+    "sha256": "f96f2e0bf82d511498b29febf32abbb97e7f694d83e8438bdd71529d0aba0786"
+  },
+  "integration/foundation-013/evidence/checks.json": {
+    "bytes": 738,
+    "sha256": "be01953c5d530c32c7d4c789bb6e75b3c2a4a77b48ca3e9ba7abb062040e84df"
+  },
+  "integration/foundation-013/evidence/device-tests.log": {
+    "bytes": 1127,
+    "sha256": "d60222676fa5a443806f9172d0bf7c5a78ed04b01be475902e4d0a466a956d28"
+  },
+  "integration/foundation-013/evidence/integration-tests.log": {
+    "bytes": 991,
+    "sha256": "2f38d2494588b4d5e9062153e21979c7aeb893790ccb7708660f25affa4bf65a"
+  },
+  "integration/foundation-013/evidence/js-tests.log": {
+    "bytes": 2186,
+    "sha256": "e76cb2f51e79754fca7e97c8aaa23e691c223733953428878e750c576d7e5790"
+  },
+  "integration/foundation-013/evidence/performance-tests.log": {
+    "bytes": 1327,
+    "sha256": "fc9dd065d6eac072538ddfec2633f93cf3dd5e54964b59b2196d03604ec1891c"
+  },
+  "integration/foundation-013/inputs-012.json": {
+    "bytes": 13815,
+    "sha256": "4f2e905b754f7e3a33ac6836cceeb4fc956d30d8f289abbcfecde83f676ccc81"
+  },
+  "integration/foundation-013/manifest.json": {
+    "bytes": 3971,
+    "sha256": "3b0a333131d1e87e882f877e1cbdd02b91638a73b91c32028470a5c252854a50"
+  },
+  "integration/foundation-013/release.py": {
+    "bytes": 9270,
+    "sha256": "bf4efa435215d7732005201b7428920b54692f77d084f08bec55dfa1818f944b"
+  },
+  "integration/foundation-013/spyder-foundation-arm64.yml": {
+    "bytes": 1118,
+    "sha256": "f6b88a112beead2cf3d05678fa7adcc0fc0b7e1b30914de7d07ad2fce3b6e16b"
+  },
+  "integration/foundation-013/tests/test_release.py": {
+    "bytes": 4260,
+    "sha256": "8c9a07bcf102021c4adfc07fcd6fed0bad30f3e6e0237cd24fd9b8ce2a56529f"
+  },
+  "integration/foundation-014/hotfix-manifest.json": {
+    "bytes": 1710,
+    "sha256": "9fd875ad1b3a1ff3e8f56c9234c11eb6d5b0268b6037d5532ca0a702a49ec7ef"
+  },
+  "integration/foundation-015/hotfix-manifest.json": {
+    "bytes": 3786,
+    "sha256": "2a512c694bb41abb3c17e213f3efef863944af9df07f36b4f6b9a8e90ae43b35"
+  },
+  "integration/foundation-016/hotfix-manifest.json": {
+    "bytes": 18913,
+    "sha256": "75c5976524378e3019a9b82111f0a103e6571d75f9f20d2be29baab691573a80"
+  },
+  "integration/foundation-029/README.ru.md": {
+    "bytes": 4459,
+    "sha256": "5b5bddd08325fa956ce8d5aa36c2b92ed3d14a3c833b9290b0258a977cdfca6e"
+  },
+  "integration/foundation-029/release.py": {
+    "bytes": 7138,
+    "sha256": "6dabb7b85392ef36244814a643a1bf06924c5c0dbba47d11b00f20f397612f1c"
+  },
+  "integration/foundation-029/spyder-foundation-029-arm64.yml": {
+    "bytes": 933,
+    "sha256": "b7b9ba19af094f7b4f53a8b49f9757d4317166417b9ac5277765f9a84647acf1"
+  },
+  "integration/foundation-029/tests/test_release.py": {
+    "bytes": 1709,
+    "sha256": "c7d325f8a85ffdec91bbf003d0da5744a26ae7b6da9587a8fe52fd0bc427f88e"
+  },
+  "platform/boot/native-008/build_candidate.py": {
+    "bytes": 10735,
+    "sha256": "60378e86185952678987b4ef638ac7d7b37d388daa3eb5eb2afd1b60068e49ea"
+  },
+  "platform/boot/native-008/build_init.py": {
+    "bytes": 1712,
+    "sha256": "eae23e537aedef6de2cfc829edb23b3543c6d1b460e217135a65eca2b4af81e1"
+  },
+  "platform/boot/native-008/handoff.patch": {
+    "bytes": 8025,
+    "sha256": "756a55eba1ab4ee136acf59ab913bb2dfca185dae141d0b1e51bb2d496b149a9"
+  },
+  "platform/boot/native-008/init.c": {
+    "bytes": 9603,
+    "sha256": "24a80558927b8babfc56313ffc3874f8abd364aa6af73a8b81a64272c3106eb3"
+  },
+  "platform/boot/native-008/root_arg.h": {
+    "bytes": 1518,
+    "sha256": "581dc15fd8b85d6c5de355652e92eb2293e645d40fd76f8ddca1d71650e205fb"
+  },
+  "platform/boot/native-008/rootfs/Dockerfile": {
+    "bytes": 3309,
+    "sha256": "9ff3fbc641d7785d917cf5f719a7cac514415dd023a9f070ad7caf41be7aeb17"
+  },
+  "platform/boot/native-008/rootfs/launch-shell.sh": {
+    "bytes": 1166,
+    "sha256": "5835b91804384463cb2537c0b1f0e3c59888c29310aeb309a424e56b708cdff5"
+  },
+  "platform/boot/native-008/rootfs/package.py": {
+    "bytes": 2364,
+    "sha256": "bc0cd36dc08eebafb84d77ea7d9f8c5ab029e23e7d7892dcd4edfd6b8878dbef"
+  },
+  "platform/boot/native-008/rootfs/spyder-hardware-report.py": {
+    "bytes": 1189,
+    "sha256": "faa7d40f750b67f56ada2577a6034d19a1c5e0545ea5a1711c38f019bdd2c30b"
+  },
+  "platform/boot/native-008/rootfs/spyder-shell.service": {
+    "bytes": 784,
+    "sha256": "90654bb2aee5865722b03d552264d77b005b18d8c922013dce3ae2156582d2e5"
+  },
+  "platform/boot/native-008/test_candidate.py": {
+    "bytes": 3996,
+    "sha256": "e1868bb080a64066234269df81a5fcd3112cb1320085da8d87b45861ab99f9be"
+  },
+  "platform/boot/native-008/test_root_arg.c": {
+    "bytes": 1072,
+    "sha256": "faec3c85c8c9810493a23e7b6fb46cc15d5b0c570888fd5dd61505aeeb87f543"
+  },
+  "platform/boot/native-020/build-kernel.sh": {
+    "bytes": 4838,
+    "sha256": "3b5ff9a29110d05027b110d5fe5ef6135b30452e8962a423147514d3b4bc3a99"
+  },
+  "platform/boot/native-020/build_init.py": {
+    "bytes": 1712,
+    "sha256": "eae23e537aedef6de2cfc829edb23b3543c6d1b460e217135a65eca2b4af81e1"
+  },
+  "platform/boot/native-020/handoff.patch": {
+    "bytes": 8025,
+    "sha256": "756a55eba1ab4ee136acf59ab913bb2dfca185dae141d0b1e51bb2d496b149a9"
+  },
+  "platform/boot/native-020/init.c": {
+    "bytes": 9603,
+    "sha256": "24a80558927b8babfc56313ffc3874f8abd364aa6af73a8b81a64272c3106eb3"
+  },
+  "platform/boot/native-020/inplace.patch": {
+    "bytes": 5067,
+    "sha256": "cd68d23f60790b284c2501f512ae2b839a3662aab46b5dd4cd0bff560fba2755"
+  },
+  "platform/boot/native-020/pack.py": {
+    "bytes": 14210,
+    "sha256": "7ab7c85031f43dd60bf809f978e736f1a82649fbea9f39570aea40830e944c26"
+  },
+  "platform/boot/native-020/profile.py": {
+    "bytes": 4114,
+    "sha256": "7c4c7cd8b1575e921bceb2ef0221ff09fe6d47d17875615aaaba4a125e3c1d51"
+  },
+  "platform/boot/native-020/reference-dtbh.bin": {
+    "bytes": 303104,
+    "sha256": "d851c191424789f46ade8ab43ba50aa62c8f65c57d2684db6f9e14c061dcfeab"
+  },
+  "platform/boot/native-020/reference-header.bin": {
+    "bytes": 1632,
+    "sha256": "fb3a3dc9d00b3be6f92d1ec5cc79b1a8ef34846103b476b7a8c740a27ba4a792"
+  },
+  "platform/boot/native-020/root_arg.h": {
+    "bytes": 1518,
+    "sha256": "581dc15fd8b85d6c5de355652e92eb2293e645d40fd76f8ddca1d71650e205fb"
+  },
+  "platform/boot/native-020/spyder-kernel-020.yml": {
+    "bytes": 2209,
+    "sha256": "de4179c05e2fc9f3b82be259b07816d16cc21509556a5877d192718545e98d6d"
+  },
+  "platform/boot/native-020/uniloader-source.zip": {
+    "bytes": 1998194,
+    "sha256": "aaaa9be4d4b0c6d2ec767556b02c08c57b2fd608198e8eca6d321c10183a98b8"
+  },
+  "platform/boot/native-022/build_init.py": {
+    "bytes": 1712,
+    "sha256": "eae23e537aedef6de2cfc829edb23b3543c6d1b460e217135a65eca2b4af81e1"
+  },
+  "platform/boot/native-022/handoff.patch": {
+    "bytes": 8025,
+    "sha256": "756a55eba1ab4ee136acf59ab913bb2dfca185dae141d0b1e51bb2d496b149a9"
+  },
+  "platform/boot/native-022/init.c": {
+    "bytes": 12268,
+    "sha256": "d5f3e46bb8ca8e2c1a5edf599fc573678d7870ffed416be53777a2720e8cf6aa"
+  },
+  "platform/boot/native-022/inplace.patch": {
+    "bytes": 5067,
+    "sha256": "cd68d23f60790b284c2501f512ae2b839a3662aab46b5dd4cd0bff560fba2755"
+  },
+  "platform/boot/native-022/pack.py": {
+    "bytes": 14271,
+    "sha256": "91f8f8e7a61ec037cbac795844d737f885c6719039a064c6364b8ae683d5f665"
+  },
+  "platform/boot/native-022/profile.py": {
+    "bytes": 4114,
+    "sha256": "7c4c7cd8b1575e921bceb2ef0221ff09fe6d47d17875615aaaba4a125e3c1d51"
+  },
+  "platform/boot/native-022/root_arg.h": {
+    "bytes": 1518,
+    "sha256": "581dc15fd8b85d6c5de355652e92eb2293e645d40fd76f8ddca1d71650e205fb"
+  },
+  "platform/boot/native-022/test_runtime.c": {
+    "bytes": 2970,
+    "sha256": "9da05b6b9811d9b53075c544d3f53f7a4cd0f173f52f0659603cddcbe758464b"
+  },
+  "platform/devices/samsung/starlte/input-025/Dockerfile": {
+    "bytes": 5717,
+    "sha256": "29a3fe0a7af12598b0efe3c7d9fc3e93de01de14e6ecdd620ea12e1ff0b71fb1"
+  },
+  "platform/devices/samsung/starlte/input-025/runtime/99-spyder-touch-025.rules": {
+    "bytes": 189,
+    "sha256": "0f4f43de30967e8c570b2f931d9a3d4680e3fb5efb41f8732f7e54c9376af4b1"
+  },
+  "platform/devices/samsung/starlte/input-025/runtime/input_boot.py": {
+    "bytes": 6210,
+    "sha256": "97820431c78a6dc2a2bf2cf51a1b7219eb2847bcd04985e4d3c2b1db9d89410a"
+  },
+  "platform/devices/samsung/starlte/input-025/runtime/report.py": {
+    "bytes": 1827,
+    "sha256": "55dd6c1c9a2e6a8b515dd873a5cddcaa63983380d0d0f5b759660c9995547bb6"
+  },
+  "platform/devices/samsung/starlte/input-025/runtime/splash.bgra.gz": {
+    "bytes": 42646,
+    "sha256": "892711e427931ff0dc7866f4dcc24f7ce56f2eef299ce337fcfa7c5b2050f8a9"
+  },
+  "platform/devices/samsung/starlte/input-025/runtime/spyder-input-report.service": {
+    "bytes": 358,
+    "sha256": "c713789f1fca57aea46244bbbf0323f41a568e02227034bfc8ef0da92cbd270a"
+  },
+  "platform/devices/samsung/starlte/input-025/runtime/spyder-input-report.timer": {
+    "bytes": 169,
+    "sha256": "ae8cc59e5b0379e99dc5f6b932535cac8467869aa271133406cca21e29c30c57"
+  },
+  "platform/devices/samsung/starlte/input-025/stage_input.py": {
+    "bytes": 3071,
+    "sha256": "06f31ec5c406f9615089156ed4eb37b81b4d42255e809ef4206a7d66f328060e"
+  },
+  "platform/devices/samsung/starlte/input-025/tests/test_input.py": {
+    "bytes": 5817,
+    "sha256": "cb48076be7d30583ad8db34bed589d809c235fcd3e4a52b3bc16c9321e93060d"
+  },
+  "platform/devices/samsung/starlte/native-008/hardware-contract.md": {
+    "bytes": 1616,
+    "sha256": "cd9da31d5f8d9f74e5594e070a7b16a9c2b5e9c060fe41afbc64d173a8bb6f5f"
+  },
+  "platform/releases/008/README.md": {
+    "bytes": 5489,
+    "sha256": "eaa6488021ab3d68318d84ff7d4cac1f838baa344950cafb2c843a01f29cd85d"
+  },
+  "platform/releases/008/existing-tools-tests.log": {
+    "bytes": 213,
+    "sha256": "4ff7e0ee7bc3935a0039f58f47329b4e585a78c5a9d80eee2143e64489feef9a"
+  },
+  "platform/releases/008/loader-build.log": {
+    "bytes": 998,
+    "sha256": "2d7cfd111b9388b80087cbcd73c937403cf78fa25219929b8dd6e96652f43ccd"
+  },
+  "platform/releases/008/manifest.json": {
+    "bytes": 6038,
+    "sha256": "48e20a86f44c302c9e151d55b8b2063899c5bc72567f7e1d68830fcdab563287"
+  },
+  "platform/releases/008/native-tests.log": {
+    "bytes": 1085,
+    "sha256": "8e869fdee3742c362e1451c9172997d86eca2f5508b514ee1e3e63296ccd8973"
+  },
+  "platform/releases/008/tests.json": {
+    "bytes": 422,
+    "sha256": "e07d541b00bfe6c8ef3707a1e38fdf35944d8b39277fb919d78244580f901d3e"
+  },
+  "platform/releases/008/validation.json": {
+    "bytes": 2515,
+    "sha256": "8d498df5ac5cdd957e523f3147280075f7f49a5314174f8a607b87155510711b"
+  },
+  "src/lib.rs": {
+    "bytes": 8547,
+    "sha256": "588b94d4b1fdd20e216b708ebc9da5a94b5717913a75f51be83713c5024bdaab"
+  },
+  "src/main.rs": {
+    "bytes": 786,
+    "sha256": "61357cd47d0ffacc565834fef14ef064245a54984660c8f3ab77f9026fef4238"
+  },
+  "system/ui/CMakeLists.txt": {
+    "bytes": 464,
+    "sha256": "5e9cc84926d10065fafdb448bfc4263b1f885d023fc466ebc74875e7b794d155"
+  },
+  "system/ui/Main.qml": {
+    "bytes": 5250,
+    "sha256": "253d01f07dfdbd5b469ec029328942e14fd7134fd1cd960f9fc2fb615609a9b9"
+  },
+  "system/ui/frame_trace.h": {
+    "bytes": 1328,
+    "sha256": "33290fb7db8f7d6d854409204b1d8cdfc009bf259bb7a55ae1c066cc041c04ac"
+  },
+  "system/ui/main.cpp": {
+    "bytes": 6052,
+    "sha256": "5c3d1ccc7c3a69f75881edbb1eacf9cc5dc4d4c2e34437d20f2b14d859863d97"
+  },
+  "tests/frame_trace.cpp": {
+    "bytes": 691,
+    "sha256": "b6e53d3436b56684403f70c533136cc7b1b3130a6a68f6b26bea03cc8b1eb7b0"
+  },
+  "tests/hal.rs": {
+    "bytes": 2148,
+    "sha256": "d9e2f60832aa46786a2d071a505c424787a2dbb47daf5f28d88702846db37cad"
+  }
+}

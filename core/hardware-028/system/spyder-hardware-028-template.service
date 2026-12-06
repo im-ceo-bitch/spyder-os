@@ -1,0 +1,24 @@
+[Unit]
+Description=Spyder on-demand unprivileged hardware request
+[Service]
+Type=exec
+User=spyder
+Group=spyder
+SupplementaryGroups=audio
+ExecStart=/usr/bin/python3 /usr/local/lib/spyder/hardware-028/hardware_broker.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+UMask=0077
+RuntimeMaxSec=20
+MemoryMax=48M
+TasksMax=4

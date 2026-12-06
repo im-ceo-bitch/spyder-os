@@ -1,0 +1,19 @@
+test_exact_replace (test_graphics.Integration.test_exact_replace) ... ok
+test_staging (test_graphics.Integration.test_staging) ... ok
+test_bad_override (test_graphics.Profile.test_bad_override) ... ok
+test_bad_renderer (test_graphics.Profile.test_bad_renderer) ... ok
+test_detect_actual_mode_not_virtual (test_graphics.Profile.test_detect_actual_mode_not_virtual) ... ok
+test_gpu_no_nodes (test_graphics.Profile.test_gpu_no_nodes) ... ok
+test_gpu_preflight (test_graphics.Profile.test_gpu_preflight) ... ok
+test_override (test_graphics.Profile.test_override) ... ok
+test_s9_modes (test_graphics.Profile.test_s9_modes) ... ok
+test_unknown_mode_fallback (test_graphics.Profile.test_unknown_mode_fallback) ... ok
+test_missing (test_graphics.Report.test_missing) ... ok
+test_pss_and_system_separate (test_graphics.Report.test_pss_and_system_separate) ... ok
+test_real_host (test_graphics.Report.test_real_host) ... ok
+test_rss_fallback (test_graphics.Report.test_rss_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.037s
+
+OK

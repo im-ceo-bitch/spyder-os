@@ -1,0 +1,2 @@
+# Match only the bound S6SY761 input driver, not all event devices.
+SUBSYSTEM=="input", KERNEL=="event[0-9]*", DRIVERS=="s6sy761", GROUP="input", MODE="0660", ENV{ID_INPUT_TOUCHSCREEN}="1"

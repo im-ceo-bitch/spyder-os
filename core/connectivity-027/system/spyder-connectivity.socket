@@ -1,0 +1,11 @@
+[Unit]
+Description=Spyder restricted connectivity socket
+[Socket]
+ListenStream=/run/spyder-connectivity.sock
+SocketUser=spyder
+SocketGroup=spyder
+SocketMode=0600
+Accept=yes
+MaxConnections=2
+[Install]
+WantedBy=sockets.target

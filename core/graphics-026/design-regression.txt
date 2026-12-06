@@ -1,0 +1,12 @@
+test_assets (__main__.DesignTests.test_assets) ... ok
+test_conflict_guard (__main__.DesignTests.test_conflict_guard) ... ok
+test_scale (__main__.DesignTests.test_scale) ... ok
+test_shared_pages (__main__.DesignTests.test_shared_pages) ... ok
+test_staging (__main__.DesignTests.test_staging) ... ok
+test_text_contrast (__main__.DesignTests.test_text_contrast) ... ok
+test_tokens_match (__main__.DesignTests.test_tokens_match) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.123s
+
+OK

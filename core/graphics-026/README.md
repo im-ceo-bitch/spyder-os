@@ -1,0 +1,9 @@
+# Foundation 0.2 / Block 03 — Graphics 026
+
+Development source overlay, not a flashable release. Includes earlier design-024 and input-025 layers through stage_graphics.py. Does not modify BOOT 022, kernel clocks, power domains, or live device. The source checkpoint is staged against the local merged Foundation tree; actual remote HEAD is unknown. No intermediary package for user.
+
+- Default LinuxFB software profile: 4x for 1440x2960, 3x for 1080x2220, 2x for 720x1480, yielding 360x740 logical units if Qt native DPR is 1. Integral scaling avoids the Qt software fractional-scale limitation on partial updates. The future EGLFS profile targets ~411 logical px width. Overrides 1..4 are validated. Qt effective DPR and fullscreen dimensions are logged once for verification.
+- EGLFS remains opt-in through the existing profile file; require accessible DRM card, connected connector with modes, render node. This is preflight only, not a GPU functional test. Current device BOOT has GPU disabled; no GPU activation attempted.
+- Hidden home surface is not painted after app transition; software overlay avoids extra gradient, blur remains disabled. System graph/card delegates are removed on detail pages and history sampling for that graph stops off the overview. Existing shared MotionDriver preserved. No memory or FPS improvement measured on S9.
+- One-shot /proc report for system used memory and Shell RSS/PSS. Existing legacy frame trace remains available as a proxy, not an actual Foundation navigation or physical present measurement.
+- Build recipe composes the prior layers and retains mandatory ARM64 offscreen smoke. No Qt 6 SDK/Docker here, no new C++/QML compiled, no target hardware test. Portrait is the only targeted physical layout; landscape and touch remain unverified. RootFS 013 and BOOT 022 are unchanged.

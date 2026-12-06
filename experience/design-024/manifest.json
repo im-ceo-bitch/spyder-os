@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "status": "source-checkpoint-not-for-installation",
+  "base": "Foundation 017 source + physical BOOT 022 unchanged",
+  "files": {
+    "README.ru.md": {
+      "bytes": 2838,
+      "sha256": "0494f715fc3a11585403488f9c8cfa3736a3750e9942715da2343ca22878357c"
+    },
+    "icons/about-glyph-dark.png": {
+      "bytes": 3032,
+      "sha256": "3cca1c0a0e642da92046c5a3937689efcec6b26bf602212c9872114e5979f0fd"
+    },
+    "icons/about-glyph-dark.svg": {
+      "bytes": 251,
+      "sha256": "21af67ff7d0969a575037bf7de4b722056669df95463d35fb054774eba552e21"
+    },
+    "icons/about-glyph-light.png": {
+      "bytes": 3088,
+      "sha256": "7c92653660beca32cd2a097c4f5e873ff31ce7069393cef0b2adf0d7fa7633ba"
+    },
+    "icons/about-glyph-light.svg": {
+      "bytes": 251,
+      "sha256": "190816bbf3e3be3591e86a168f5d31e0f6fc08efcb998260c76da2a903219025"
+    },
+    "icons/accessibility-glyph-dark.png": {
+      "bytes": 1907,
+      "sha256": "5ddfffa2c3ab33bbf0b093ff3dba445d3dae36b0b98ea62f2db64238c30cb327"
+    },
+    "icons/accessibility-glyph-dark.svg": {
+      "bytes": 268,
+      "sha256": "c30f5055f6890cd0753aca19b83e6a1f4776b75c137afa0bf4e36c0583b0a3b2"
+    },
+    "icons/accessibility-glyph-light.png": {
+      "bytes": 2043,
+      "sha256": "dbcddc3def2c973ca2cfc6a89d9942731249b4cc40eeb91e5a1bd8ac06307c94"
+    },
+    "icons/accessibility-glyph-light.svg": {
+      "bytes": 268,
+      "sha256": "79b0cb005d94dd0453e56fc19d50b819c7edf3f24982d12beecb8192fa58df10"
+    },
+    "icons/battery-glyph-dark.png": {
+      "bytes": 1489,
+      "sha256": "3b0b9c9f4682cb194f287b532f720335907874624a7e185b25013c1812e4182b"
+    },
+    "icons/battery-glyph-dark.svg": {
+      "bytes": 277,
+      "sha256": "e087551612521b3d38ce399eeba618d6858989178ab30fce88937393feea795a"
+    },
+    "icons/battery-glyph-light.png": {
+      "bytes": 1513,
+      "sha256": "e499e53c1abbac167a6edd43b5b55006254f0476fca5cbff3d324841625aceeb"
+    },
+    "icons/battery-glyph-light.svg": {
+      "bytes": 277,
+      "sha256": "39772deb0af42cc5ecdb2352d0d7373a9e0eb0352f8bf39a45a2623df2714656"
+    },
+    "icons/connections-glyph-dark.png": {
+      "bytes": 2343,
+      "sha256": "3689275323a05bba255cb1c3f4f72e76824d49c9209215dd5f70c552d3424878"
+    },
+    "icons/connections-glyph-dark.svg": {
+      "bytes": 295,
+      "sha256": "fe3df56053ddd8214f8f1c1f687ae9d4c208cc84fcf9707c08a899f52235e8f2"
+    },
+    "icons/connections-glyph-light.png": {
+      "bytes": 2438,
+      "sha256": "aa25bab54413d7bbc98fc7797a9e60188f21e9e7964c82ca539cb31bf05c0b3d"
+    },
+    "icons/connections-glyph-light.svg": {
+      "bytes": 295,
+      "sha256": "29abb321da646da5c92024587169b7d3b5e3f4566c13aae2aaa29eaafb01ade3"
+    },
+    "icons/display-glyph-dark.png": {
+      "bytes": 2150,
+      "sha256": "abe7a2eaef30176803ba711b770a99cf7cbfa3daaa5899ceba829221ac26952d"
+    },
+    "icons/display-glyph-dark.svg": {
+      "bytes": 310,
+      "sha256": "519f530e45599d9eb2115dbd2dddb8522cfc1e064d1d54c7d27ed496dc62cdf7"
+    },
+    "icons/display-glyph-light.png": {
+      "bytes": 2303,
+      "sha256": "9dd69ec764ed1f83bb152d589711b6af38275ef06f76adbb9f52f3b547ee543c"
+    },
+    "icons/display-glyph-light.svg": {
+      "bytes": 310,
+      "sha256": "e9d821938fd629a5f7a7411467e03dce7dca8b445f0a71619850e71d4f328bb4"
+    },
+    "icons/general-glyph-dark.png": {
+      "bytes": 1263,
+      "sha256": "0cafa22b55bc41593c6b55d14d063203a8579089bc31c59085b4b555fe0e8b1f"
+    },
+    "icons/general-glyph-dark.svg": {
+      "bytes": 362,
+      "sha256": "59b6b0fa313af443d516db6997cb7d4d6c5b1461e4a7935a95ce57b7d54efaa5"
+    },
+    "icons/general-glyph-light.png": {
+      "bytes": 1359,
+      "sha256": "62a13759623c82ac3066d669b9a15a46187d5b1eff264b8e2b802ae169c92cd3"
+    },
+    "icons/general-glyph-light.svg": {
+      "bytes": 362,
+      "sha256": "67134d8a925fd3048194c786904485b4643925580ec4cc60a2fa2c9d666ed7ed"
+    },
+    "icons/gestures-glyph-dark.png": {
+      "bytes": 797,
+      "sha256": "70b6e31034e0bfd6ad59f171af8473b0f3827663b870544d45f2fffc5bb6a8ec"
+    },
+    "icons/gestures-glyph-dark.svg": {
+      "bytes": 237,
+      "sha256": "9a80c0ea51ac024feb2166c77eab3221b8c3f044514cb6acce0150cf3bc0b03b"
+    },
+    "icons/gestures-glyph-light.png": {
+      "bytes": 884,
+      "sha256": "74d622df8542618acf0cd17f57514171f4099ed1f8aefc86fb1e159c84306bc2"
+    },
+    "icons/gestures-glyph-light.svg": {
+      "bytes": 237,
+      "sha256": "c1bbe12d01312687f889327c9ac671ac39cb5146d49c42358d8f4a5579f4c2db"
+    },
+    "icons/lock-glyph-dark.png": {
+      "bytes": 2061,
+      "sha256": "0ad8d24840be8c2dac3784993cb6534710088cd7a37958891a6a2364813973d5"
+    },
+    "icons/lock-glyph-dark.svg": {
+      "bytes": 283,
+      "sha256": "774950216e0560aa7ea5662b235bdf7a067fb1f2b6ebe5900c352e9fed07ff75"
+    },
+    "icons/lock-glyph-light.png": {
+      "bytes": 2092,
+      "sha256": "472bce2042f2b268d8bc6c17718d52d302b68382ff3842b4b556e8602b2966f9"
+    },
+    "icons/lock-glyph-light.svg": {
+      "bytes": 283,
+      "sha256": "b42eca2a07e8495d59496a5e6fde603872d5c1ead6739d23425cc37b4e1c307d"
+    },
+    "icons/security-glyph-dark.png": {
+      "bytes": 2721,
+      "sha256": "af0d0ecbf22c4d71d8bcabe8b89e9d98524da9ca0547cb64268bb6f0a086283b"
+    },
+    "icons/security-glyph-dark.svg": {
+      "bytes": 254,
+      "sha256": "4b042a69cecb8630d01088844cf72adb484ad4370f2176a9089c070e29e3f895"
+    },
+    "icons/security-glyph-light.png": {
+      "bytes": 2765,
+      "sha256": "c0f4aa8de52b1d15f11b8e64b55f3c2022e83c9fe61a2dc3cd8ffee407f464c2"
+    },
+    "icons/security-glyph-light.svg": {
+      "bytes": 254,
+      "sha256": "c33c24aa7b5faf34b585a2d3918c488057cca5fd0fb17b4daf4be87fb8cf208b"
+    },
+    "icons/settings-dark.png": {
+      "bytes": 11702,
+      "sha256": "177c6796af1d8eb3f2847616e6ffa24111b66fc486e18ed19ecd89af688261f4"
+    },
+    "icons/settings-dark.svg": {
+      "bytes": 455,
+      "sha256": "120427bdd6eec90ae8a264f9c9b8c531754df3d7b56a6461898f7ed2ecef56ad"
+    },
+    "icons/settings-light.png": {
+      "bytes": 11741,
+      "sha256": "362f6752371c168ea6dfef801e5f76bad1a43e530bbc7d87391e2a9df7e2c304"
+    },
+    "icons/settings-light.svg": {
+      "bytes": 455,
+      "sha256": "8f6a5788568cde132d3885bebd1c3d170fe4ce33cece6fa3d9602920c43b794f"
+    },
+    "icons/sound-glyph-dark.png": {
+      "bytes": 2144,
+      "sha256": "b3b0611f8fbd867675bac599359470b2ab3695066afb2052cf07dbdbd8737102"
+    },
+    "icons/sound-glyph-dark.svg": {
+      "bytes": 262,
+      "sha256": "e78e5895a75f94efcca1660d7ac657c1adef38265d70ea2c609f3d0e3f6453da"
+    },
+    "icons/sound-glyph-light.png": {
+      "bytes": 2178,
+      "sha256": "dd2239289b352a0c28deaa2be9903210f4658ff6b4e6f7e6c0a3282b0bd60314"
+    },
+    "icons/sound-glyph-light.svg": {
+      "bytes": 262,
+      "sha256": "c12a83aafdafc0cf9533dd0a3e8126b4e0553e66d35fef0a3527fc7dc453b912"
+    },
+    "icons/storage-glyph-dark.png": {
+      "bytes": 1542,
+      "sha256": "bfe8147ca77029b589e81bf5f682b717de0e7518e072050bd646093c0b370398"
+    },
+    "icons/storage-glyph-dark.svg": {
+      "bytes": 274,
+      "sha256": "1b5c97d32b8129b0c37807fa6a135f14ab0939a07269153ea727ffcbd69ee4cc"
+    },
+    "icons/storage-glyph-light.png": {
+      "bytes": 1572,
+      "sha256": "17394502d3adbd0ddabcae58afb6514717ecee8230082d0092e1b584ade9cb57"
+    },
+    "icons/storage-glyph-light.svg": {
+      "bytes": 274,
+      "sha256": "fde4182780b29c1016560263be1ba6e6b9eb3f096f135a6f656c805e4bb1716e"
+    },
+    "icons/system-dark.png": {
+      "bytes": 5926,
+      "sha256": "08dff4f598108a59ca9060a30b3060f0c393136c393326f5a61fc9b7facfc698"
+    },
+    "icons/system-dark.svg": {
+      "bytes": 348,
+      "sha256": "7bb93391f4664b03875441d202ecf0f93e6c3db862ec927a3e43720761c2cb7f"
+    },
+    "icons/system-light.png": {
+      "bytes": 5879,
+      "sha256": "4a2541fb1432220a38d98aea2c5cc978f665a469da525aaeafa5e6f339e66475"
+    },
+    "icons/system-light.svg": {
+      "bytes": 348,
+      "sha256": "562240dcda8a4b6ba3738bf070a5bdf16101f6270af6638e7685d5741007db9e"
+    },
+    "icons/update-glyph-dark.png": {
+      "bytes": 2491,
+      "sha256": "d61738f79894ff9879e9f3b5eba9aed53b7d94d3e33aa30b803854220ec04b2c"
+    },
+    "icons/update-glyph-dark.svg": {
+      "bytes": 233,
+      "sha256": "1a0ba38d71ae85d8fef9f9f50ff177c4411fa99028a32cf0b2df2493d81074e2"
+    },
+    "icons/update-glyph-light.png": {
+      "bytes": 2597,
+      "sha256": "644e68ad6cca1851c04248ab4456b7b698cdf10db659bc4592f69b116808c776"
+    },
+    "icons/update-glyph-light.svg": {
+      "bytes": 233,
+      "sha256": "3faf4292dabbcda43541959f6be18d313a8e4656f746e2450f6ee41789d002a0"
+    },
+    "qml/AppTile.qml": {
+      "bytes": 1173,
+      "sha256": "dad5dba49f3fd921a03dd28ebef9563d5ba3c05f6c6272e50bf9214875fd2374"
+    },
+    "qml/FoundationPanel.qml": {
+      "bytes": 3198,
+      "sha256": "426c420037c66d578765778e1f64aaece951975c4f2a1771f63289a7a3e25143"
+    },
+    "qml/FoundationSettings.qml": {
+      "bytes": 5476,
+      "sha256": "f39d7230480ded81d9e842bb5a3e3db9ebd540d2eaf7c91071dd4f900eaca0d9"
+    },
+    "qml/FoundationSystem.qml": {
+      "bytes": 8047,
+      "sha256": "634079f848927671ba932abb17e844b06b62b71216c49d5fad7edba4bf78f930"
+    },
+    "qml/HomeScreen.qml": {
+      "bytes": 3486,
+      "sha256": "2b2a08f524fb0cfc65603f2d579915766b10161b32e88fc971e5a950d13a5a09"
+    },
+    "qml/OverlayRow.qml": {
+      "bytes": 1976,
+      "sha256": "68f44bdb2d42de6123dbe7a17259b1a29858a0b7910ffd31465b8ecebc8530e1"
+    },
+    "qml/SettingsModel.js": {
+      "bytes": 3621,
+      "sha256": "953d2d90901b52189fd1f1f27c14b9173d59d48fc8ffce68b72c8a94422246bf"
+    },
+    "qml/Tokens.qml": {
+      "bytes": 767,
+      "sha256": "509381aee121867407e883727bb419de96fdc93d336f306ae32d3d0d771007bb"
+    },
+    "stage_design.py": {
+      "bytes": 2984,
+      "sha256": "94132de0cca1783a47cbe059ec1a2f29b7f7ace00ce5ea34534823457627184f"
+    },
+    "test-results.txt": {
+      "bytes": 530,
+      "sha256": "348daff2b22d3a97a07eb8973870a4eda324b25679e369e2900208b8145a43d4"
+    },
+    "test_design.py": {
+      "bytes": 3772,
+      "sha256": "a58ecc21c1ee857d5b0f9924c18effbaa541fcdb31f4bc53ec78d7d91cbfa0d7"
+    },
+    "tokens.json": {
+      "bytes": 704,
+      "sha256": "49b2b62a99573b3e5da8fa41a0866b14027d5443b177f116c3003776930c5436"
+    }
+  },
+  "validation": "7 host tests; Qt6 and hardware not run"
+}

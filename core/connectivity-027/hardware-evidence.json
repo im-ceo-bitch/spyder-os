@@ -1,0 +1,23 @@
+{
+  "source": "BOOT 022 Device Tree + matching BSP kernel.config + original RootFS package list",
+  "dt_sha256": "abf0bd26bc99f34f17804363b800de81e7fcf51a5b19d2885693d64fc82d25ae",
+  "config_sha256": "ffcd7c3995f018461301ccc924ae2ffbc07626e6af5b32f391de5bd8a3c13ccb",
+  "nodes": {
+    "/soc@0/usb@10c00000": "disabled",
+    "/soc@0/pcie@116a0000": "disabled"
+  },
+  "config": {
+    "CONFIG_BT": "m",
+    "CONFIG_BT_HCIUART": "m",
+    "CONFIG_RFKILL": "y",
+    "CONFIG_PCIE_EXYNOS9810": "y",
+    "CONFIG_EXTRA_FIRMWARE": "\"\"",
+    "CONFIG_GNSS": "m",
+    "CONFIG_BRCMFMAC": "y",
+    "CONFIG_WWAN": "m",
+    "CONFIG_USB_DWC3": "y"
+  },
+  "relevant_installed_packages": [],
+  "kernel_modules_from_original_docker_recipe": "not staged; physical device inspection still required",
+  "physical_connectivity_verified": false
+}

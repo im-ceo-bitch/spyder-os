@@ -1,0 +1,24 @@
+test_bt_paired_only (test_connectivity.Tests.test_bt_paired_only) ... ok
+test_bt_scan_cleanup (test_connectivity.Tests.test_bt_scan_cleanup) ... ok
+test_connect (test_connectivity.Tests.test_connect) ... ok
+test_invalid_password (test_connectivity.Tests.test_invalid_password) ... ok
+test_invalid_path (test_connectivity.Tests.test_invalid_path) ... ok
+test_invalid_requests (test_connectivity.Tests.test_invalid_requests) ... ok
+test_inventory (test_connectivity.Tests.test_inventory) ... ok
+test_missing (test_connectivity.Tests.test_missing) ... ok
+test_no_secret_echo (test_connectivity.Tests.test_no_secret_echo) ... ok
+test_open (test_connectivity.Tests.test_open) ... ok
+test_oversized (test_connectivity.Tests.test_oversized) ... ok
+test_power (test_connectivity.Tests.test_power) ... ok
+test_scan (test_connectivity.Tests.test_scan) ... ok
+test_socket (test_connectivity.Tests.test_socket) ... ok
+test_stage (test_connectivity.Tests.test_stage) ... ok
+test_status (test_connectivity.Tests.test_status) ... ok
+test_unauthorized (test_connectivity.Tests.test_unauthorized) ... ok
+test_unsupported_auth (test_connectivity.Tests.test_unsupported_auth) ... ok
+test_wifi_disconnect (test_connectivity.Tests.test_wifi_disconnect) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.059s
+
+OK

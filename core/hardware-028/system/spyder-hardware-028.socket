@@ -1,0 +1,11 @@
+[Unit]
+Description=Spyder bounded hardware controls
+[Socket]
+ListenStream=/run/spyder-hardware-028.sock
+SocketUser=spyder
+SocketGroup=spyder
+SocketMode=0600
+Accept=yes
+MaxConnections=2
+[Install]
+WantedBy=sockets.target

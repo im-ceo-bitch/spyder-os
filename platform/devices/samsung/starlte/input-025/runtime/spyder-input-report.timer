@@ -1,0 +1,8 @@
+[Unit]
+Description=Capture final input probe state after kernel retry window
+[Timer]
+OnBootSec=120s
+AccuracySec=5s
+RemainAfterElapse=no
+[Install]
+WantedBy=timers.target
