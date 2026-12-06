@@ -43,7 +43,12 @@ def preflight(repo=REPO):
         if 'LocalServices.h' not in (d/'ui/CMakeLists.txt').read_text():raise ValueError('Bridge not in CMake')
     tests=['experience/design-024/test_design.py','platform/devices/samsung/starlte/input-025/tests/test_input.py','core/graphics-026/tests/test_graphics.py','core/connectivity-027/tests/test_connectivity.py','core/hardware-028/tests/test_hardware.py','integration/foundation-029/tests/test_release.py']
     env=dict(os.environ,SPYDER_REPO=str(repo),PYTHONDONTWRITEBYTECODE='1')
-    for p in tests:subprocess.run([sys.executable,str(repo/p)],check=True,env=env)
+    failures=[]
+    for p in tests:
+        print('PREFLIGHT: '+p,flush=True)
+        result=subprocess.run([sys.executable,str(repo/p)],env=env,cwd=repo)
+        if result.returncode:failures.append(f'{p}: exit {result.returncode}')
+    if failures:raise RuntimeError('Preflight suites failed:\n'+'\n'.join(failures))
     return {'verified_sources':count,'source_stage':True,'python_suites':len(tests),'physical_verified':False}
 def verify_boot(archive):
     regular(archive)
@@ -77,7 +82,7 @@ def build(out):
     if out.exists() or out.is_relative_to(REPO):raise ValueError('New external output required')
     preflight()
     if not shutil.which('docker'):raise ValueError('Docker Buildx unavailable: full ARM64 build not performed')
-    subprocess.run(['docker','buildx','build','--platform','linux/arm64','--file',str(REPO/'core/hardware-028/Dockerfile'),'--target','artifacts','--output','type=local,dest='+str(out),str(REPO)],check=True)
+    subprocess.run(['docker','buildx','build','--progress=plain','--platform','linux/arm64','--file',str(REPO/'core/hardware-028/Dockerfile'),'--target','artifacts','--output','type=local,dest='+str(out),str(REPO)],check=True)
     meta=verify_rootfs(out)
     result={'schema':1,'release':'foundation-029','status':'ARM64_ROOTFS_REVIEW_READY','rootfs':meta,'expected_existing_boot_sha256':BOOT_SHA,'expected_root_device':'/dev/sda18','flash_allowed':False,'physical_verified':False,'kernel_rebuilt':False,'remaining':['touch hardware','GPU','Wi-Fi','Bluetooth','camera/audio/biometrics','suspend','measured performance','rollback']}
     (out/'integration-029.json').write_text(json.dumps(result,indent=2)+'\n');return result

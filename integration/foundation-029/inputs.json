@@ -68,8 +68,8 @@
     "sha256": "18f662655283fde9b11765b02ad22ce891b8cdf1a6825d924b9c79b8bf27fe44"
   },
   "core/connectivity-027/tests/test_connectivity.py": {
-    "bytes": 5416,
-    "sha256": "e37b38cd41f51b2c8043ac344e67ca4f34a37c19bfe044e9372d2d1da803c137"
+    "bytes": 6291,
+    "sha256": "cc5b98134a01a0fc21d1bc74a6cd9ffaa4a67383f1abb8b101c6543fbe47da57"
   },
   "core/graphics-009/README.md": {
     "bytes": 4673,
@@ -212,8 +212,8 @@
     "sha256": "2e5d714bae63ee4b21a91b7c49e10008f7483ddb02198dfb375009715f1be729"
   },
   "core/hardware-028/tests/test_hardware.py": {
-    "bytes": 4401,
-    "sha256": "e95859c7353a0b7560704ad0a05400bf5ed248dceafbb30b6590aa5f3e469f6e"
+    "bytes": 5286,
+    "sha256": "0dde4d822c3da7b5c89c952e3bb72d39f8ade658c43dfa284bb037f4654199e9"
   },
   "core/performance-012/Dockerfile": {
     "bytes": 5026,
@@ -924,8 +924,8 @@
     "sha256": "5b5bddd08325fa956ce8d5aa36c2b92ed3d14a3c833b9290b0258a977cdfca6e"
   },
   "integration/foundation-029/release.py": {
-    "bytes": 7138,
-    "sha256": "6dabb7b85392ef36244814a643a1bf06924c5c0dbba47d11b00f20f397612f1c"
+    "bytes": 7393,
+    "sha256": "8245d1babf20ecc3ebcdc921dc2683af80c19c37728eafa8c778db3e89f1f2c7"
   },
   "integration/foundation-029/spyder-foundation-029-arm64.yml": {
     "bytes": 933,

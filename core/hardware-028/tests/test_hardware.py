@@ -39,14 +39,38 @@ class Tests(unittest.TestCase):
         self.fail=True
         with self.assertRaises(Unavailable):self.h.request({'op':'audio.get'})
     def exchange(self,raw,uid):
+        # Queue the bounded test request before the broker can reject and close.
+        # The socket is real; the backend must never be called for a foreign UID.
         a,b=socket.socketpair()
+        calls=[]
+        def backend():
+            calls.append(True)
+            return self.h
         def worker():
-            with b:serve(b,uid,lambda:self.h)
-        th=threading.Thread(target=worker);th.start()
-        with a:
+            with b:serve(b,uid,backend)
+        with a,b:
+            a.settimeout(5)
             a.sendall(raw);a.shutdown(socket.SHUT_WR)
-            with a.makefile('rb') as f:r=json.loads(f.readline())
-        th.join(5);self.assertFalse(th.is_alive());return r
+            th=threading.Thread(target=worker);th.start()
+            try:
+                with a.makefile('rb') as f:reply=json.loads(f.readline())
+            finally:
+                th.join(6)
+            self.assertFalse(th.is_alive())
+            if uid!=os.getuid():self.assertEqual(calls,[])
+            return reply
+    def test_unauthorized_without_request(self):
+        a,b=socket.socketpair()
+        calls=[]
+        def backend():
+            calls.append(True)
+            raise AssertionError('Unauthorized backend access')
+        with a,b:
+            a.settimeout(1)
+            serve(b,os.getuid()+1,backend)
+            with a.makefile('rb') as f:reply=json.loads(f.readline())
+            self.assertFalse(reply['ok'])
+            self.assertEqual(calls,[])
     def test_peer(self):self.assertFalse(self.exchange(b'{"op":"status"}\n',os.getuid()+1)['ok'])
     def test_frame(self):self.assertFalse(self.exchange(b'x'*4097+b'\n',os.getuid())['ok'])
     def test_socket(self):self.assertTrue(self.exchange(b'{"op":"audio.get"}\n',os.getuid())['ok'])
