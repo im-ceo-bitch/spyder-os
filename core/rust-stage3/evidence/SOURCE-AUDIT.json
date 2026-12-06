@@ -1,0 +1,12 @@
+{
+  "stage2_unchanged_files": 501,
+  "stage3_rust_files": 9,
+  "stage3_glsl_files": 4,
+  "rust_source_bytes": 42399,
+  "glsl_source_bytes": 2574,
+  "rust_share_of_stage3_runtime_source_bytes": 94.28,
+  "rust_tests_declared": 14,
+  "legacy_runtime_replaced": false,
+  "s9_gpu_verified": false,
+  "flash_allowed": false
+}

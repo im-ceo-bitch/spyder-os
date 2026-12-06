@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_CANDIDATE_REVIEW_ONLY",
+  "previous_archive_sha256": "263d86b280823133030a00d6d42ac31a9140e98a73e049ce17fde8956cf09318",
+  "previous_files_verified": 479,
+  "foundation_029_manifest_files_verified": 291,
+  "historical_tests_passed": 79,
+  "historical_tests_skipped": 1,
+  "independent_reference_check": "PASS using system libsodium and Python cryptography, not Rust",
+  "imported_files_identical": 3,
+  "new_rust_tests_written": 8,
+  "new_rust_tests_executed": 0,
+  "rust_compilation": "NOT RUN: cargo/rustc absent; network DNS unavailable",
+  "arm64": "NOT RUN",
+  "dependency_lock": "chain registry entries preserved; cargo --locked validation pending",
+  "toml_yaml_python_syntax": "PASS",
+  "chain_finality_enabled": false,
+  "active_runtime_integration": false,
+  "physical_verified": false,
+  "flash_allowed": false
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "target": "SM-G960F/starlte",
+  "scope": "physical acceptance checklist; no results asserted",
+  "baseline": "devices/starlte/hardware-baseline.json",
+  "gates": {
+    "boot_and_recovery": {"state":"pending","evidence":"cold boot, reboot and recovery logs for exact candidate"},
+    "display": {"state":"pending","evidence":"DRM mode, repeated page flip, blank/unblank"},
+    "gpu": {"state":"pending","evidence":"Mali-G72 hardware renderer, no software fallback, sustained load and kernel logs"},
+    "touch": {"state":"pending","evidence":"mapped touch coordinates, suspend/resume"},
+    "sensors": {"state":"pending","evidence":"gyro/accelerometer axes, rate and timestamps"},
+    "wifi": {"state":"pending","evidence":"scan, connect, disconnect, reconnect after suspend"},
+    "bluetooth": {"state":"pending","evidence":"adapter power, pairing and reconnect"},
+    "power": {"state":"pending","evidence":"healthy battery, charger/fuel gauge, temperature and deep sleep/wake measurements"},
+    "storage": {"state":"pending","evidence":"exact partition sizes and non-destructive recovery plan"}
+  },
+  "physical_verified":false,
+  "flash_allowed":false
+}

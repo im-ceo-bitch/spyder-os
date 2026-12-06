@@ -1,0 +1,5 @@
+SPYDER MAJOR STAGE IV — REVIEW ONLY
+These executables are inactive candidates. The default Foundation 029 shell remains enabled.
+Do not flash this image or use it for private information. No hardware verification, secure boot,
+A/B slot mapping, authenticated chain finality, trusted rollback floor, or production OTA exists.
+The SDL preview is not an authenticated lock screen. Do not replace the default system service with it.

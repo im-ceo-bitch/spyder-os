@@ -1,0 +1,13 @@
+[Unit]
+Description=Spyder Rust candidate read-only IPC
+[Socket]
+ListenStream=/run/spyder-native-runtime.sock
+SocketUser=spyder
+SocketGroup=spyder
+SocketMode=0600
+Accept=yes
+MaxConnections=4
+Backlog=8
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

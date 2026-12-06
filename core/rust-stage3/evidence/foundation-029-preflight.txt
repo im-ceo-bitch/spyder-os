@@ -1,0 +1,67 @@
+PREFLIGHT: experience/design-024/test_design.py
+test_assets (__main__.DesignTests.test_assets) ... ok
+test_conflict_guard (__main__.DesignTests.test_conflict_guard) ... ok
+test_scale (__main__.DesignTests.test_scale) ... ok
+test_shared_pages (__main__.DesignTests.test_shared_pages) ... ok
+test_staging (__main__.DesignTests.test_staging) ... ok
+test_text_contrast (__main__.DesignTests.test_text_contrast) ... ok
+test_tokens_match (__main__.DesignTests.test_tokens_match) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.148s
+
+OK
+PREFLIGHT: platform/devices/samsung/starlte/input-025/tests/test_input.py
+test_ambiguous (__main__.InputTests.test_ambiguous) ... ok
+test_asset (__main__.InputTests.test_asset) ... ok
+test_bitmap (__main__.InputTests.test_bitmap) ... ok
+test_eglfs (__main__.InputTests.test_eglfs) ... ok
+test_framebuffer (__main__.InputTests.test_framebuffer) ... ok
+test_gpio (__main__.InputTests.test_gpio) ... ok
+test_invalid_path (__main__.InputTests.test_invalid_path) ... ok
+test_libinput (__main__.InputTests.test_libinput) ... ok
+test_linuxfb (__main__.InputTests.test_linuxfb) ... ok
+test_no_node (__main__.InputTests.test_no_node) ... ok
+test_nonchar (__main__.InputTests.test_nonchar) ... ok
+test_override (__main__.InputTests.test_override) ... ok
+test_permission (__main__.InputTests.test_permission) ... ok
+test_real_of_match (__main__.InputTests.test_real_of_match) ... ok
+test_spoof_name (__main__.InputTests.test_spoof_name) ... ok
+test_stage (__main__.InputTests.test_stage) ... ok
+test_truncated_asset (__main__.InputTests.test_truncated_asset) ... ok
+test_wrong_capabilities (__main__.InputTests.test_wrong_capabilities) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.124s
+
+OK
+PREFLIGHT: core/graphics-026/tests/test_graphics.py
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.044s
+
+OK
+PREFLIGHT: core/connectivity-027/tests/test_connectivity.py
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.043s
+
+OK
+PREFLIGHT: core/hardware-028/tests/test_hardware.py
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.047s
+
+OK
+PREFLIGHT: integration/foundation-029/tests/test_release.py
+...s...
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK (skipped=1)
+{
+  "verified_sources": 291,
+  "source_stage": true,
+  "python_suites": 6,
+  "physical_verified": false
+}

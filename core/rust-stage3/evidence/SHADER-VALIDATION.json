@@ -1,0 +1,21 @@
+{
+  "shader_programs_linked": 2,
+  "blur_outside": 0,
+  "blur_inside": 80,
+  "parallax_before": [
+    133,
+    25,
+    51,
+    255
+  ],
+  "parallax_after": [
+    129,
+    25,
+    50,
+    255
+  ],
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "4.5 (Compatibility Profile) Mesa 25.0.7-2",
+  "physical_verified": false,
+  "rust_executable_tested": false
+}

@@ -1,0 +1,22 @@
+{
+  "source_archive": "kepler-blockchain-main 2.zip",
+  "source_archive_sha256": "5a000ddecebe489931f07da88f4aac08bb1c3d95d4cf84cd410aa5799adea09e",
+  "source_version": "0.5.2",
+  "files": [
+    {
+      "source": "src/crypto.rs",
+      "destination": "src/crypto.rs",
+      "sha256": "7d6522324f32a3d6e24cd38147632ca43873335b00b17adb224b9a7d8f83a169"
+    },
+    {
+      "source": "src/codec.rs",
+      "destination": "src/codec.rs",
+      "sha256": "7b161852d361d06dedcc0f8bdbfd571ac336a4e217e2a0a232a47224c0c75771"
+    },
+    {
+      "source": "src/address.rs",
+      "destination": "src/address.rs",
+      "sha256": "30395a5b3b760e5df242ba7f9a275a5d59902cbec43f4d4197a9b4e18879e4bc"
+    }
+  ]
+}

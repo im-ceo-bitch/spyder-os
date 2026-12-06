@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "foundation_029_tests_run": 80,
+  "foundation_029_tests_passed": 79,
+  "foundation_029_tests_skipped": 1,
+  "stage3_baseline_files_verified": 529,
+  "foundation_029_manifest_files_verified": 291,
+  "independent_public_test_fixture_signatures_verified": 4,
+  "stage2_independent_reference_verified": true,
+  "swift_syntax_parse": true,
+  "swift_macos_typecheck_build": false,
+  "shell_syntax_parse": true,
+  "yaml_toml_parse": true,
+  "rust_compiled": false,
+  "rust_tests_run": false,
+  "docker_rootfs_built": false,
+  "physical_verified": false,
+  "flash_allowed": false,
+  "ota_install_enabled": false,
+  "default_shell_replaced": false,
+  "notes": "Cargo/rustc and Docker unavailable; macOS SDK not available. Swift parser on Linux only."
+}

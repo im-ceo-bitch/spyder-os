@@ -1,0 +1,18 @@
+{
+  "schema":1,
+  "status":"SOURCE_CANDIDATE_REVIEW_ONLY",
+  "legacy_manifest_verified":291,
+  "legacy_regression_suites":6,
+  "legacy_regression_tests_passed":79,
+  "legacy_regression_tests_skipped":1,
+  "static_python_toml_json_yaml_shell_checks":"passed",
+  "package_mechanics":"passed with dummy /bin/true only; no dummy binary included",
+  "cargo_available":false,
+  "rust_compilation":"not run",
+  "new_rust_tests":"not run",
+  "arm64_build":"not run",
+  "systemd_runtime":"not run",
+  "physical_verified":false,
+  "flash_allowed":false,
+  "blockers":["No rustc/cargo in local environment; apt DNS resolution failed","No device or validated hardware boot environment","Legacy Python/QML controls remain active"]
+}

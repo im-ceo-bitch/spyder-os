@@ -1,0 +1,25 @@
+[package]
+name = "spyder-experience"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+publish = false
+
+[workspace]
+
+[features]
+default = []
+native-preview = []
+
+[dependencies]
+spyder-foundation = { path = "../.." }
+spyder-native-hal = { path = "../rust-stage1/hal" }
+
+[[bin]]
+name = "spyder-experience-preview"
+path = "src/bin/preview.rs"
+required-features = ["native-preview"]
+
+[profile.release]
+lto = true
+codegen-units = 1

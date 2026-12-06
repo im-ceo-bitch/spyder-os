@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "foundation_029_verified_files": 291,
+  "candidate_source": {
+    "files": {
+      "Rust": 5
+    },
+    "bytes": {
+      "Rust": 23304
+    },
+    "nonblank_lines_including_comments": {
+      "Rust": 517
+    },
+    "rust_percent_by_lines": 100.0
+  },
+  "legacy_and_candidate_source": {
+    "files": {
+      "Rust": 5,
+      "Python": 16,
+      "QML": 14,
+      "JavaScript": 3,
+      "Shell": 1,
+      "C/C++ header": 4,
+      "C++": 1
+    },
+    "bytes": {
+      "Rust": 23304,
+      "Python": 42270,
+      "QML": 59571,
+      "JavaScript": 6832,
+      "Shell": 2108,
+      "C/C++ header": 8877,
+      "C++": 8545
+    },
+    "nonblank_lines_including_comments": {
+      "Rust": 517,
+      "Python": 668,
+      "QML": 929,
+      "JavaScript": 72,
+      "Shell": 43,
+      "C/C++ header": 160,
+      "C++": 163
+    },
+    "rust_percent_by_lines": 20.26
+  },
+  "candidate_meets_90_percent": true,
+  "major_release_ready": false,
+  "physical_verified": false,
+  "flash_allowed": false,
+  "note": "Candidate proportion does not establish migration of the existing OS. Legacy roots remain active in Foundation 029."
+}

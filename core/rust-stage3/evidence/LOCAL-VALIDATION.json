@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_CANDIDATE_REVIEW_ONLY",
+  "previous_files_unchanged": 501,
+  "foundation_preflight_passed": 79,
+  "foundation_preflight_skipped": 1,
+  "glsl_linked_programs": 2,
+  "glsl_blur_pixel_gate": "passed",
+  "glsl_parallax_pixel_gate": "passed",
+  "gl_renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "cargo_available": false,
+  "rustc_available": false,
+  "rust_compiled": false,
+  "rust_tests_run": false,
+  "native_preview_run": false,
+  "physical_verified": false,
+  "flash_allowed": false,
+  "ci_run": false
+}
