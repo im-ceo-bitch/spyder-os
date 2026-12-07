@@ -57,24 +57,40 @@ def main(root):
         meta = json.loads(file(root, report).read_text())
         require(meta.get('flash_allowed') is False and meta.get('hardware_verified') is False, f'Unexpected review policy: {report}')
     file(root, 'build-info.txt')
-    boot = root / 'hardware-003'
-    report = json.loads(file(root, 'hardware-003/validation.json').read_text())
-    require(report.get('flash_allowed') is False and report.get('physical_boot_verified') is False and report.get('kernel_rebuilt') is True, 'Invalid Hardware 003 boot policy')
-    require(report.get('profile') == 'hardware-003-usb-review', 'Wrong hardware profile')
-    expected = file(root, 'hardware-003/starlte-container-003-usb-REVIEW-ONLY.bin')
-    require(digest(expected) == report['container_sha256'] and expected.stat().st_size == report['container_bytes'], 'Boot container mismatch')
-    for line in file(root, 'hardware-003/SHA256SUMS.txt').read_text().splitlines():
-        m = re.fullmatch(r'([a-f0-9]{64})  ([A-Za-z0-9._+-]+)', line)
-        require(m is not None, 'Invalid boot checksum record')
-        require(digest(file(root, 'hardware-003/' + m[2])) == m[1], 'Boot checksum mismatch')
+    import subprocess, os
+    repo = Path(__file__).resolve().parents[2]
+    boot_reports = {}
+    for variant, profile in (('005','hardware-005-touch-power-review'),('006','hardware-006-cpufreq-review'),('007','hardware-007-gpu-review')):
+        prefix = 'hardware-'+variant+'/'
+        report = json.loads(file(root, prefix+'validation.json').read_text())
+        require(report.get('flash_allowed') is False and report.get('physical_boot_verified') is False and report.get('kernel_rebuilt') is True, 'Invalid hardware boot policy')
+        require(report.get('profile') == profile, 'Wrong hardware profile')
+        expected = file(root, prefix+f'starlte-container-{variant}-REVIEW-ONLY.bin')
+        require(digest(expected) == report['container_sha256'] and expected.stat().st_size == report['container_bytes'], 'Boot container mismatch')
+        seen = set()
+        for line in file(root, prefix+'SHA256SUMS.txt').read_text().splitlines():
+            m = re.fullmatch(r'([a-f0-9]{64})  ([A-Za-z0-9._+-]+)', line)
+            require(m is not None and m[2] not in seen, 'Invalid or duplicate boot checksum record')
+            seen.add(m[2])
+            require(digest(file(root, prefix+m[2])) == m[1], 'Boot checksum mismatch')
+        required = {'validation.json', expected.name, 'starlte.dtb.review-only', 'initramfs.cpio.gz', 'kernel.config','bsp-manifest.json','patched-drivers.sha256','starlte.dts','build.log'}
+        require(seen == required, 'Boot artifact inventory mismatch')
+        config = file(root,prefix+'kernel.config'); dtb=file(root,prefix+'starlte.dtb.review-only')
+        require(digest(config)==report['kernel_config_sha256'], 'Kernel config not bound to BOOT manifest')
+        subprocess.run([sys.executable,str(repo/'platform/boot/hardware-005/profile.py'),'verify',str(config),str(dtb)], env=dict(os.environ,SPYDER_HW_VARIANT=variant),check=True)
+        args=subprocess.check_output(['fdtget','-t','s',str(dtb),'/chosen','bootargs'],text=True).strip().split()
+        require(('maxcpus=8' if variant=='006' else 'maxcpus=1') in args and 'cpuidle.off=1' in args and not any(a.startswith('initcall_blacklist=') for a in args),'Boot arguments mismatch')
+        boot_reports[variant]={'profile':profile,'sha256':report['container_sha256'],'kernel_config_sha256':report['kernel_config_sha256'],'physical_verified':False}
     # Validate the new report directly against the packaged image, not source-only claims.
     import subprocess
     evidence = subprocess.run(['debugfs','-R','cat /usr/local/lib/spyder/hardware-evidence.sh',str(root/'spyder-rootfs.ext4')],check=True,capture_output=True).stdout
     require(evidence == (Path(__file__).resolve().parents[2]/'integration/activation-002/overlay/hardware-evidence.sh').read_bytes(), 'Hardware 004 evidence script mismatch')
-    for name in ('CPU frequency policies','CPU idle states','Sleep and wake','Display and GPU','Thermal zones'):
+    for name in ('CPU frequency policies','CPU idle states','Sleep and wake','Display and GPU','Thermal zones','Graphics driver binding','Display backlight interface','Service restart counters'):
         require(name.encode() in evidence, 'Missing capability section: '+name)
-    stability = {'schema':1,'status':'HARDWARE_004_REVIEW_ONLY','kernel_profile':'hardware-003-usb-review','hardware_verified':False,'flash_allowed':False,'deep_suspend_approved':False,'gpu_verified':False,'cpufreq_verified':False,'cpuidle_verified':False,'poweroff_verified':False,'touch_verified':False,'usb_independence_verified':False,'rootfs_sha256':entries['spyder-rootfs.ext4']['sha256'],'evidence_script_sha256':hashlib.sha256(evidence).hexdigest()}
-    (root/'stability-004.json').write_text(json.dumps(stability,indent=2)+'\n')
+    stability = {'schema':2,'status':'HARDWARE_005_006_REVIEW_ONLY','boot_candidates':{k:v for k,v in boot_reports.items() if k in ('005','006')},'kernel_rebuilt':True,'hardware_verified':False,'flash_allowed':False,'deep_suspend_approved':False,'gpu_verified':False,'cpufreq_verified':False,'cpuidle_verified':False,'poweroff_verified':False,'touch_verified':False,'usb_independence_verified':False,'rootfs_sha256':entries['spyder-rootfs.ext4']['sha256'],'evidence_script_sha256':hashlib.sha256(evidence).hexdigest()}
+    (root/'stability-006.json').write_text(json.dumps(stability,indent=2)+'\n')
+    reliability={'schema':1,'status':'GRAPHICS_007_RELIABILITY_008_REVIEW_ONLY','gpu_candidate':boot_reports['007'],'hardware_verified':False,'flash_allowed':False,'panel_power_verified':False,'fps_verified':False,'supervisor_hardware_verified':False,'rootfs_sha256':entries['spyder-rootfs.ext4']['sha256']}
+    (root/'stability-008.json').write_text(json.dumps(reliability,indent=2)+'\n')
     print(json.dumps({'verified_manifest_files': len(entries), 'verified_arm64_binaries': len(checked), 'flash_allowed': False, 'hardware_verified': False}, indent=2))
 
 if __name__ == '__main__':

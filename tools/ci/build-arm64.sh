@@ -21,6 +21,10 @@ phase 'Compile and test core' bash tools/ci/compile-core.sh
 phase 'Compile and test activation' bash tools/ci/compile-activation.sh
 phase 'Runtime and graphics smoke tests' bash tools/ci/smoke.sh
 phase 'Assemble and verify ARM64 RootFS' bash tools/ci/package-rootfs.sh "$out"
-phase 'Build Hardware 003 kernel and boot candidate' bash tools/ci/build-hardware-003.sh "$out"
+phase 'Build Hardware 005, 006 and 007 kernel candidates' bash tools/ci/build-hardware-005.sh "$out"
 phase 'Final artifact verification' /usr/bin/python3 tools/ci/verify-artifact.py "$out"
+phase 'Release 009 inventory' /usr/bin/python3 updates/release-009/release.py inventory "$out"
+install -m644 updates/release-009/release.py "$out/release-review.py"
+install -m644 updates/release-009/recovery_backup.py "$out/recovery-backup.py"
+install -m644 updates/release-009/README.ru.md "$out/RELEASE-009.ru.md"
 printf 'ARM64 REVIEW artifact ready: %s\n' "$out"

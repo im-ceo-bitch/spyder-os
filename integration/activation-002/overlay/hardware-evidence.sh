@@ -18,6 +18,7 @@ mv -f "$out/current.new" "$out/current.txt"
 # Keep an independent, bounded capability report. A node's presence is not a physical test.
 {
  printf 'kernel='; uname -r
+ printf '\n-- CPU topology --\n'; cat /sys/devices/system/cpu/online /sys/devices/system/cpu/possible 2>/dev/null || true
  printf '\n-- CPU frequency policies --\n'
  for p in /sys/devices/system/cpu/cpufreq/policy*; do
    [ -d "$p" ] || continue
@@ -37,6 +38,10 @@ mv -f "$out/current.new" "$out/current.txt"
  for k in state mem_sleep wakeup_count; do
    if [ -r "/sys/power/$k" ]; then printf '%s=' "$k"; cat "/sys/power/$k"; fi
  done
+ printf '\n-- Suspend statistics --\n'
+ for k in success fail failed_freeze failed_prepare failed_suspend failed_suspend_noirq failed_resume failed_resume_noirq last_failed_dev last_failed_errno last_failed_step; do
+   if [ -r "/sys/power/suspend_stats/$k" ]; then printf '%s=' "$k"; cat "/sys/power/suspend_stats/$k"; fi
+ done
  printf '\n-- Display and GPU --\n'
  ls -l /dev/dri /sys/class/drm /sys/class/graphics 2>/dev/null || true
  for p in /sys/class/graphics/fb*; do
@@ -44,6 +49,28 @@ mv -f "$out/current.new" "$out/current.txt"
    for k in name virtual_size bits_per_pixel blank; do
      if [ -r "$p/$k" ]; then printf '%s/%s=' "${p##*/}" "$k"; cat "$p/$k"; fi
    done
+ done
+ printf '\n-- Graphics driver binding --\n'
+ for p in /sys/class/drm/renderD* /sys/class/drm/card[0-9]; do
+   [ -d "$p" ] || continue
+   printf '%s driver=' "${p##*/}"; readlink "$p/device/driver" || true
+ done
+ for p in /sys/class/devfreq/*; do
+   [ -d "$p" ] || continue
+   for k in name governor cur_freq min_freq max_freq; do
+     if [ -r "$p/$k" ]; then printf '%s/%s=' "${p##*/}" "$k"; cat "$p/$k"; fi
+   done
+ done
+ printf '\n-- Display backlight interface --\n'
+ for p in /sys/class/backlight/*; do
+   [ -d "$p" ] || continue
+   for k in type brightness actual_brightness max_brightness bl_power; do
+     if [ -r "$p/$k" ]; then printf '%s/%s=' "${p##*/}" "$k"; cat "$p/$k"; fi
+   done
+ done
+ printf '\n-- Service restart counters --\n'
+ for unit in spyder-shell.service spyder-device-lifecycle.service; do
+   systemctl show "$unit" --property=Id,ActiveState,SubState,NRestarts,Result --no-pager 2>/dev/null || true
  done
  printf '\n-- Thermal zones --\n'
  for p in /sys/class/thermal/thermal_zone*; do

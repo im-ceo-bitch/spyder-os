@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+mod ota009;
 use spyder_update_review::{read_bounded, Bundle, LocalPolicy, Model, MAX_BUNDLE, MAX_HEADER, Result};
 use std::{fs::{self, File, OpenOptions}, io::{self, Write}, os::unix::fs::{DirBuilderExt, OpenOptionsExt}, path::Path, process::{Command, Stdio, ExitCode}};
 fn regular(path: &Path, max: usize) -> Result<Vec<u8>> {
@@ -22,6 +23,7 @@ fn write_new(dir: &Path,name: &str, bytes: &[u8]) -> io::Result<()> {
 }
 fn run() -> Result<()> {
     let a:Vec<String>=std::env::args().skip(1).collect();
+    if matches!(a.first().map(String::as_str), Some("ota-check" | "ota-stage")) { return ota009::run(&a); }
     let [op,source,policy,now,floor,rest @ ..]=a.as_slice() else {return Err("usage: spyder-update-review verify|simulate|stage|fetch-stage SOURCE POLICY REVIEW_UNIX_TIME INSTALLED_VERSION [NEW_REVIEW_DIR]".into());};
     if !matches!(op.as_str(),"verify"|"simulate"|"stage"|"fetch-stage") || (matches!(op.as_str(),"stage"|"fetch-stage") && rest.len()!=1) || (matches!(op.as_str(),"verify"|"simulate") && !rest.is_empty()) {return Err("invalid operation or arguments".into());}
     let local:LocalPolicy=serde_json::from_slice(&regular(Path::new(policy),MAX_HEADER)?).map_err(err)?;

@@ -11,6 +11,7 @@ spyder-trust-candidate = { path = "../../security/rust-stage2" }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 hex = "0.4.3"
+sha2 = "0.10.8"
 
 [dev-dependencies]
 ed25519-dalek = "2.2.0"

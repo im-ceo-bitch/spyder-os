@@ -1,7 +1,7 @@
 # Context is assembled by the CI script. Base is Foundation 029's validated smoke image.
 ARG BASE_IMAGE=spyder-stage4-base:local
 FROM ${BASE_IMAGE} AS candidate
-RUN test "$(dpkg --print-architecture)" = arm64 && apt-get update && apt-get install -y --no-install-recommends libsdl2-2.0-0 libgl1 libgles2 libegl1 libgbm1 libsodium23 curl ca-certificates kmod && rm -rf /var/lib/apt/lists/*
+RUN test "$(dpkg --print-architecture)" = arm64 && apt-get update && apt-get install -y --no-install-recommends libsdl2-2.0-0 libgl1 libgles2 libegl1 libgbm1 libsodium23 curl ca-certificates kmod util-linux && rm -rf /var/lib/apt/lists/*
 COPY bin/ /opt/spyder-major-review/bin/
 COPY REVIEW-ONLY.txt /opt/spyder-major-review/REVIEW-ONLY.txt
 RUN set -eu; for b in /opt/spyder-major-review/bin/*; do test -x "$b"; ldd "$b" > /tmp/ldd.txt; if grep -q 'not found' /tmp/ldd.txt; then cat /tmp/ldd.txt; exit 1; fi; done; rm /tmp/ldd.txt; dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > /usr/local/lib/spyder/packages.tsv
@@ -14,6 +14,7 @@ RUN set -eux; install -Dm755 /opt/spyder-major-review/bin/spyder-native-runtime 
     install -Dm644 /tmp/activation/spyder-shell-mode /etc/spyder-shell-mode; \
     mkdir -p /etc/systemd/system/sockets.target.wants; ln -s ../spyder-native-runtime.socket /etc/systemd/system/sockets.target.wants/spyder-native-runtime.socket; \
     install -Dm644 /tmp/activation/spyder-device-lifecycle.service /etc/systemd/system/spyder-device-lifecycle.service; \
+    install -Dm755 /tmp/activation/spyder-resume.sh /usr/lib/systemd/system-sleep/spyder-resume; \
     install -Dm644 /tmp/activation/logind-spyder.conf /etc/systemd/logind.conf.d/90-spyder-device.conf; \
     install -Dm644 /tmp/activation/idle-seconds /etc/spyder-device/idle-seconds; \
     install -Dm644 /tmp/activation/lifecycle-shell.conf /etc/systemd/system/spyder-shell.service.d/lifecycle.conf; \
@@ -27,7 +28,13 @@ RUN set -eux; install -Dm755 /opt/spyder-major-review/bin/spyder-native-runtime 
     install -Dm755 /tmp/activation/usb-diagnostics.sh /usr/local/lib/spyder/usb-diagnostics.sh; \
     install -Dm644 /tmp/activation/usb-diagnostics.service /etc/systemd/system/spyder-usb-diagnostics.service; \
     ln -s ../spyder-usb-diagnostics.service /etc/systemd/system/multi-user.target.wants/spyder-usb-diagnostics.service; \
+    install -Dm644 /tmp/activation/spyder-update-template.service /etc/systemd/system/spyder-update@.service; \
+    install -Dm755 /tmp/activation/update-review.sh /usr/local/lib/spyder/update-review.sh; \
+    install -d -m0700 /etc/spyder-update /var/lib/spyder-update /var/lib/spyder-update/staging; \
+    test ! -e /etc/spyder-update/config.json; \
     test ! -e /etc/spyder-device/suspend-approved && test ! -e /etc/spyder-device/poweroff-approved && test ! -e /etc/spyder-device/reboot-approved && test ! -e /etc/spyder-device/usb-diagnostics-enabled; \
+    rm -f /etc/systemd/system/multi-user.target.wants/spyder-boot-smoke.service; \
+    ln -sfn /dev/null /etc/systemd/system/spyder-boot-smoke.service; \
     rm -rf /tmp/activation
 # This is still a review-only image; the lock preview is NOT authentication.
 FROM candidate AS validate

@@ -1,0 +1,23 @@
+[Unit]
+Description=Spyder signed update review (%i)
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/spyder/update-review.sh %i
+RuntimeDirectory=spyder-update
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+StateDirectory=spyder-update
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+TimeoutStartSec=3900

@@ -14,8 +14,13 @@ for name in ('spyder-framebuffer-shell','spyder-device-lifecycle'):
 for name,target in {'spyder-device-lifecycle.service':'/etc/systemd/system/spyder-device-lifecycle.service','logind-spyder.conf':'/etc/systemd/logind.conf.d/90-spyder-device.conf','idle-seconds':'/etc/spyder-device/idle-seconds','lifecycle-shell.conf':'/etc/systemd/system/spyder-shell.service.d/lifecycle.conf','input-report-timer.conf':'/etc/systemd/system/spyder-input-report.timer.d/lifecycle.conf'}.items():verify(target,(root/'overlay'/name).read_bytes())
 assert b'Fast link dest: "../spyder-device-lifecycle.service"' in cmd('stat /etc/systemd/system/multi-user.target.wants/spyder-device-lifecycle.service')
 for name,target in {'journal-hardware.conf':'/etc/systemd/journald.conf.d/99-spyder-hardware.conf','hardware-evidence.sh':'/usr/local/lib/spyder/hardware-evidence.sh','hardware-evidence.service':'/etc/systemd/system/spyder-hardware-evidence.service','usb-diagnostics.sh':'/usr/local/lib/spyder/usb-diagnostics.sh','usb-diagnostics.service':'/etc/systemd/system/spyder-usb-diagnostics.service'}.items(): verify(target,(root/'overlay'/name).read_bytes())
+verify('/usr/lib/systemd/system-sleep/spyder-resume',(root/'overlay/spyder-resume.sh').read_bytes())
+assert b'Fast link dest: "/dev/null"' in cmd('stat /etc/systemd/system/spyder-boot-smoke.service')
 for marker in ('suspend-approved','poweroff-approved','reboot-approved','usb-diagnostics-enabled'): assert not cat('/etc/spyder-device/'+marker)
 assert not cat('/etc/spyder-device/suspend-approved')
+verify('/etc/systemd/system/spyder-update@.service',(root/'overlay/spyder-update-template.service').read_bytes())
+verify('/usr/local/lib/spyder/update-review.sh',(root/'overlay/update-review.sh').read_bytes())
+assert not cat('/etc/spyder-update/config.json')
 verify('/opt/spyder-major-review/device-smoke.txt',b'ACTIVATION_002_CONTAINER_PROBE_OK\n')
 report={'schema':1,'status':'ACTIVATION_002_REVIEW_ONLY','binaries_sha256':sha,'lifecycle_enabled':True,'native_framebuffer_fallback':True,'hardware_verified':False,'deep_suspend_approved':False,'poweroff_verified':False,'touch_verified':False,'usb_independence_verified':False,'flash_allowed':False,'ota_install_enabled':False,'kernel_rebuilt':False}
 (out/'activation-002.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

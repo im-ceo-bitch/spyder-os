@@ -321,6 +321,7 @@ dependencies = [
  "hex",
  "serde",
  "serde_json",
+ "sha2",
  "spyder-trust-candidate",
 ]
 
