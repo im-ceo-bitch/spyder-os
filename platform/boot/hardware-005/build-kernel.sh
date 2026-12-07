@@ -23,6 +23,14 @@ python3 "$repo/platform/boot/hardware-005/harden-acpm.py" "$work/drivers/soc/sam
 if [[ "$SPYDER_HW_VARIANT" == 007 ]]; then
   python3 "$repo/platform/boot/hardware-005/limit-gpu.py" "$work/drivers/soc/samsung/s9p-g3d.c"
 fi
+if [[ "$SPYDER_HW_VARIANT" == 013 ]]; then
+  python3 "$repo/platform/boot/display-013/harden-decon.py" "$work/drivers/gpu/drm/s9p/s9p-decon.c"
+fi
+if [[ "$SPYDER_HW_VARIANT" == 014 ]]; then
+  python3 "$repo/platform/boot/cpu-014/harden-cpufreq.py" "$work/drivers/cpufreq/s9p-cpufreq.c"
+  install -m644 "$repo/platform/boot/cpu-014/spyder-wfi.c" "$work/drivers/cpuidle/spyder-wfi.c"
+  printf '\nobj-$(CONFIG_CPU_IDLE) += spyder-wfi.o\n' >> "$work/drivers/cpuidle/Makefile"
+fi
 dts=$work/arch/arm64/boot/dts/exynos/exynos9810-starlte.dts
 # Replace existing starlte target (already registered by upstream).
 rm -- "$dts"
@@ -75,4 +83,11 @@ python3 "$repo/platform/boot/hardware-005/profile.py" verify "$out/candidate/ker
 git -C "$work" diff --binary > "$out/kernel-tracked-changes.patch"
 cp "$repo/third_party/exynos9810/provenance.json" "$out/candidate/vendor-provenance.json"
 sha256sum "$work/drivers/soc/samsung/s9p-acpm.c" "$work/drivers/cpufreq/s9p-cpufreq.c" "$work/drivers/soc/samsung/s9p-g3d.c" > "$out/candidate/patched-drivers.sha256"
-echo 'Hardware 005/006/007 review candidate. No permission to flash.'
+if [[ "$SPYDER_HW_VARIANT" == 013 ]]; then
+  sha256sum "$work/drivers/gpu/drm/s9p/s9p-decon.c" >> "$out/candidate/patched-drivers.sha256"
+fi
+if [[ "$SPYDER_HW_VARIANT" == 014 ]]; then
+  test -s "$out/build/drivers/cpuidle/spyder-wfi.o"
+  sha256sum "$work/drivers/cpuidle/spyder-wfi.c" >> "$out/candidate/patched-drivers.sha256"
+fi
+echo 'Hardware review candidate. No permission to flash.' 

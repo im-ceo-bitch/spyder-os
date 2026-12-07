@@ -26,21 +26,25 @@ class ProfileTests(unittest.TestCase):
         self.assertIn('<0x14060704 0x1>',d)
         self.assertIn('<0x11002008>',d)
         self.assertNotIn('s9p,dump-registers =',d)
-        for marker in (('DECON','WLAN') if p.VARIANT=='007' else ('GPU','DECON','WLAN')):
+        for marker in ({'007':('DECON','WLAN'),'013':('GPU','WLAN')}.get(p.VARIANT,('GPU','DECON','WLAN'))):
             self.assertIn(f'status = "disabled"; /* {marker}-STATUS */',d)
         for k in ('USB_DWC3','USB_GADGET','USB_CONFIGFS_ACM','TOUCHSCREEN_S6SY761'):
             self.assertIn(k,p.REQUIRED)
-        for k in ('CPU_IDLE','USB_CONFIGFS_MASS_STORAGE','DEVMEM'):
+        for k in ('USB_CONFIGFS_MASS_STORAGE','DEVMEM'):
             self.assertIn(k,p.DISABLED)
         self.assertFalse(set(p.REQUIRED)&set(p.DISABLED))
     def test_power_and_variant(self):
         self.assertIn('&poweroff {\n\tmask = <0x100>;\n\tvalue = <0>;',p.derive(base))
         self.assertIn('S9P_ACPM',p.REQUIRED)
-        self.assertIn('cpuidle.off=1',p.BOOTARGS)
+        self.assertEqual('cpuidle.off=1' in p.BOOTARGS,p.VARIANT!='014')
+        self.assertEqual('CPU_IDLE' in p.REQUIRED,p.VARIANT=='014')
         self.assertNotIn('initcall_blacklist',p.BOOTARGS)
         if p.VARIANT=='006':
             self.assertIn('CPU_FREQ',p.REQUIRED)
             self.assertIn('maxcpus=8',p.BOOTARGS)
+        elif p.VARIANT=='014':
+            self.assertIn('CPU_FREQ',p.REQUIRED)
+            self.assertIn('maxcpus=4 nr_cpus=4',p.BOOTARGS)
         else:
             self.assertIn('CPU_FREQ',p.DISABLED)
             self.assertIn('maxcpus=1',p.BOOTARGS)

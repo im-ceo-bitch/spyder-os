@@ -12,7 +12,7 @@ case "${1:-}" in
  start) ;;
  *) exit 2;;
 esac
-case "$(uname -r)" in *spyder-hardware-005-touch-power-review*|*spyder-hardware-006-cpufreq-review*|*spyder-hardware-007-gpu-review*) ;; *) exit 0;; esac
+case "$(uname -r)" in *spyder-hardware-005-touch-power-review*|*spyder-hardware-006-cpufreq-review*|*spyder-hardware-007-gpu-review*|*spyder-hardware-013-display-review*|*spyder-hardware-014-cpu-power-review*|*spyder-hardware-015-system-sleep-review*) ;; *) exit 0;; esac
 [ -f /etc/spyder-device/usb-diagnostics-enabled ]
 # Wait for one controller only; never steal a controller already owned by another gadget.
 i=0

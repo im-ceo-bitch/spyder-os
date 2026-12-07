@@ -10,7 +10,7 @@ class Tests(unittest.TestCase):
     def test_snapshot_framed_and_allowlisted(self):
         p=subprocess.run(['sh',str(SCRIPT),'snapshot'],capture_output=True,text=True,timeout=15,check=True)
         lines=p.stdout.splitlines();self.assertEqual(lines[0],'SPYDER_DIAG_V1 BEGIN');self.assertEqual(lines[-1],'SPYDER_DIAG_V1 END')
-        allowed={'kernel','uptime','spyder-shell.service','spyder-device-lifecycle.service','lifecycle','touch_name_observed','keys_name_observed','battery_capacity','battery_temp','battery_voltage_now'}
+        allowed={'kernel','uptime','spyder-shell.service','spyder-device-lifecycle.service','lifecycle','panel_fifo','touch_name_observed','keys_name_observed','battery_capacity','battery_temp','battery_voltage_now','cpu_transitions_enabled','cpu_transition_fault','cpu_pll_lock_timeouts','cpu_temp_little','sleep015_phase'}
         self.assertTrue(all(l.split('=',1)[0] in allowed for l in lines[1:-1]));self.assertLess(len(p.stdout),4096)
     def test_invalid_action(self):
         self.assertEqual(subprocess.run(['sh',str(SCRIPT),'shell'],capture_output=True).returncode,2)

@@ -25,6 +25,8 @@ listing=cmd('ls -p /etc/systemd/system/spyder-shell.service.d').decode()
 names={line.split('/')[5] for line in listing.splitlines() if line.startswith('/') and len(line.split('/'))>6}
 assert names-{'.','..'}=={'activation.conf','lifecycle.conf','performance.conf','zz-spyder-supervisor.conf'},listing
 verify('/usr/lib/systemd/system-sleep/spyder-resume',(root/'overlay/spyder-resume.sh').read_bytes())
+verify('/etc/systemd/sleep.conf.d/99-spyder-review.conf',(root/'overlay/sleep-015.conf').read_bytes())
+verify('/usr/local/lib/spyder/sleep-015.sh',(root/'overlay/sleep-015.sh').read_bytes())
 assert b'Fast link dest: "/dev/null"' in cmd('stat /etc/systemd/system/spyder-boot-smoke.service')
 for marker in ('suspend-approved','poweroff-approved','reboot-approved'): assert not cat('/etc/spyder-device/'+marker)
 assert not cat('/etc/spyder-device/suspend-approved')

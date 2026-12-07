@@ -10,7 +10,7 @@ def fixture(root):
     for v in r.VARIANTS:
         d=root/f'hardware-{v}';d.mkdir();p=d/f'starlte-container-{v}-REVIEW-ONLY.bin';p.write_bytes(b'ANDROID!'+v.encode());n2,h2=r.hash_file(p)
         (d/'validation.json').write_text(json.dumps(dict(flash_allowed=False,physical_boot_verified=False,kernel_rebuilt=True,container_bytes=n2,container_sha256=h2)))
-    for name in ('stability-006.json','stability-008.json'):(root/name).write_text(json.dumps(dict(flash_allowed=False,hardware_verified=False,rootfs_sha256=h)))
+    for name in ('stability-006.json','stability-008.json','display-013.json','cpu-014.json','sleep-015.json'):(root/name).write_text(json.dumps(dict(flash_allowed=False,hardware_verified=False,rootfs_sha256=h)))
     (root/'release-009.json').write_text(json.dumps(r.inventory(root)))
 
 class TestRelease(unittest.TestCase):

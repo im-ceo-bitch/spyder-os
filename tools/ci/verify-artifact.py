@@ -62,7 +62,7 @@ def main(root):
     import subprocess, os
     repo = Path(__file__).resolve().parents[2]
     boot_reports = {}
-    for variant, profile in (('005','hardware-005-touch-power-review'),('006','hardware-006-cpufreq-review'),('007','hardware-007-gpu-review')):
+    for variant, profile in (('005','hardware-005-touch-power-review'),('006','hardware-006-cpufreq-review'),('007','hardware-007-gpu-review'),('013','hardware-013-display-review'),('014','hardware-014-cpu-power-review'),('015','hardware-015-system-sleep-review')):
         prefix = 'hardware-'+variant+'/'
         report = json.loads(file(root, prefix+'validation.json').read_text())
         require(report.get('flash_allowed') is False and report.get('physical_boot_verified') is False and report.get('kernel_rebuilt') is True, 'Invalid hardware boot policy')
@@ -81,7 +81,9 @@ def main(root):
         require(digest(config)==report['kernel_config_sha256'], 'Kernel config not bound to BOOT manifest')
         subprocess.run([sys.executable,str(repo/'platform/boot/hardware-005/profile.py'),'verify',str(config),str(dtb)], env=dict(os.environ,SPYDER_HW_VARIANT=variant),check=True)
         args=subprocess.check_output(['fdtget','-t','s',str(dtb),'/chosen','bootargs'],text=True).strip().split()
-        require(('maxcpus=8' if variant=='006' else 'maxcpus=1') in args and 'cpuidle.off=1' in args and not any(a.startswith('initcall_blacklist=') for a in args),'Boot arguments mismatch')
+        require(('maxcpus=8' if variant=='006' else 'maxcpus=4' if variant=='014' else 'maxcpus=1') in args and ('cpuidle.off=1' in args)==(variant!='014') and not any(a.startswith('initcall_blacklist=') for a in args),'Boot arguments mismatch')
+        if variant=='014': require('nr_cpus=4' in args and not any(a.startswith('cpuidle.off=') for a in args),'CPU014 isolation args mismatch')
+        if variant=='015': require('mem_sleep_default=s2idle' in args and 'maxcpus=1' in args,'Sleep015 boot arguments mismatch')
         boot_reports[variant]={'profile':profile,'sha256':report['container_sha256'],'kernel_config_sha256':report['kernel_config_sha256'],'physical_verified':False}
     # Validate the new report directly against the packaged image, not source-only claims.
     import subprocess
@@ -93,7 +95,37 @@ def main(root):
     (root/'stability-006.json').write_text(json.dumps(stability,indent=2)+'\n')
     reliability={'schema':1,'status':'GRAPHICS_007_RELIABILITY_008_REVIEW_ONLY','gpu_candidate':boot_reports['007'],'hardware_verified':False,'flash_allowed':False,'panel_power_verified':False,'fps_verified':False,'supervisor_hardware_verified':False,'rootfs_sha256':entries['spyder-rootfs.ext4']['sha256']}
     (root/'stability-008.json').write_text(json.dumps(reliability,indent=2)+'\n')
-    print(json.dumps({'verified_manifest_files': len(entries), 'verified_arm64_binaries': len(checked), 'flash_allowed': False, 'hardware_verified': False}, indent=2))
+    require(b'Panel DCS FIFO state' in evidence, 'Missing Display 013 diagnostic section')
+    import importlib.util
+    patch=repo/'platform/boot/display-013/harden-decon.py'
+    spec=importlib.util.spec_from_file_location('decon013',patch); mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+    donor=repo/'third_party/exynos9810/src/gpu/drm/s9p/s9p-decon.c'
+    expected_driver=hashlib.sha256(mod.harden(donor.read_text()).encode()).hexdigest()
+    driver_rows=[line.split()[0] for line in file(root,'hardware-013/patched-drivers.sha256').read_text().splitlines() if line.endswith('/drivers/gpu/drm/s9p/s9p-decon.c')]
+    require(driver_rows==[expected_driver], 'Display 013 patched driver hash mismatch')
+    display = {'schema':1,'status':'DISPLAY_013_REVIEW_ONLY','display_candidate':boot_reports['013'],'rootfs_sha256':entries['spyder-rootfs.ext4']['sha256'],'hardware_verified':False,'flash_allowed':False,'panel_emission_verified':False,'panel_sleep_approved':False,'brightness_verified':False,'full_panel_init_implemented':False,'backup_profile':'005','decon_patched_source_sha256':expected_driver}
+    (root/'display-013.json').write_text(json.dumps(display,indent=2)+'\n')
+    def load_source_module(name, path):
+        spec=importlib.util.spec_from_file_location(name,path); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+    h=load_source_module('acpm014',repo/'platform/boot/hardware-005/harden-acpm.py')
+    c=load_source_module('cpu014',repo/'platform/boot/cpu-014/harden-cpufreq.py')
+    donor_cpu=repo/'third_party/exynos9810/src/cpufreq/s9p-cpufreq.c'
+    expected_cpu=hashlib.sha256(c.harden(h.cpufreq(donor_cpu.read_text())).encode()).hexdigest()
+    expected_wfi=digest(repo/'platform/boot/cpu-014/spyder-wfi.c')
+    rows=file(root,'hardware-014/patched-drivers.sha256').read_text().splitlines()
+    for suffix,sha in (('/drivers/cpufreq/s9p-cpufreq.c',expected_cpu),('/drivers/cpuidle/spyder-wfi.c',expected_wfi)):
+        require([line.split()[0] for line in rows if line.endswith(suffix)]==[sha], 'CPU014 patched driver hash mismatch: '+suffix)
+    require(b'CPU014 transition telemetry' in evidence,'Missing CPU014 evidence')
+    cpu={'schema':1,'status':'CPU_014_REVIEW_ONLY','candidate':boot_reports['014'],'rootfs_sha256':entries['spyder-rootfs.ext4']['sha256'],'hardware_verified':False,'flash_allowed':False,'cpufreq_verified':False,'wfi_verified':False,'deep_idle_approved':False,'deep_suspend_approved':False,'a55_max_khz':1150500,'m3_online_allowed':False,'cpu_voltage_writes':False,'transitions_enabled_by_default':False,'cpufreq_source_sha256':expected_cpu,'wfi_source_sha256':expected_wfi}
+    (root/'cpu-014.json').write_text(json.dumps(cpu,indent=2)+'\n')
+    sleep_files={'/usr/local/lib/spyder/sleep-015.sh':'sleep-015.sh','/etc/systemd/sleep.conf.d/99-spyder-review.conf':'sleep-015.conf'}
+    for target,source in sleep_files.items():
+        installed=subprocess.run(['debugfs','-R','cat '+target,str(root/'spyder-rootfs.ext4')],check=True,capture_output=True).stdout
+        require(installed==(repo/'integration/activation-002/overlay'/source).read_bytes(),'Sleep015 installed policy mismatch: '+target)
+    require(b'Sleep015 engineering status' in evidence,'Missing Sleep015 evidence')
+    sleep={'schema':1,'status':'SLEEP_015_REVIEW_ONLY','candidate':boot_reports['015'],'rootfs_sha256':entries['spyder-rootfs.ext4']['sha256'],'flash_allowed':False,'hardware_verified':False,'automatic_suspend_enabled':False,'device_test_verified':False,'s2idle_verified':False,'deep_suspend_approved':False,'rtc_wake_verified':False,'sleep_helper_sha256':digest(repo/'integration/activation-002/overlay/sleep-015.sh')}
+    (root/'sleep-015.json').write_text(json.dumps(sleep,indent=2)+'\n')
+    print(json.dumps({'verified_manifest_files' : len(entries), 'verified_arm64_binaries': len(checked), 'flash_allowed': False, 'hardware_verified': False}, indent=2))
 
 if __name__ == '__main__':
     main(Path(sys.argv[1]))

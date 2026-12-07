@@ -60,7 +60,7 @@ def prepare(build, adb, out, preflight, backup, pit=None):
     with contextlib.redirect_stdout(sys.stderr):
         backup.backup(adb, out/'backup')
     current = preflight.adb_query(adb)
-    if current['partitions'] != device['partitions']:
+    if current['partitions'] != device['partitions'] or current.get('serial_sha256') != device.get('serial_sha256'):
         raise ValueError('Recovery layout changed during preparation')
     if not current['battery']['preflight_range']:
         raise ValueError('Battery outside engineering preflight range after backup')

@@ -13,6 +13,23 @@ snapshot() {
     v=$(cat /run/spyder-device/state 2>/dev/null || true)
     case "$v" in awake|wake-display-unverified|screen-dark|blank-requested|wake-failed|suspend-requested|resume-hook-observed|power-action-unverified|power-action-failed|poweroff-requested|reboot-requested|menu|menu-off|menu-restart|diagnostics|input-resync|panel-blank-unavailable|display-stop-failed|menu-unavailable) ;; *) v=unknown;; esac
     printf 'lifecycle=%s\n' "$v"
+    panel=missing
+    for p in /sys/bus/platform/drivers/s9p-decon/*/spyder_panel_state; do
+        [ -r "$p" ] || continue
+        v=$(cat "$p" 2>/dev/null || true)
+        case "$v" in unobserved|on-fifo-complete|off-fifo-complete|command-failed) panel=$v;; *) panel=unknown;; esac
+        break
+    done
+    printf 'panel_fifo=%s\n' "$panel"
+    v=$(sed -n 's/^phase=//p' /var/lib/spyder-sleep-015/last.txt 2>/dev/null || true)
+    case "$v" in started|failed|cleanup-failed|returned-device-test|returned-s2idle-unverified) ;; *) v=unknown;; esac
+    printf 'sleep015_phase=%s\n' "$v"
+    for k in transitions_enabled transition_fault pll_lock_timeouts temp_little; do
+        v=$(cat "/sys/module/s9p_cpufreq/parameters/$k" 2>/dev/null || true)
+        case "$k:$v" in transition_fault:Y|transition_fault:N|transitions_enabled:Y|transitions_enabled:N) ;; transition_fault:*|transitions_enabled:*) v=unknown;; *) case "$v" in ''|*[!0-9-]*) v=unknown;; esac;; esac
+        [ "${#v}" -le 12 ] || v=unknown
+        printf 'cpu_%s=%s\n' "$k" "$v"
+    done
     touch=0; keys=0
     for d in /sys/class/input/event*/device; do
         [ -d "$d" ] || continue
@@ -38,7 +55,7 @@ case "${1:-}" in
     run) ;;
     *) exit 2;;
 esac
-case "$(uname -r)" in *spyder-hardware-005-touch-power-review*|*spyder-hardware-006-cpufreq-review*|*spyder-hardware-007-gpu-review*) ;; *) exit 0;; esac
+case "$(uname -r)" in *spyder-hardware-005-touch-power-review*|*spyder-hardware-006-cpufreq-review*|*spyder-hardware-007-gpu-review*|*spyder-hardware-013-display-review*|*spyder-hardware-014-cpu-power-review*|*spyder-hardware-015-system-sleep-review*) ;; *) exit 0;; esac
 [ -f /etc/spyder-device/usb-diagnostics-enabled ] || exit 0
 # Never open an arbitrary device. Host input is not read or interpreted.
 while :; do

@@ -35,7 +35,7 @@ def backup(adb,out):
                 need(p.wait(timeout=30)==0 and count==n,'Incomplete backup');f.flush();os.fsync(f.fileno())
             except BaseException:p.kill();p.wait();raise
         records[part]={'bytes':count,'sha256':h.hexdigest(),'path':target.name}
-    m={'schema':1,'model':model,'codename':device,'partitions':records,'flash_allowed':False,'restore_verified':False,'note':'Read-only snapshots; not a complete personal data backup or validated restore.'}
+    m={'schema':1,'model':model,'codename':device,'serial_sha256':hashlib.sha256(serial.encode()).hexdigest(),'partitions':records,'flash_allowed':False,'restore_verified':False,'note':'Read-only snapshots; not a complete personal data backup or validated restore.'}
     with (out/'backup.json').open('x') as f:json.dump(m,f,indent=2);f.flush();os.fsync(f.fileno())
     # No READY marker for partial reads or failed commands.
     (out/'BACKUP_READ_COMPLETE').write_text('Read complete, restore unverified.\n')

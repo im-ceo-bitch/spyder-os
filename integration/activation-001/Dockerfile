@@ -15,6 +15,9 @@ RUN set -eux; install -Dm755 /opt/spyder-major-review/bin/spyder-native-runtime 
     mkdir -p /etc/systemd/system/sockets.target.wants; ln -s ../spyder-native-runtime.socket /etc/systemd/system/sockets.target.wants/spyder-native-runtime.socket; \
     install -Dm644 /tmp/activation/spyder-device-lifecycle.service /etc/systemd/system/spyder-device-lifecycle.service; \
     install -Dm755 /tmp/activation/spyder-resume.sh /usr/lib/systemd/system-sleep/spyder-resume; \
+    install -Dm644 /tmp/activation/sleep-015.conf /etc/systemd/sleep.conf.d/99-spyder-review.conf; \
+    install -Dm755 /tmp/activation/sleep-015.sh /usr/local/lib/spyder/sleep-015.sh; \
+    install -d -m0700 /var/lib/spyder-sleep-015; \
     install -Dm644 /tmp/activation/logind-spyder.conf /etc/systemd/logind.conf.d/90-spyder-device.conf; \
     install -Dm644 /tmp/activation/idle-seconds /etc/spyder-device/idle-seconds; \
     install -Dm644 /tmp/activation/lifecycle-shell.conf /etc/systemd/system/spyder-shell.service.d/lifecycle.conf; \

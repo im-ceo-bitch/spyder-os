@@ -42,7 +42,7 @@ def digest(z, name, size, sha, magic, offset):
     return {'path':name, 'bytes':count, 'sha256':sha}
 
 def artifact(path, variant='005'):
-    require(variant in ('005','006','007'), 'Unknown profile')
+    require(variant in ('005','006','007','013','014','015'), 'Unknown profile')
     with zipfile.ZipFile(path) as z:
         names = z.namelist(); require(len(names) == len(set(names)), 'Duplicate archive names')
         m = meta(z,'manifest.json'); r = meta(z,'release-009.json'); a = meta(z,'activation-002.json')
@@ -76,7 +76,7 @@ def adb_query(adb):
         power[k] = shell('cat /sys/class/power_supply/battery/'+k)
     power['capacity'] = int(power['capacity']); power['temp'] = int(power['temp'])
     power['preflight_range'] = 60<=power['capacity']<=100 and 50<=power['temp']<=400 and power['health']=='Good'
-    return {'model':model,'codename':device,'partitions':out,'battery':power,'flash_allowed':False}
+    return {'model':model,'codename':device,'serial_sha256':hashlib.sha256(serial.encode()).hexdigest(),'partitions':out,'battery':power,'flash_allowed':False}
 
 def pit_units(raw, sizes):
     require(28<=len(raw)<=1024**2,'Invalid PIT length')
@@ -101,6 +101,7 @@ def backup_verify(directory, device):
     require(marker.is_file() and not marker.is_symlink(),'Incomplete backup: completion marker missing')
     m=json.loads(manifest.read_text(),object_pairs_hook=unique)
     require(m.get('schema')==1 and m.get('model')==device['model'] and m.get('codename')==device['codename'],'Backup target mismatch')
+    require(not device.get('serial_sha256') or m.get('serial_sha256')==device['serial_sha256'],'Backup device identity mismatch')
     require(set(m['partitions'])==set(PARTS),'Backup partition inventory mismatch')
     results={}
     for name in PARTS:
@@ -123,7 +124,7 @@ def assess(build,device,pit=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--build',type=Path); p.add_argument('--adb',type=Path);p.add_argument('--pit',type=Path);p.add_argument('--backup',type=Path);p.add_argument('--variant',default='005',choices=('005','006','007'))
+    p.add_argument('--build',type=Path); p.add_argument('--adb',type=Path);p.add_argument('--pit',type=Path);p.add_argument('--backup',type=Path);p.add_argument('--variant',default='005',choices=('005','006','007','013','014','015'))
     a=p.parse_args(); require(a.build or a.adb,'Provide --build and/or --adb');require(not (a.pit or a.backup) or a.adb,'PIT and backup checks require independent Recovery sizes')
     report={'schema':1,'flash_allowed':False}
     if a.build:report['build']=artifact(a.build,a.variant)

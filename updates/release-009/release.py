@@ -7,7 +7,7 @@ from cryptography.hazmat.primitives import serialization
 
 DOMAIN = b'SPYDER-SPU-REVIEW-V1\0'
 CATALOG_DOMAIN = b'SPYDER-OTA-REVIEW-009\0'
-VARIANTS = ('005','006','007')
+VARIANTS = ('005','006','007','013','014','015')
 LIMIT = 8 * 1024**3
 
 def require(ok, message):
@@ -44,7 +44,7 @@ def inventory(root):
         p=d/f'starlte-container-{v}-REVIEW-ONLY.bin';n,h=hash_file(p);require(n==r['container_bytes'] and h==r['container_sha256'] and n<=128*1024**2,'BOOT hash or size mismatch')
         with p.open('rb') as f:require(f.read(8)==b'ANDROID!','Not Android boot container')
         out['boot'][v]={'path':str(p.relative_to(root)),'size':n,'sha256':h}
-    for name in ('stability-006.json','stability-008.json'):
+    for name in ('stability-006.json','stability-008.json','display-013.json','cpu-014.json','sleep-015.json'):
         report=read_json(root/name);require(report.get('flash_allowed') is False and report.get('hardware_verified') is False and report.get('rootfs_sha256')==out['rootfs']['sha256'],'Wrong stability report')
     return out
 
