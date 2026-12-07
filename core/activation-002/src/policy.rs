@@ -8,7 +8,7 @@ impl Policy{
  if code==116&&value==1{self.pressed=Some(now);self.wake_seen=true;return Action::None;}
  if code==116&&value==0{let Some(start)=self.pressed.take()else{return Action::None};if self.off{return Action::ScreenOn;}if let Some((_,choice))=self.menu.take(){return match choice{Some(true)=>Action::PowerOff,Some(false)=>Action::Restart,None=>Action::Cancel};}if now.saturating_sub(start)>=1500{self.menu=Some((now.saturating_add(15000),None));return Action::Menu;}return Action::ScreenOff;}
  if value!=1||self.off{return Action::None;}
- if let Some((deadline,_))=self.menu{match code{115=>{self.menu=Some((deadline,Some(false)));return Action::SelectRestart;},114=>{self.menu=Some((deadline,Some(true)));return Action::SelectOff;},212|582=>{self.menu=None;return Action::Cancel;},_=>return Action::None;}}
+ if let Some((deadline,_))=self.menu{match code{115=>{self.menu=Some((deadline,Some(false)));return Action::SelectRestart;},114=>{self.menu=Some((deadline,Some(true)));return Action::SelectOff;},212|582=>{self.menu=None;return Action::Cancel;},_=>return Action::None,}}
  match code{115=>Action::VolumeUp,114=>Action::VolumeDown,212|582=>Action::Diagnostics,_=>Action::None}
  }
  pub fn idle(&self,now:u64,seconds:u64)->bool{seconds>0&&self.wake_seen&&!self.off&&self.menu.is_none()&&self.pressed.is_none()&&now.saturating_sub(self.last_activity)>=seconds.saturating_mul(1000)}

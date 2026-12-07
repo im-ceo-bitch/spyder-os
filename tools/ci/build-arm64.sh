@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Stable entrypoint contract v1: bash tools/ci/build-arm64.sh <absolute artifact directory>
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+[[ $# == 1 && "$1" = /* && ! -e "$1" ]] || { echo 'Expected new absolute artifact directory' >&2; exit 2; }
+out=$1
+: "${RUNNER_TEMP:?RUNNER_TEMP is required}" "${GITHUB_SHA:?GITHUB_SHA is required}" "${GITHUB_RUN_NUMBER:?GITHUB_RUN_NUMBER is required}" "${GITHUB_RUN_ATTEMPT:?GITHUB_RUN_ATTEMPT is required}"
+[[ $(uname -m) == aarch64 ]] || { echo 'Native ARM64 runner required' >&2; exit 1; }
+[[ ! -e spider-update.zip ]] || { echo 'Wait for ZIP Installer to commit the update and remove spider-update.zip, then rerun.' >&2; exit 1; }
+export PYTHONDONTWRITEBYTECODE=1 LIBGL_ALWAYS_SOFTWARE=1
+phase() {
+  local label=$1; shift
+  printf '::group::%s\n' "$label"
+  "$@"
+  printf '::endgroup::\n'
+}
+phase 'Restore historical audit inputs (disposable checkout only)' python3 tools/ci/restore-history.py
+phase 'Install dependencies' bash tools/ci/prepare-arm64.sh
+phase 'Historical and source integrity' bash tools/ci/audit.sh
+phase 'Compile and test core' bash tools/ci/compile-core.sh
+phase 'Compile and test activation' bash tools/ci/compile-activation.sh
+phase 'Runtime and graphics smoke tests' bash tools/ci/smoke.sh
+phase 'Assemble and verify ARM64 RootFS' bash tools/ci/package-rootfs.sh "$out"
+phase 'Final artifact verification' /usr/bin/python3 tools/ci/verify-artifact.py "$out"
+printf 'ARM64 REVIEW artifact ready: %s\n' "$out"
