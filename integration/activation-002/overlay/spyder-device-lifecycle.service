@@ -1,0 +1,35 @@
+[Unit]
+Description=Spyder physical buttons and device lifecycle (review)
+After=local-fs.target systemd-udevd.service systemd-logind.service
+Before=spyder-shell.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/opt/spyder-major-review/bin/spyder-device-lifecycle
+Restart=on-failure
+RestartSec=3
+User=root
+RuntimeDirectory=spyder-device
+RuntimeDirectoryMode=0755
+StateDirectory=spyder-device
+StateDirectoryMode=0700
+UMask=0022
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+ReadWritePaths=-/sys/class/graphics/fb0/blank
+# No raw block device access; explicit power/display and ALSA interfaces only.
+DevicePolicy=closed
+DeviceAllow=char-input r
+DeviceAllow=char-alsa rw
+CapabilityBoundingSet=
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

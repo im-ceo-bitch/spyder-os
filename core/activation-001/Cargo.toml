@@ -1,0 +1,31 @@
+[package]
+name = "spyder-activation"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+publish = false
+build = "build.rs"
+
+[workspace]
+
+[dependencies]
+spyder-experience = { path = "../rust-stage3" }
+spyder-native-runtime = { path = "../rust-stage1/runtime" }
+spyder-native-hal = { path = "../rust-stage1/hal" }
+
+[[bin]]
+name = "spyder-native-shell"
+path = "src/main.rs"
+
+[[bin]]
+name = "spyder-shell-supervisor"
+path = "src/supervisor.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[[bin]]
+name = "spyder-framebuffer-shell"
+path = "src/fb_main.rs"
