@@ -20,8 +20,16 @@ phase 'Historical and source integrity' bash tools/ci/audit.sh
 phase 'Compile and test core' bash tools/ci/compile-core.sh
 phase 'Compile and test activation' bash tools/ci/compile-activation.sh
 phase 'Runtime and graphics smoke tests' bash tools/ci/smoke.sh
+# Build hardware separately before the costly RootFS assembly. Never emit
+# a partial or falsely successful release artifact if any kernel fails.
+hardware_out="$RUNNER_TEMP/spyder-hardware-candidates"
+mkdir "$hardware_out"
+phase 'Build Hardware 005, 006 and 007 kernel candidates' bash tools/ci/build-hardware-005.sh "$hardware_out"
 phase 'Assemble and verify ARM64 RootFS' bash tools/ci/package-rootfs.sh "$out"
-phase 'Build Hardware 005, 006 and 007 kernel candidates' bash tools/ci/build-hardware-005.sh "$out"
+for variant in 005 006 007; do
+  mv "$hardware_out/hardware-$variant" "$out/"
+done
+rmdir "$hardware_out"
 phase 'Final artifact verification' /usr/bin/python3 tools/ci/verify-artifact.py "$out"
 phase 'Release 009 inventory' /usr/bin/python3 updates/release-009/release.py inventory "$out"
 install -m644 updates/release-009/release.py "$out/release-review.py"

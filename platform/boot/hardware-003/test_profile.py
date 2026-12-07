@@ -7,6 +7,13 @@ spec=importlib.util.spec_from_file_location('hardware003_profile',HERE/'profile.
 p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
 base=(p.REPO/'third_party/exynos9810/src/mainline-dts/exynos9810-star2lte.dts').read_text()
 class ProfileTests(unittest.TestCase):
+    def test_non_efi_framebuffer_contract(self):
+        self.assertIn('EFI',p.DISABLED)
+        self.assertIn('SYSFB_SIMPLEFB',p.DISABLED)
+        self.assertNotIn('SYSFB_SIMPLEFB',p.REQUIRED)
+        for name in ('OF','DRM_EXYNOS_BOOTFB','DRM_SYSFB_HELPER','DRM_FBDEV_EMULATION'):
+            self.assertIn(name,p.REQUIRED)
+        self.assertFalse(set(p.REQUIRED)&set(p.DISABLED))
     def test_board_and_touch(self):
         d=p.derive(base)
         self.assertIn('compatible = "samsung,starlte", "samsung,exynos9810";',d)

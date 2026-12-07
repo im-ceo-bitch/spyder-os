@@ -13,9 +13,25 @@ git -C "$src" fetch --depth=1 origin "$commit"
 git -C "$src" checkout --detach FETCH_HEAD
 test "$(git -C "$src" rev-parse HEAD)" = "$commit"
 export JOBS=4
+# Check all three actual resolved configs and compiled DTBs before compiling
+# any full kernel. Keep strict failure semantics, aggregate profile failures.
+failed=()
 for variant in 005 006 007; do
   export SPYDER_HW_VARIANT=$variant
   python3 platform/boot/hardware-005/test_profile.py
+  preflight="$RUNNER_TEMP/spyder-hardware-$variant-preflight"
+  if SPYDER_PREFLIGHT_ONLY=1 bash platform/boot/hardware-005/build-kernel.sh "$src" "$preflight"; then
+    rm -rf -- "$preflight/build"
+  else
+    failed+=("$variant")
+  fi
+done
+if ((${#failed[@]})); then
+  printf '::error::Hardware Kconfig/DT preflight failed: %s\n' "${failed[*]}" >&2
+  exit 1
+fi
+for variant in 005 006 007; do
+  export SPYDER_HW_VARIANT=$variant
   work="$RUNNER_TEMP/spyder-hardware-$variant-bsp"
   boot="$RUNNER_TEMP/spyder-hardware-$variant-boot"
   bash platform/boot/hardware-005/build-kernel.sh "$src" "$work"

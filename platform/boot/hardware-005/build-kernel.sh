@@ -55,7 +55,15 @@ python3 "$repo/tools/bsp_kconfig.py" "$out/requested.config" "$out/reviewed.conf
   --required "${required[@]}" ARM64_VA_BITS_48 ARM64_PA_BITS_48 \
   --disabled "${disabled[@]}" --watch TYPEC
 grep -Fxq "CONFIG_INITRAMFS_SOURCE=\"$out/early/initramfs.cpio\"" "$out/build/.config"
-make -C "$work" O="$out/build" -j"$jobs" Image exynos/exynos9810-starlte.dtb
+# Resolve and validate DT before the expensive Image build. This is a real
+# Kconfig/DTC check, not a synthetic configuration fixture.
+make -C "$work" O="$out/build" -j"$jobs" exynos/exynos9810-starlte.dtb
+python3 "$repo/platform/boot/hardware-005/profile.py" verify "$out/build/.config" "$out/build/arch/arm64/boot/dts/exynos/exynos9810-starlte.dtb"
+if [[ ${SPYDER_PREFLIGHT_ONLY:-0} == 1 ]]; then
+  echo "Hardware $SPYDER_HW_VARIANT Kconfig and DT preflight passed"
+  exit 0
+fi
+make -C "$work" O="$out/build" -j"$jobs" Image
 cp "$out/build/arch/arm64/boot/Image" "$out/candidate/Image"
 cp "$out/build/arch/arm64/boot/dts/exynos/exynos9810-starlte.dtb" "$out/candidate/starlte.dtb"
 cp "$out/build/.config" "$out/candidate/kernel.config"
