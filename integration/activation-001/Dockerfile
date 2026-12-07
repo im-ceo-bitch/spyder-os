@@ -1,7 +1,7 @@
 # Context is assembled by the CI script. Base is Foundation 029's validated smoke image.
 ARG BASE_IMAGE=spyder-stage4-base:local
 FROM ${BASE_IMAGE} AS candidate
-RUN test "$(dpkg --print-architecture)" = arm64 && apt-get update && apt-get install -y --no-install-recommends libsdl2-2.0-0 libgl1 libgles2 libegl1 libgbm1 libsodium23 curl ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN test "$(dpkg --print-architecture)" = arm64 && apt-get update && apt-get install -y --no-install-recommends libsdl2-2.0-0 libgl1 libgles2 libegl1 libgbm1 libsodium23 curl ca-certificates kmod && rm -rf /var/lib/apt/lists/*
 COPY bin/ /opt/spyder-major-review/bin/
 COPY REVIEW-ONLY.txt /opt/spyder-major-review/REVIEW-ONLY.txt
 RUN set -eu; for b in /opt/spyder-major-review/bin/*; do test -x "$b"; ldd "$b" > /tmp/ldd.txt; if grep -q 'not found' /tmp/ldd.txt; then cat /tmp/ldd.txt; exit 1; fi; done; rm /tmp/ldd.txt; dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > /usr/local/lib/spyder/packages.tsv
@@ -19,7 +19,15 @@ RUN set -eux; install -Dm755 /opt/spyder-major-review/bin/spyder-native-runtime 
     install -Dm644 /tmp/activation/lifecycle-shell.conf /etc/systemd/system/spyder-shell.service.d/lifecycle.conf; \
     install -Dm644 /tmp/activation/input-report-timer.conf /etc/systemd/system/spyder-input-report.timer.d/lifecycle.conf; \
     mkdir -p /etc/systemd/system/multi-user.target.wants; ln -s ../spyder-device-lifecycle.service /etc/systemd/system/multi-user.target.wants/spyder-device-lifecycle.service; \
-    test ! -e /etc/spyder-device/suspend-approved; \
+    install -Dm644 /tmp/activation/journal-hardware.conf /etc/systemd/journald.conf.d/99-spyder-hardware.conf; \
+    install -d -m2755 /var/log/journal; \
+    install -Dm755 /tmp/activation/hardware-evidence.sh /usr/local/lib/spyder/hardware-evidence.sh; \
+    install -Dm644 /tmp/activation/hardware-evidence.service /etc/systemd/system/spyder-hardware-evidence.service; \
+    ln -s ../spyder-hardware-evidence.service /etc/systemd/system/multi-user.target.wants/spyder-hardware-evidence.service; \
+    install -Dm755 /tmp/activation/usb-diagnostics.sh /usr/local/lib/spyder/usb-diagnostics.sh; \
+    install -Dm644 /tmp/activation/usb-diagnostics.service /etc/systemd/system/spyder-usb-diagnostics.service; \
+    ln -s ../spyder-usb-diagnostics.service /etc/systemd/system/multi-user.target.wants/spyder-usb-diagnostics.service; \
+    test ! -e /etc/spyder-device/suspend-approved && test ! -e /etc/spyder-device/poweroff-approved && test ! -e /etc/spyder-device/reboot-approved && test ! -e /etc/spyder-device/usb-diagnostics-enabled; \
     rm -rf /tmp/activation
 # This is still a review-only image; the lock preview is NOT authentication.
 FROM candidate AS validate

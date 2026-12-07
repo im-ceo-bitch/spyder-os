@@ -1,0 +1,14 @@
+[Unit]
+Description=Spyder USB CDC ACM review transport (opt-in, no shell)
+ConditionPathExists=/etc/spyder-device/usb-diagnostics-enabled
+After=local-fs.target sys-kernel-config.mount
+Wants=sys-kernel-config.mount
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/lib/spyder/usb-diagnostics.sh start
+ExecStop=/usr/local/lib/spyder/usb-diagnostics.sh stop
+TimeoutStartSec=25
+TimeoutStopSec=5
+[Install]
+WantedBy=multi-user.target

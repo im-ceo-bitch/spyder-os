@@ -10,7 +10,7 @@ pub fn discover()->Vec<Device>{
  let mut result=Vec::new();let Ok(entries)=fs::read_dir("/sys/class/input")else{return result};
  for e in entries.flatten().take(128){let name=e.file_name().to_string_lossy().into_owned();if !name.strip_prefix("event").map(|s|!s.is_empty()&&s.bytes().all(|c|c.is_ascii_digit())).unwrap_or(false){continue;}
  let p=e.path().join("device");let keys=read(p.join("capabilities/key"));let abs=read(p.join("capabilities/abs"));
- let kind=if read(p.join("name")).trim()=="gpio-keys"&&bit(&keys,116){Kind::Keys}else if bit(&read(p.join("properties")),1)&&((bit(&abs,53)&&bit(&abs,54))||(bit(&abs,0)&&bit(&abs,1)))&&p.canonicalize().ok().map(|q|q.ancestors().any(|a|read(a.join("of_node/compatible")).split('\0').any(|v|v=="samsung,s6sy761"))).unwrap_or(false){Kind::Touch}else{continue};
+ let kind=if matches!(read(p.join("name")).trim(),"gpio-keys"|"gpio_keys")&&bit(&keys,116){Kind::Keys}else if bit(&read(p.join("properties")),1)&&((bit(&abs,53)&&bit(&abs,54))||(bit(&abs,0)&&bit(&abs,1)))&&p.canonicalize().ok().map(|q|q.ancestors().any(|a|read(a.join("of_node/compatible")).split('\0').any(|v|v=="samsung,s6sy761") || (read(p.join("name")).trim()=="sec_touchscreen" && a.file_name().and_then(|n|n.to_str()).map(|n|n.ends_with("-0048")).unwrap_or(false) && q.to_string_lossy().contains("104b0000")))).unwrap_or(false){Kind::Touch}else{continue};
  let path=Path::new("/dev/input").join(&name);if !fs::symlink_metadata(&path).map(|m|m.file_type().is_char_device()).unwrap_or(false){continue;}
  if let Ok(file)=OpenOptions::new().read(true).custom_flags(0x800|0x20000).open(path){result.push(Device{file,kind,name});}}
  result.sort_by(|a,b|a.name.cmp(&b.name));result

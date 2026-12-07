@@ -21,5 +21,6 @@ phase 'Compile and test core' bash tools/ci/compile-core.sh
 phase 'Compile and test activation' bash tools/ci/compile-activation.sh
 phase 'Runtime and graphics smoke tests' bash tools/ci/smoke.sh
 phase 'Assemble and verify ARM64 RootFS' bash tools/ci/package-rootfs.sh "$out"
+phase 'Build Hardware 003 kernel and boot candidate' bash tools/ci/build-hardware-003.sh "$out"
 phase 'Final artifact verification' /usr/bin/python3 tools/ci/verify-artifact.py "$out"
 printf 'ARM64 REVIEW artifact ready: %s\n' "$out"
