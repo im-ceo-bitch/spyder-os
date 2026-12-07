@@ -18,6 +18,8 @@ RUN set -eux; install -Dm755 /opt/spyder-major-review/bin/spyder-native-runtime 
     install -Dm644 /tmp/activation/logind-spyder.conf /etc/systemd/logind.conf.d/90-spyder-device.conf; \
     install -Dm644 /tmp/activation/idle-seconds /etc/spyder-device/idle-seconds; \
     install -Dm644 /tmp/activation/lifecycle-shell.conf /etc/systemd/system/spyder-shell.service.d/lifecycle.conf; \
+    sed -i '/^[[:space:]]*WatchdogSec=/d; /^[[:space:]]*NotifyAccess=/d' /etc/systemd/system/spyder-shell.service.d/performance.conf; \
+    install -Dm644 /tmp/activation/zz-spyder-supervisor.conf /etc/systemd/system/spyder-shell.service.d/zz-spyder-supervisor.conf; \
     install -Dm644 /tmp/activation/input-report-timer.conf /etc/systemd/system/spyder-input-report.timer.d/lifecycle.conf; \
     mkdir -p /etc/systemd/system/multi-user.target.wants; ln -s ../spyder-device-lifecycle.service /etc/systemd/system/multi-user.target.wants/spyder-device-lifecycle.service; \
     install -Dm644 /tmp/activation/journal-hardware.conf /etc/systemd/journald.conf.d/99-spyder-hardware.conf; \
@@ -27,14 +29,19 @@ RUN set -eux; install -Dm755 /opt/spyder-major-review/bin/spyder-native-runtime 
     ln -s ../spyder-hardware-evidence.service /etc/systemd/system/multi-user.target.wants/spyder-hardware-evidence.service; \
     install -Dm755 /tmp/activation/usb-diagnostics.sh /usr/local/lib/spyder/usb-diagnostics.sh; \
     install -Dm644 /tmp/activation/usb-diagnostics.service /etc/systemd/system/spyder-usb-diagnostics.service; \
+    install -Dm755 /tmp/activation/usb-diagnostics-report.sh /usr/local/lib/spyder/usb-diagnostics-report.sh; \
+    install -Dm644 /tmp/activation/usb-diagnostics-report.service /etc/systemd/system/spyder-usb-diagnostics-report.service; \
+    printf 'engineering-read-only\n' > /etc/spyder-device/usb-diagnostics-enabled; \
+    ln -s ../spyder-usb-diagnostics-report.service /etc/systemd/system/multi-user.target.wants/spyder-usb-diagnostics-report.service; \
     ln -s ../spyder-usb-diagnostics.service /etc/systemd/system/multi-user.target.wants/spyder-usb-diagnostics.service; \
     install -Dm644 /tmp/activation/spyder-update-template.service /etc/systemd/system/spyder-update@.service; \
     install -Dm755 /tmp/activation/update-review.sh /usr/local/lib/spyder/update-review.sh; \
     install -d -m0700 /etc/spyder-update /var/lib/spyder-update /var/lib/spyder-update/staging; \
     test ! -e /etc/spyder-update/config.json; \
-    test ! -e /etc/spyder-device/suspend-approved && test ! -e /etc/spyder-device/poweroff-approved && test ! -e /etc/spyder-device/reboot-approved && test ! -e /etc/spyder-device/usb-diagnostics-enabled; \
+    test ! -e /etc/spyder-device/suspend-approved && test ! -e /etc/spyder-device/poweroff-approved && test ! -e /etc/spyder-device/reboot-approved; \
     rm -f /etc/systemd/system/multi-user.target.wants/spyder-boot-smoke.service; \
     ln -sfn /dev/null /etc/systemd/system/spyder-boot-smoke.service; \
+    sh /tmp/activation/verify-shell-config.sh; \
     rm -rf /tmp/activation
 # This is still a review-only image; the lock preview is NOT authentication.
 FROM candidate AS validate

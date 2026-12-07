@@ -1,0 +1,23 @@
+[Unit]
+Description=Spyder engineering USB status stream (read-only)
+Requires=spyder-usb-diagnostics.service
+After=spyder-usb-diagnostics.service
+PartOf=spyder-usb-diagnostics.service
+ConditionPathExists=/etc/spyder-device/usb-diagnostics-enabled
+[Service]
+Type=simple
+ExecStart=/usr/local/lib/spyder/usb-diagnostics-report.sh run
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+TimeoutStopSec=8
+[Install]
+WantedBy=multi-user.target

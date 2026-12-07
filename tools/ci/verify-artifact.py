@@ -56,6 +56,8 @@ def main(root):
     for report in ('activation-001.json', 'activation-002.json'):
         meta = json.loads(file(root, report).read_text())
         require(meta.get('flash_allowed') is False and meta.get('hardware_verified') is False, f'Unexpected review policy: {report}')
+    require(json.loads(file(root, 'activation-002.json').read_text()).get('shell_sd_notify_watchdog_disabled') is True, 'Hardware 011 watchdog policy not verified in RootFS')
+    require(json.loads(file(root, 'activation-002.json').read_text()).get('usb_review_report_configured') is True, 'Hardware 012 USB report not configured in RootFS')
     file(root, 'build-info.txt')
     import subprocess, os
     repo = Path(__file__).resolve().parents[2]

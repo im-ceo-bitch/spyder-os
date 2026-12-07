@@ -35,4 +35,8 @@ phase 'Release 009 inventory' /usr/bin/python3 updates/release-009/release.py in
 install -m644 updates/release-009/release.py "$out/release-review.py"
 install -m644 updates/release-009/recovery_backup.py "$out/recovery-backup.py"
 install -m644 updates/release-009/README.ru.md "$out/RELEASE-009.ru.md"
+install -m644 integration/hardware-011/preflight.py "$out/preflight-011.py"
+install -m644 integration/hardware-011/README.ru.md "$out/HARDWARE-011.ru.md"
+install -m644 integration/hardware-012/prepare.py "$out/prepare-012.py"
+install -m644 integration/hardware-012/README.ru.md "$out/HARDWARE-012.ru.md"
 printf 'ARM64 REVIEW artifact ready: %s\n' "$out"

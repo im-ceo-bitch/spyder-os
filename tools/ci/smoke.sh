@@ -4,6 +4,8 @@ mkdir "$RUNNER_TEMP/major-review"
 /usr/bin/python3 core/rust-stage1/tools/smoke.py core/rust-stage1/target/release/spyder-native-runtime
 /usr/bin/python3 updates/rust-stage4/tools/smoke.py updates/rust-stage4/target/release/spyder-update-review
 /usr/bin/python3 -m unittest discover -s updates/release-009/tests -p "test_*.py"
+/usr/bin/python3 -m unittest discover -s integration/hardware-011/tests -p "test_*.py"
+/usr/bin/python3 -m unittest discover -s integration/hardware-012/tests -p "test_*.py"
 /usr/bin/python3 updates/release-009/tests/smoke_rust.py updates/rust-stage4/target/release/spyder-update-review > "$RUNNER_TEMP/major-review/ota-009-smoke.txt"
 xvfb-run -a /usr/bin/python3 core/rust-stage3/tools/check_shaders.py > "$RUNNER_TEMP/major-review/shader-validation.json"
 xvfb-run -a core/rust-stage3/target/release/spyder-experience-preview --smoke "$RUNNER_TEMP/major-review/scenes" > "$RUNNER_TEMP/major-review/graphics-smoke.txt"

@@ -8,7 +8,7 @@ fn snapshot(label:&str){let mut out=format!("event={label}\nkernel={}\nboot_id={
 fn status(s:&str){eprintln!("SPYDER_DEVICE: state={s}");snapshot(s);let tmp="/run/spyder-device/state.new";if fs::write(tmp,s).and_then(|_|fs::rename(tmp,STATE)).is_err(){eprintln!("device state unavailable");}}
 fn systemctl(action:&str,unit:Option<&str>)->bool{let mut c=Command::new("/usr/bin/systemctl");c.arg(action);if let Some(u)=unit{c.arg(u);}c.stdin(Stdio::null()).status().map(|s|s.success()).unwrap_or(false)}
 fn blank(value:&str)->io::Result<()>{fs::write("/sys/class/graphics/fb0/blank",value)}
-fn wake(p:&mut Policy){let was_dark=text(STATE)=="screen-dark";let result=blank("0\n");if result.is_err()&&!was_dark{eprintln!("unblank request failed: {result:?}");p.off=true;status("wake-failed");return;}if !systemctl("start",Some(SHELL)){p.off=true;status("wake-failed");return;}p.off=false;status("awake");}
+fn wake(p:&mut Policy){let was_dark=text(STATE)=="screen-dark";let result=blank("0\n");if result.is_err()&&!was_dark{eprintln!("unblank request failed: {result:?}");}if !systemctl("start",Some(SHELL)){p.off=true;status("wake-failed");return;}p.off=false;if result.is_err()&&!was_dark{status("wake-display-unverified");}else{status("awake");}}
 fn screen_off(p:&mut Policy){
  // Only attempt with an observed local power key; stop the shell to halt rendering and sampling.
  if !p.wake_seen||p.off{return;}

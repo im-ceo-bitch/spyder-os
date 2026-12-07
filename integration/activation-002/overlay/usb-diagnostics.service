@@ -1,5 +1,5 @@
 [Unit]
-Description=Spyder USB CDC ACM review transport (opt-in, no shell)
+Description=Spyder USB CDC ACM engineering transport (review kernel only, no shell)
 ConditionPathExists=/etc/spyder-device/usb-diagnostics-enabled
 After=local-fs.target sys-kernel-config.mount
 Wants=sys-kernel-config.mount
